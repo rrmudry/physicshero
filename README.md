@@ -20,6 +20,7 @@ All student records, course-specific grading materials, and internal resources h
 - `css/` - Global styling and design system
 - `js/` - Interactive scripts and canvas simulations
 - `sound-wave-lab/` - Sound Wave Studio (tuning fork sinusoidal modeling lab), served at physicshero.net/sound-wave-lab/
+- `rocket-cart-lab/` - Rocket Cart Lab (impulse and momentum, open lab and guided lab), served at physicshero.net/rocket-cart-lab/. This page is built from `rrmudry/rrmudry.github.io`, so don't edit it here. In that repository, run `node scripts/inline-studio.js rocket-cart-lab --public ../physicshero`
 
 ## 🛠️ Local Development
 

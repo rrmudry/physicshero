@@ -1,0 +1,4942 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
+  <script>
+    try {
+      var m = document.querySelector('meta[name="color-scheme"]');
+      var saved = localStorage.getItem('jl_theme');
+      if (localStorage.getItem('jl_projector') === 'on') {
+        document.documentElement.classList.add('projector');
+        if (m) m.content = 'light';
+      } else if (saved === 'dark') {
+        document.documentElement.classList.add('theme-dark');
+        if (m) m.content = 'dark';
+      } else if (saved === 'light' && m) {
+        m.content = 'light';
+      }
+    } catch (e) { /* storage blocked */ }
+    window.flFit = function () {
+      var root = document.documentElement, rem = parseFloat(getComputedStyle(root).fontSize) || 16;
+      var tall = window.innerHeight / rem, wide = window.innerWidth > 900;
+      root.classList.toggle('compact', wide && tall <= 75);
+      root.classList.toggle('short', wide && tall <= 43.75);
+    };
+    window.flFit();
+    window.addEventListener('resize', window.flFit);
+    document.addEventListener('DOMContentLoaded', window.flFit);
+  </script>
+  <title>Jumpeez Pop-Up Energy Challenge</title>
+  <meta name="description" content="Calibrate one Jumpee with 0–4 washers, build an inverse Height vs. Mass trendline, and identify 3 Mystery Masses from the basket.">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2214%22%20fill%3D%22%230369a1%22%2F%3E%3Cpath%20d%3D%22M22%2057H42M25%2050H39%22%20stroke%3D%22%237dd3fc%22%20stroke-width%3D%225%22%20stroke-linecap%3D%22round%22%2F%3E%3Cpath%20d%3D%22M26%2030L15%2045H49L38%2030Z%22%20fill%3D%22%23fbbf24%22%20stroke%3D%22%230c2a43%22%20stroke-width%3D%224%22%20stroke-linejoin%3D%22round%22%2F%3E%3Ccircle%20cx%3D%2232%22%20cy%3D%2220%22%20r%3D%2214%22%20fill%3D%22%23fde047%22%20stroke%3D%22%230c2a43%22%20stroke-width%3D%224%22%2F%3E%3Ccircle%20cx%3D%2227%22%20cy%3D%2218%22%20r%3D%222.6%22%20fill%3D%22%230c2a43%22%2F%3E%3Ccircle%20cx%3D%2237%22%20cy%3D%2218%22%20r%3D%222.6%22%20fill%3D%22%230c2a43%22%2F%3E%3Cpath%20d%3D%22M26%2024Q32%2030%2038%2024%22%20fill%3D%22none%22%20stroke%3D%22%230c2a43%22%20stroke-width%3D%223%22%20stroke-linecap%3D%22round%22%2F%3E%3C%2Fsvg%3E%0A">
+  <link rel="canonical" href="https://physicshero.net/jumpeez-lab/">
+  <meta property="og:title" content="Jumpeez Pop-Up Energy Challenge">
+  <meta property="og:description" content="A free lab about stored energy. Pop a virtual spring toy, measure how high it jumps, and use a graph to find mystery masses.">
+  <!-- Built from src.html by scripts/inline-studio.js. Edit the source files, not this page. -->
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+/* === Unit_3/jumpeez_lab/css/style.css === */
+
+:root {
+  color-scheme: light dark;
+  --bg-page: #f1f5f9;
+  --bg-header: rgba(255, 255, 255, 0.97);
+  --bg-card: #ffffff;
+  --bg-subcard: #f8fafc;
+  --border-color: #cbd5e1;
+  --border-subtle: #e2e8f0;
+  --text-main: #0f172a;
+  --text-muted: #334155;
+  --text-dim: #475569;
+  --accent: #0284c7;
+  --good: #15803d;
+  --bad: #be123c;
+  --warn: #b45309;
+  --sky: #f0f9ff;
+  --grid: #cbd5e1;
+  --c-x: #b45309;
+  --c-F: #0e7490;
+  --c-F2: #7c3aed;
+  --c-k: #047857;
+  --radius: 0.85rem;
+  --font-sans: 'Outfit', system-ui, sans-serif;
+  font-size: 16px;
+}
+
+:root:has(> head > meta[name="color-scheme"][content="light"]) {
+  color-scheme: light;
+}
+
+:root:has(> head > meta[name="color-scheme"][content="dark"]),
+html.theme-dark {
+  color-scheme: dark;
+  --bg-page: #070d19;
+  --bg-header: rgba(7, 13, 25, 0.95);
+  --bg-card: #0f172a;
+  --bg-subcard: #1e293b;
+  --border-color: rgba(56, 189, 248, 0.3);
+  --border-subtle: rgba(255, 255, 255, 0.1);
+  --text-main: #f8fafc;
+  --text-muted: #cbd5e1;
+  --text-dim: #94a3b8;
+  --accent: #38bdf8;
+  --good: #34d399;
+  --bad: #fb7185;
+  --warn: #fbbf24;
+  --sky: #0b1324;
+  --grid: #334155;
+  --c-x: #fbbf24;
+  --c-F: #22d3ee;
+  --c-F2: #c4b5fd;
+  --c-k: #34d399;
+}
+
+html.projector {
+  font-size: clamp(16px, min(2.46vh, 1.17vw), 22px);
+  --bg-page: #ffffff;
+  --bg-subcard: #ffffff;
+  --border-color: #000000;
+  --border-subtle: #000000;
+  --text-muted: #0f172a;
+  --text-dim: #1e293b;
+  --grid: #94a3b8;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: var(--bg-page);
+  color: var(--text-main);
+  font-family: var(--font-sans);
+  font-size: 1rem;
+  line-height: 1.45;
+  -webkit-font-smoothing: antialiased;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+button {
+  font: inherit;
+  cursor: pointer;
+}
+
+button:disabled {
+  cursor: not-allowed;
+}
+
+:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+}
+
+p {
+  margin: 0 0 0.5rem;
+}
+
+p:last-child {
+  margin-bottom: 0;
+}
+
+sub {
+  font-size: 0.72em;
+  line-height: 0;
+}
+
+.formula {
+  white-space: nowrap;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.nowrap {
+  white-space: nowrap;
+}
+
+.calc-stack {
+  display: grid;
+  grid-template-columns: auto auto auto;
+  gap: 0.1rem 0.35rem;
+  width: fit-content;
+  margin: 0.2rem 0;
+  white-space: nowrap;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.calc-sym {
+  text-align: right;
+}
+
+.worked {
+  display: inline-block;
+  margin-top: 0.35rem;
+}
+
+.app-header {
+  flex-shrink: 0;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: var(--bg-header);
+  border-bottom: 1px solid var(--border-color);
+  padding: 0.35rem 0.75rem 0.45rem;
+}
+
+.header-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.6rem;
+  flex-wrap: wrap;
+  max-width: 110rem;
+  margin: 0 auto;
+}
+
+.header-left {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-width: 0;
+}
+
+.app-icon {
+  font-size: 1.4rem;
+}
+
+.app-title {
+  margin: 0;
+  font-size: 1.1rem;
+  font-weight: 800;
+}
+
+.header-right {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  flex-wrap: wrap;
+}
+
+.btn-tool {
+  background: var(--bg-subcard);
+  color: var(--text-main);
+  border: 1px solid var(--border-color);
+  border-radius: 0.5rem;
+  padding: 0.2rem 0.55rem;
+  font-size: 0.82rem;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.btn-tool.btn-on {
+  border-color: var(--accent);
+  box-shadow: inset 0 0 0 1px var(--accent);
+}
+
+.view-wrap {
+  font-size: 0.82rem;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 0.3rem;
+}
+
+.view-wrap select {
+  font: inherit;
+  color: var(--text-main);
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: 0.4rem;
+  padding: 0.15rem 0.3rem;
+}
+
+.user-chip {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-size: 0.82rem;
+  padding-left: 0.35rem;
+}
+
+.user-name {
+  font-weight: 700;
+  max-width: 11rem;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.user-track {
+  color: var(--text-dim);
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.score-chip {
+  font-weight: 800;
+  background: var(--bg-subcard);
+  border: 1px solid var(--border-color);
+  border-radius: 999px;
+  padding: 0.05rem 0.55rem;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.save-indicator {
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.cert-chip {
+  background: var(--bg-card);
+  color: var(--good);
+  border: 2px solid var(--good);
+  border-radius: 999px;
+  padding: 0.1rem 0.65rem;
+  font-size: 0.82rem;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+.cert-box {
+  border: 2px solid var(--border-color);
+  border-radius: 0.6rem;
+  padding: 0.5rem 0.7rem;
+}
+
+.cert-ready {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.6rem;
+  flex-wrap: wrap;
+  border-color: var(--good);
+  background: color-mix(in srgb, var(--good) 12%, var(--bg-card));
+  font-size: 1.05rem;
+}
+
+.cert-wait {
+  background: var(--bg-subcard);
+  font-size: 0.95rem;
+}
+
+.save-ok {
+  color: var(--good);
+}
+
+.save-busy,
+.save-guest {
+  color: var(--text-dim);
+}
+
+.save-error {
+  color: var(--bad);
+}
+
+.btn-signout {
+  background: transparent;
+  border: 1px solid var(--border-color);
+  color: var(--text-main);
+  border-radius: 0.4rem;
+  font-size: 0.78rem;
+  padding: 0.1rem 0.4rem;
+}
+
+.part-strip {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 0.4rem;
+  max-width: 110rem;
+  margin: 0.35rem auto 0;
+}
+
+.part-tab {
+  background: var(--bg-subcard);
+  color: var(--text-main);
+  border: 1px solid var(--border-color);
+  border-radius: 0.55rem;
+  padding: 0.22rem 0.5rem;
+  text-align: left;
+  min-width: 0;
+}
+
+.part-tab:disabled {
+  color: var(--text-dim);
+  background: transparent;
+}
+
+.part-on {
+  border-color: var(--accent);
+  box-shadow: inset 0 0 0 1.5px var(--accent);
+}
+
+.part-name {
+  display: block;
+  font-size: 0.88rem;
+  font-weight: 700;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.part-bar {
+  display: block;
+  height: 0.28rem;
+  margin-top: 0.18rem;
+  background: var(--border-subtle);
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.part-bar span {
+  display: block;
+  height: 100%;
+  background: var(--accent);
+}
+
+.part-done .part-bar span {
+  background: var(--good);
+}
+
+html.projector .part-bar {
+  background: #cbd5e1;
+}
+
+.workbench {
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+  gap: 0.65rem;
+  padding: 0.65rem;
+  width: 100%;
+  max-width: 110rem;
+  margin: 0 auto;
+  flex: 1;
+  min-height: 0;
+}
+
+.card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius);
+  min-width: 0;
+  min-height: 0;
+}
+
+.stage-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  padding: 0.5rem;
+}
+
+.stage {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 0.6rem;
+  overflow: hidden;
+  border: 1px solid var(--border-subtle);
+  background: var(--sky);
+}
+
+.scene-svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.stage-foot {
+  flex: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+
+.foot-row {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  height: 2.3rem;
+  overflow: hidden;
+}
+
+.foot-row:empty {
+  display: none;
+}
+
+.ctl-note {
+  color: var(--text-dim);
+  font-weight: 600;
+  font-size: 0.92rem;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  min-width: 0;
+}
+
+.table-wrapper {
+  overflow: auto;
+  max-inline-size: 100%;
+  container-type: inline-size;
+}
+
+.data-table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  table-layout: fixed;
+  font-size: 15px;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+
+.data-table th,
+.data-table td {
+  border-right: 1px solid var(--border-color);
+  border-bottom: 1px solid var(--border-color);
+  height: 24px;
+  padding: 0 4px;
+  text-align: center;
+  font-weight: 700;
+  white-space: nowrap;
+  overflow: hidden;
+}
+
+.data-table tr:first-child th,
+.data-table tr:first-child td {
+  border-top: 1px solid var(--border-color);
+}
+
+.data-table th:first-child,
+.data-table td:first-child {
+  border-left: 1px solid var(--border-color);
+}
+
+.data-table thead {
+  position: sticky;
+  inset-block-start: 0;
+  z-index: 2;
+}
+
+.data-table th {
+  background: var(--bg-subcard);
+  font-weight: 800;
+}
+
+.data-table tbody th {
+  position: sticky;
+  inset-inline-start: 0;
+  z-index: 1;
+  background: var(--bg-subcard);
+}
+
+.data-table th:first-child {
+  width: 11.2em;
+  text-align: left;
+}
+
+.data-table .cell-now {
+  box-shadow: inset 0 0 0 2px var(--accent);
+}
+
+.data-table .row-dim td,
+.data-table .row-dim th {
+  opacity: 0.45;
+}
+
+.axis-chip {
+  display: inline-block;
+  min-width: 1.2em;
+  margin-right: 0.35em;
+  padding: 0 0.3em;
+  border-radius: 0.3em;
+  background: var(--text-main);
+  color: var(--bg-card);
+  text-align: center;
+  font-weight: 800;
+}
+
+.table-strip {
+  margin-top: 0.25rem;
+  padding: 0.22rem 0.5rem;
+  background: var(--bg-subcard);
+  border: 1px solid var(--border-color);
+  border-radius: 0.45rem;
+  font-size: 0.85rem;
+  font-weight: 600;
+  white-space: nowrap;
+  overflow-x: auto;
+  font-variant-numeric: tabular-nums;
+}
+
+.strip-item.strip-now {
+  padding: 0.05rem 0.3rem;
+  border-radius: 0.3rem;
+  box-shadow: inset 0 0 0 2px var(--accent);
+  font-weight: 800;
+}
+
+html.projector .data-table {
+  font-size: 17px;
+}
+
+html.projector .data-table th,
+html.projector .data-table td {
+  height: 27px;
+}
+
+.hl-x-text {
+  color: var(--c-x);
+  fill: var(--c-x);
+}
+
+.hl-F-text {
+  color: var(--c-F);
+  fill: var(--c-F);
+}
+
+.hl-F2-text {
+  color: var(--c-F2);
+  fill: var(--c-F2);
+}
+
+.hl-k-text {
+  color: var(--c-k);
+  fill: var(--c-k);
+}
+
+.hl-other-text {
+  fill: var(--text-muted);
+}
+
+.hl-x line {
+  stroke: var(--c-x);
+}
+
+.hl-x polygon {
+  fill: var(--c-x);
+}
+
+.hl-F line {
+  stroke: var(--c-F);
+}
+
+.hl-F polygon {
+  fill: var(--c-F);
+}
+
+.hl-F2 line {
+  stroke: var(--c-F2);
+}
+
+.hl-F2 polygon {
+  fill: var(--c-F2);
+}
+
+.hl-k line {
+  stroke: var(--c-k);
+}
+
+.hl-k polygon {
+  fill: var(--c-k);
+}
+
+.hl-dim line {
+  stroke-width: 2.5;
+}
+
+.data-table th.hl-x-text,
+.data-table th.hl-F-text,
+.data-table th.hl-F2-text,
+.data-table th.hl-k-text {
+  font-weight: 800;
+}
+
+.sv-text {
+  font-family: var(--font-sans);
+  font-weight: 700;
+  font-size: 17px;
+  fill: var(--text-main);
+}
+
+.sv-small {
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.sv-plate {
+  fill: var(--bg-card);
+  fill-opacity: 0.93;
+}
+
+.sv-floor {
+  fill: var(--sky);
+}
+
+.fl-dim {
+  fill: var(--text-dim);
+}
+
+.fl-title {
+  font-size: 19px;
+  font-weight: 800;
+}
+
+.fl-box {
+  fill: var(--bg-card);
+  stroke: var(--border-color);
+  stroke-width: 1.5;
+}
+
+.fl-value {
+  font-size: 20px;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}
+
+.fl-click {
+  cursor: pointer;
+}
+
+.fl-cross {
+  cursor: crosshair;
+}
+
+.hl-bench {
+  fill: #e2e8f0;
+  stroke: var(--border-color);
+  stroke-width: 1.5;
+}
+
+html.theme-dark .hl-bench {
+  fill: #1e293b;
+}
+
+.hl-ruler {
+  fill: #fef3c7;
+  stroke: #92400e;
+  stroke-width: 1.5;
+}
+
+.hl-ruler-tick {
+  stroke: #1c1917;
+  stroke-width: 1.2;
+}
+
+.hl-ruler-major {
+  stroke-width: 2.2;
+}
+
+.hl-ruler-num {
+  font-size: 13px;
+  font-weight: 800;
+  fill: #1c1917;
+}
+
+.hl-anchor {
+  fill: #475569;
+  stroke: var(--text-main);
+  stroke-width: 2;
+}
+
+.hl-pin {
+  fill: var(--c-x);
+  stroke: var(--bg-card);
+  stroke-width: 1.5;
+}
+
+.hl-target-zone {
+  fill: color-mix(in srgb, var(--c-x) 20%, transparent);
+  stroke: var(--c-x);
+  stroke-width: 2;
+  stroke-dasharray: 5 4;
+}
+
+.hl-band1 {
+  fill: none;
+  stroke: var(--c-F);
+  stroke-width: 5.5;
+  stroke-linecap: round;
+}
+
+.hl-band2 {
+  fill: none;
+  stroke: var(--c-F2);
+  stroke-width: 5;
+  stroke-linecap: round;
+}
+
+.hl-band3 {
+  fill: none;
+  stroke: #0284c7;
+  stroke-width: 4.5;
+  stroke-linecap: round;
+}
+
+.hl-bands {
+  fill: none;
+  stroke: var(--c-k);
+  stroke-width: 5;
+  stroke-linecap: round;
+}
+
+.hl-scale-body {
+  fill: var(--bg-card);
+  stroke: var(--text-main);
+  stroke-width: 2;
+}
+
+.hl-scale-slot {
+  fill: var(--bg-subcard);
+  stroke: var(--border-color);
+  stroke-width: 1.2;
+}
+
+.hl-scale-badge {
+  fill: var(--accent);
+}
+
+.hl-scale-card {
+  cursor: pointer;
+}
+
+.hl-scale-card rect.hl-sc-frame {
+  fill: var(--bg-card);
+  stroke: var(--border-color);
+  stroke-width: 2.5;
+}
+
+.hl-scale-card:hover rect.hl-sc-frame {
+  stroke: var(--accent);
+}
+
+.hl-scale-card.on rect.hl-sc-frame {
+  stroke: var(--accent);
+  stroke-width: 4;
+  fill: color-mix(in srgb, var(--accent) 10%, var(--bg-card));
+}
+
+.hl-safe-ok {
+  fill: color-mix(in srgb, var(--good) 12%, var(--bg-card));
+  stroke: var(--good);
+  stroke-width: 2;
+}
+
+.hl-safe-no {
+  fill: color-mix(in srgb, var(--bad) 10%, var(--bg-card));
+  stroke: var(--bad);
+  stroke-width: 2;
+}
+
+.hl-pointer {
+  stroke: var(--bad);
+  stroke-width: 2.4;
+}
+
+.hl-pointer-head {
+  fill: var(--bad);
+}
+
+.fl-plot {
+  fill: var(--bg-card);
+}
+
+.fl-grid-major {
+  stroke: var(--grid);
+  stroke-width: 1.5;
+}
+
+.fl-grid-minor {
+  stroke: var(--grid);
+  stroke-width: 0.6;
+  opacity: 0.75;
+}
+
+.fl-axis {
+  fill: none;
+  stroke: var(--text-main);
+  stroke-width: 2.5;
+}
+
+.fl-axis-label {
+  font-size: 19px;
+}
+
+.fl-tick-num {
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.fl-axis-tag {
+  font-size: 22px;
+  font-weight: 800;
+  font-style: italic;
+}
+
+.fl-guide {
+  fill: none;
+  stroke: var(--warn);
+  stroke-width: 2.5;
+  stroke-dasharray: 7 6;
+}
+
+.fl-fit {
+  fill: none;
+  stroke: var(--c-F);
+  stroke-width: 3.5;
+}
+
+.fl-fit2 {
+  fill: none;
+  stroke: var(--c-F2);
+  stroke-width: 3.5;
+}
+
+.fl-fits {
+  fill: none;
+  stroke: var(--c-k);
+  stroke-width: 3.5;
+}
+
+.fl-pt {
+  fill: var(--c-F);
+  stroke: var(--bg-card);
+  stroke-width: 2;
+}
+
+.fl-pt2 {
+  fill: var(--c-F2);
+  stroke: var(--bg-card);
+  stroke-width: 2;
+}
+
+.fl-pts {
+  fill: var(--c-k);
+  stroke: var(--bg-card);
+  stroke-width: 2;
+}
+
+.fl-pt-new {
+  fill: var(--warn);
+  stroke: var(--bg-card);
+  stroke-width: 2.5;
+}
+
+.fl-pt[data-pt] {
+  cursor: pointer;
+}
+
+.fl-pt-label {
+  paint-order: stroke;
+  stroke: var(--bg-card);
+  stroke-width: 4px;
+  stroke-linejoin: round;
+  pointer-events: none;
+}
+
+.fl-miss {
+  fill: none;
+  stroke: var(--text-dim);
+  stroke-width: 3;
+}
+
+.hl-area {
+  fill: var(--c-F);
+  fill-opacity: 0.16;
+  stroke: var(--c-F);
+  stroke-width: 1.5;
+  stroke-dasharray: 4 3;
+}
+
+.hl-slope-run {
+  stroke: var(--c-x);
+  stroke-width: 2.5;
+  stroke-dasharray: 6 5;
+}
+
+.hl-slope-rise {
+  stroke: var(--c-F);
+  stroke-width: 2.5;
+  stroke-dasharray: 6 5;
+}
+
+.hl-read-line {
+  stroke: var(--c-x);
+  stroke-width: 2.5;
+  stroke-dasharray: 7 5;
+}
+
+.hl-90-sq {
+  fill: none;
+  stroke: var(--text-dim);
+  stroke-width: 2;
+}
+
+.hl-chip {
+  cursor: grab;
+  touch-action: none;
+}
+
+.hl-chip-box {
+  fill: var(--bg-card);
+  stroke-width: 3;
+  filter: drop-shadow(0 2px 3px rgba(15, 23, 42, 0.25));
+}
+
+.hl-x-chip .hl-chip-box {
+  stroke: var(--c-x);
+}
+
+.hl-F-chip .hl-chip-box {
+  stroke: var(--c-F);
+}
+
+.hl-x-chip .hl-chip-text {
+  fill: var(--c-x);
+}
+
+.hl-F-chip .hl-chip-text {
+  fill: var(--c-F);
+}
+
+.hl-chip-text {
+  font-size: 19px;
+  font-weight: 800;
+}
+
+.hl-chip-picked .hl-chip-box {
+  stroke-width: 5;
+}
+
+.hl-slot rect {
+  fill: var(--bg-subcard);
+  stroke: var(--text-dim);
+  stroke-width: 2.5;
+  stroke-dasharray: 8 6;
+}
+
+.hl-slot-hot rect {
+  stroke: var(--accent);
+  fill: color-mix(in srgb, var(--accent) 14%, var(--bg-card));
+}
+
+.hl-slot-bad rect {
+  stroke: var(--bad);
+}
+
+.hl-slot-text {
+  font-size: 17px;
+  font-weight: 800;
+  fill: var(--text-dim);
+}
+
+.hl-slot-fill {
+  font-size: 19px;
+  font-weight: 800;
+}
+
+.task-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+  overflow-y: auto;
+  padding: 0.85rem 1rem;
+}
+
+.task-card>* {
+  flex-shrink: 0;
+}
+
+body.calc-open .task-card {
+  padding-bottom: calc(var(--calc-height) + 1rem);
+}
+
+.task-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.task-top-tools {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  flex-wrap: wrap;
+}
+
+.step-jump {
+  font: inherit;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--text-main);
+  background: var(--bg-subcard);
+  border: 1px solid var(--border-color);
+  border-radius: 0.45rem;
+  padding: 0.08rem 0.35rem;
+  max-width: 15rem;
+}
+
+.task-count {
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--text-dim);
+}
+
+.btn-read {
+  background: transparent;
+  border: 1px solid var(--border-color);
+  color: var(--text-main);
+  border-radius: 0.45rem;
+  padding: 0.08rem 0.45rem;
+  font-size: 0.78rem;
+  font-weight: 600;
+}
+
+.task-title {
+  margin: 0;
+  font-size: 1.28rem;
+  line-height: 1.22;
+  font-weight: 800;
+}
+
+.launch-tag {
+  margin: 0;
+  font-size: 0.85rem;
+  font-weight: 800;
+  color: var(--accent);
+}
+
+.task-body {
+  font-size: 1.04rem;
+}
+
+.formula-box {
+  margin: 0;
+  padding: 0.35rem 0.65rem;
+  font-size: 1.15rem;
+  background: var(--bg-subcard);
+  border: 1px solid var(--border-subtle);
+  border-radius: 0.5rem;
+  text-align: center;
+  overflow-x: auto;
+  display: grid;
+  gap: 0.12rem;
+}
+
+.formula-sub {
+  font-size: 0.86rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  white-space: normal;
+}
+
+.conv-tip {
+  margin: 0;
+  padding: 0.25rem 0.55rem;
+  background: var(--bg-subcard);
+  border: 1px solid var(--border-color);
+  border-radius: 0.45rem;
+  font-size: 0.86rem;
+  color: var(--text-muted);
+}
+
+.ans-row {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 1.15rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.ans-sym {
+  white-space: nowrap;
+}
+
+.ans-row input {
+  font: inherit;
+  width: 7.5rem;
+  padding: 0.28rem 0.5rem;
+  border: 2px solid var(--accent);
+  border-radius: 0.5rem;
+  color: var(--text-main);
+  background: var(--bg-card);
+  font-variant-numeric: tabular-nums;
+}
+
+.ans-row input.calc-readonly {
+  background: var(--bg-subcard);
+  border-color: var(--border-color);
+  cursor: default;
+}
+
+.ans-row input.calc-readonly::placeholder {
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: var(--text-dim);
+}
+
+.ans-row input:disabled {
+  border-color: var(--border-color);
+}
+
+.task-actions {
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.btn-primary {
+  background: #0369a1;
+  color: #fff;
+  border: 0;
+  border-radius: 0.55rem;
+  padding: 0.46rem 1.15rem;
+  font-weight: 800;
+  font-size: 1.02rem;
+}
+
+html.theme-dark .btn-primary {
+  background: #38bdf8;
+  color: #0f172a;
+}
+
+.btn-primary:disabled {
+  background: var(--border-color);
+  color: var(--text-dim);
+  font-weight: 600;
+}
+
+.btn-secondary {
+  background: transparent;
+  color: var(--text-main);
+  border: 1px solid var(--border-color);
+  border-radius: 0.55rem;
+  padding: 0.46rem 0.85rem;
+  font-weight: 700;
+}
+
+.btn-ghost {
+  background: transparent;
+  color: var(--text-main);
+  border: 1px solid var(--border-color);
+  border-radius: 0.55rem;
+  padding: 0.42rem 0.7rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.feedback {
+  border-radius: 0.55rem;
+  padding: 0.5rem 0.7rem;
+  font-size: 0.98rem;
+  border: 1.5px solid;
+}
+
+.fb-ok {
+  border-color: var(--good);
+  color: var(--text-main);
+  background: color-mix(in srgb, var(--good) 10%, transparent);
+}
+
+.fb-bad {
+  border-color: var(--bad);
+  color: var(--text-main);
+  background: color-mix(in srgb, var(--bad) 8%, transparent);
+}
+
+.fb-retry {
+  border-color: var(--warn);
+  color: var(--text-main);
+  background: color-mix(in srgb, var(--warn) 10%, transparent);
+}
+
+.hints {
+  display: grid;
+  gap: 0.3rem;
+  justify-items: start;
+}
+
+.hint {
+  background: var(--bg-subcard);
+  border-radius: 0.45rem;
+  padding: 0.28rem 0.55rem;
+  font-size: 0.94rem;
+}
+
+.btn-hint {
+  background: transparent;
+  border: 0;
+  color: var(--accent);
+  font-weight: 700;
+  padding: 0.1rem 0;
+  text-decoration: underline;
+}
+
+.opts {
+  display: grid;
+  gap: 0.45rem;
+}
+
+.opt {
+  text-align: left;
+  background: var(--bg-card);
+  color: var(--text-main);
+  border: 2px solid var(--border-color);
+  border-radius: 0.6rem;
+  padding: 0.5rem 0.75rem;
+  font-size: 1.02rem;
+  font-weight: 600;
+}
+
+.opt:hover:not(:disabled) {
+  border-color: var(--accent);
+}
+
+.opt-picked {
+  border-color: var(--accent);
+  box-shadow: inset 0 0 0 1px var(--accent);
+}
+
+.done-card {
+  display: grid;
+  gap: 0.6rem;
+  justify-items: center;
+  text-align: center;
+  margin: auto 0;
+}
+
+.done-mark {
+  font-size: 2.6rem;
+  line-height: 1;
+}
+
+.quiz-msg {
+  color: var(--bad);
+  font-weight: 700;
+  margin: 0;
+  min-height: 0;
+}
+
+.quiz-msg:empty {
+  display: none;
+}
+
+.score-big {
+  display: flex;
+  align-items: baseline;
+  gap: 0.6rem;
+}
+
+.score-big strong {
+  font-size: 2.5rem;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+
+.score-big span {
+  color: var(--text-dim);
+  font-weight: 600;
+}
+
+.grade-line {
+  margin: 0;
+  font-size: 1.05rem;
+}
+
+.misses {
+  margin: 0.2rem 0 0;
+  padding-left: 1.1rem;
+  font-size: 0.95rem;
+  display: grid;
+  gap: 0.3rem;
+}
+
+.check-list {
+  display: grid;
+  gap: 0.45rem;
+}
+
+.check-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.55rem;
+  padding: 0.5rem 0.65rem;
+  background: var(--bg-subcard);
+  border: 1.5px solid var(--border-color);
+  border-radius: 0.55rem;
+  font-size: 0.98rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.check-item.checked {
+  border-color: var(--good);
+  background: color-mix(in srgb, var(--good) 10%, var(--bg-card));
+}
+
+.check-item input {
+  width: 1.2rem;
+  height: 1.2rem;
+  margin-top: 0.1rem;
+  accent-color: var(--good);
+  flex-shrink: 0;
+}
+
+.scale-cards {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.5rem;
+}
+
+.scale-btn {
+  display: grid;
+  gap: 0.15rem;
+  padding: 0.6rem 0.45rem;
+  background: var(--bg-card);
+  color: var(--text-main);
+  border: 2px solid var(--border-color);
+  border-radius: 0.6rem;
+  text-align: center;
+  font-weight: 700;
+}
+
+.scale-btn:hover {
+  border-color: var(--accent);
+}
+
+.scale-btn.on {
+  border-color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 12%, var(--bg-card));
+  box-shadow: inset 0 0 0 1px var(--accent);
+}
+
+.scale-btn strong {
+  font-size: 1.15rem;
+}
+
+.scale-btn small {
+  font-size: 0.78rem;
+  color: var(--text-dim);
+  font-weight: 600;
+}
+
+.rec-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.45rem 0.65rem;
+}
+
+.rec-col {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.32rem;
+  max-width: 30rem;
+}
+
+.rec-col .rec-field {
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: 0.15rem 0.75rem;
+  padding: 0.3rem 0.6rem;
+}
+
+.rec-col .rec-field-head {
+  flex-direction: column;
+  gap: 0.04rem;
+}
+
+.rec-col .rec-field-inp input {
+  width: 6.5rem;
+  text-align: right;
+}
+
+.rec-col .rec-field-inp span {
+  min-width: 1.85rem;
+  text-align: left;
+}
+
+.rec-field.rec-mass {
+  margin-bottom: 0.35rem;
+  border-left: 5px solid #0f766e;
+  background: color-mix(in srgb, #14b8a6 11%, var(--bg-card));
+  border-color: color-mix(in srgb, #0f766e 45%, var(--border-color));
+}
+
+.rec-field.rec-mass .rec-field-inp input {
+  border-color: #0f766e;
+}
+
+.rec-field.rec-avg {
+  margin-top: 0.35rem;
+  border-left: 5px solid #d97706;
+  background: color-mix(in srgb, #f59e0b 11%, var(--bg-card));
+  border-color: color-mix(in srgb, #d97706 45%, var(--border-color));
+}
+
+.rec-field.rec-avg .rec-field-inp input {
+  border-color: #d97706;
+}
+
+.rec-field.rec-conv {
+  border-left: 5px solid #7c3aed;
+  background: color-mix(in srgb, #7c3aed 10%, var(--bg-card));
+  border-color: color-mix(in srgb, #7c3aed 45%, var(--border-color));
+}
+
+.rec-field.rec-conv .rec-field-inp input {
+  border-color: #7c3aed;
+}
+
+.rec-field {
+  display: grid;
+  gap: 0.18rem;
+  padding: 0.4rem 0.55rem;
+  background: var(--bg-subcard);
+  border: 1px solid var(--border-color);
+  border-radius: 0.55rem;
+  font-weight: 700;
+  font-size: 0.94rem;
+}
+
+.rec-field-head {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.3rem;
+  align-items: baseline;
+}
+
+.rec-field-sub {
+  font-size: 0.76rem;
+  color: var(--text-dim);
+  font-weight: 600;
+}
+
+.rec-field-inp {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.rec-field-inp input {
+  font: inherit;
+  font-size: 1.08rem;
+  width: 100%;
+  min-width: 0;
+  padding: 0.22rem 0.45rem;
+  border: 2px solid var(--accent);
+  border-radius: 0.45rem;
+  color: var(--text-main);
+  background: var(--bg-card);
+  font-variant-numeric: tabular-nums;
+}
+
+.rec-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 0.9rem;
+  align-items: center;
+  font-weight: 700;
+  font-size: 1.08rem;
+}
+
+.rec-row label {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  white-space: nowrap;
+}
+
+.rec-row input {
+  font: inherit;
+  width: 5.5rem;
+  padding: 0.25rem 0.45rem;
+  border: 2px solid var(--accent);
+  border-radius: 0.5rem;
+  color: var(--text-main);
+  background: var(--bg-card);
+  font-variant-numeric: tabular-nums;
+}
+
+.ratio {
+  display: grid;
+  grid-template-columns: auto auto auto auto;
+  gap: 0.3rem 0.7rem;
+  align-items: center;
+  justify-content: start;
+  width: fit-content;
+  padding: 0.5rem 0.85rem;
+  border: 2px solid var(--border-color);
+  border-radius: 0.6rem;
+  background: var(--bg-subcard);
+  font-size: 1.15rem;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}
+
+.r-lab {
+  font-size: 0.95rem;
+}
+
+.r-val {
+  text-align: right;
+  min-width: 3.2em;
+  white-space: nowrap;
+}
+
+.r-op {
+  color: var(--text-muted);
+  white-space: nowrap;
+}
+
+.r-ask {
+  color: var(--accent);
+}
+
+:root {
+  --calc-height: clamp(27rem, calc(100vh - 14rem), 38rem);
+}
+
+.calc-panel {
+  position: fixed;
+  right: 1.1rem;
+  bottom: 0.8rem;
+  box-sizing: border-box;
+  width: min(29rem, calc(46vw - 1.5rem));
+  max-width: calc(100vw - 1.5rem);
+  height: var(--calc-height);
+  z-index: 90;
+  display: grid;
+  grid-template: auto minmax(0, 1fr) auto / minmax(0, 1fr) auto;
+  background: var(--bg-card);
+  border: 2px solid var(--accent);
+  border-radius: 0.7rem;
+  overflow: hidden;
+  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.28);
+}
+
+.calc-panel.calc-left {
+  right: auto;
+  left: 1rem;
+}
+
+.calc-head {
+  grid-area: 1 / 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding: 0.25rem 0.65rem;
+  background: var(--bg-subcard);
+  border-bottom: 1px solid var(--border-color);
+  cursor: move;
+  touch-action: none;
+  font-size: 0.88rem;
+}
+
+.btn-calc-close {
+  background: transparent;
+  border: 1px solid var(--border-color);
+  border-radius: 0.35rem;
+  padding: 0.08rem 0.45rem;
+  font-size: 0.82rem;
+  font-weight: 800;
+  color: var(--text-main);
+  cursor: pointer;
+  line-height: 1.1;
+}
+
+.btn-calc-close:hover {
+  background: var(--bg-card);
+}
+
+.calc-drag {
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--text-dim);
+}
+
+.calc-host {
+  grid-area: 2 / 1 / 3 / 3;
+  min-height: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.calc-foot {
+  display: contents;
+}
+
+.calc-msg {
+  grid-area: 3 / 1 / 4 / 3;
+  margin: 0;
+  padding: 0.3rem 0.55rem;
+  background: var(--bg-subcard);
+  border-top: 1px solid var(--border-color);
+  color: var(--bad);
+  font-size: 0.88rem;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.calc-missing {
+  padding: 0.8rem;
+}
+
+.calc-foot .btn-grab {
+  grid-area: 1 / 2;
+  width: auto;
+  background: var(--c-F2);
+  color: #fff;
+  border: 0;
+  border-radius: 0;
+  border-bottom: 1px solid var(--border-color);
+  padding: 0.28rem 0.8rem;
+  font-weight: 800;
+  font-size: 0.92rem;
+  white-space: nowrap;
+}
+
+html.theme-dark .btn-grab {
+  color: #0f172a;
+}
+
+.login-gate {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  background: var(--bg-page);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+  overflow-y: auto;
+}
+
+.gate-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: 1rem;
+  padding: 1.5rem;
+  width: min(30rem, 100%);
+  text-align: center;
+  display: grid;
+  gap: 0.7rem;
+}
+
+.gate-icon {
+  font-size: 2.4rem;
+  line-height: 1;
+}
+
+.gate-title {
+  margin: 0;
+  font-size: 1.5rem;
+  font-weight: 800;
+}
+
+.gate-sub {
+  margin: 0;
+  color: var(--text-dim);
+  font-weight: 600;
+}
+
+.gate-text {
+  margin: 0;
+}
+
+.gate-grading {
+  text-align: left;
+  background: var(--bg-subcard);
+  border-radius: 0.6rem;
+  padding: 0.55rem 0.75rem;
+  display: grid;
+  gap: 0.3rem;
+  font-size: 0.95rem;
+}
+
+.btn-google {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+  background: #fff;
+  color: #1f2937;
+  border: 1px solid #94a3b8;
+  border-radius: 0.55rem;
+  padding: 0.55rem 1rem;
+  font-weight: 700;
+}
+
+.btn-guest {
+  background: transparent;
+  border: 1px solid var(--border-color);
+  color: var(--text-main);
+  border-radius: 0.55rem;
+  padding: 0.35rem 0.9rem;
+  font-weight: 600;
+}
+
+.gate-guest-note {
+  margin: 0.3rem 0 0;
+  font-size: 0.85rem;
+  color: var(--text-dim);
+}
+
+.gate-status {
+  margin: 0;
+  font-weight: 600;
+}
+
+.gate-status:empty {
+  display: none;
+}
+
+.gate-error {
+  margin: 0;
+  color: var(--bad);
+  font-weight: 700;
+}
+
+html.compact body.calc-open .task-card {
+  flex-direction: row;
+  flex-wrap: wrap;
+  align-items: center;
+  align-content: flex-start;
+  gap: 0.4rem 0.6rem;
+  padding-top: 0.5rem;
+}
+
+html.compact body.calc-open .task-card>* {
+  flex: 0 0 100%;
+}
+
+html.compact body.calc-open .task-card>.launch-tag {
+  flex: 0 0 auto;
+  order: -1;
+}
+
+html.compact body.calc-open .task-card>.task-top {
+  flex: 1 1 0;
+  order: -1;
+}
+
+html.compact body.calc-open .task-card>.ans-row,
+html.compact body.calc-open .task-card>.task-actions {
+  flex: 0 0 auto;
+}
+
+html.compact body.calc-open .task-title {
+  font-size: 1.1rem;
+  line-height: 1.2;
+}
+
+html.compact body.calc-open .formula-box {
+  padding: 0.12rem 0.5rem;
+  font-size: 1.02rem;
+}
+
+html.compact body.calc-open .ans-row {
+  font-size: 1.02rem;
+}
+
+html.compact body.calc-open .hint {
+  padding: 0.15rem 0.5rem;
+  font-size: 0.88rem;
+  line-height: 1.2;
+}
+
+html.compact body.calc-open .task-actions .btn-primary,
+html.compact body.calc-open .task-actions .btn-secondary {
+  padding: 0.32rem 0.78rem;
+  font-size: 0.96rem;
+}
+
+html.compact body.calc-open .task-card>.feedback {
+  order: 1;
+  padding: 0.25rem 0.55rem;
+  font-size: 0.92rem;
+  line-height: 1.25;
+}
+
+html.compact body.calc-open .task-card>.hints {
+  display: contents;
+}
+
+html.compact body.calc-open .task-card>.hints>.hint {
+  flex: 0 0 100%;
+  order: 2;
+}
+
+html.compact body.calc-open .task-card>.hints>.btn-hint {
+  flex: 0 0 auto;
+}
+
+html.compact body.calc-open .task-card>.feedback~.hints>.hint:not(:last-of-type) {
+  display: none;
+}
+
+html.short {
+  --calc-height: min(28rem, calc(100vh - 5.8rem));
+}
+
+html.short .app-header {
+  padding: 0.15rem 0.75rem 0.25rem;
+}
+
+html.short .app-icon {
+  font-size: 1.1rem;
+  line-height: 1;
+}
+
+html.short .app-title {
+  font-size: 1rem;
+}
+
+html.short .part-strip {
+  margin-top: 0.2rem;
+}
+
+html.short .part-tab {
+  padding: 0.08rem 0.5rem 0.14rem;
+}
+
+html.short .part-bar {
+  height: 0.22rem;
+  margin-top: 0.08rem;
+}
+
+html.short .workbench {
+  padding-top: 0.35rem;
+  padding-bottom: 0.35rem;
+}
+
+html.short .task-card {
+  gap: 0.45rem;
+  padding: 0.65rem 0.85rem;
+}
+
+html.short .rec-field {
+  padding: 0.3rem 0.45rem;
+}
+
+html.short .calc-head {
+  padding: 0.1rem 0.6rem;
+}
+
+html.short body.calc-open .task-card {
+  padding-bottom: calc(var(--calc-height) + 0.1rem);
+}
+
+html.short body.calc-open .task-actions .btn-ghost {
+  padding: 0.3rem 0.6rem;
+  font-size: 0.94rem;
+}
+
+html.short .calc-panel {
+  display: grid;
+  grid-template: auto minmax(0, 1fr) auto / minmax(0, 1fr) auto;
+  bottom: 0.25rem;
+}
+
+html.short .calc-panel.calc-left {
+  left: 1rem;
+  right: auto;
+  bottom: 0.25rem;
+}
+
+html.short .calc-head {
+  grid-area: 1 / 1;
+}
+
+html.short .calc-drag {
+  display: none;
+}
+
+html.short .calc-foot {
+  display: contents;
+}
+
+html.short .calc-foot .btn-grab {
+  grid-area: 1 / 2;
+  width: auto;
+  border-radius: 0;
+  padding: 0.22rem 0.7rem;
+  font-size: 0.92rem;
+}
+
+html.short .calc-host {
+  grid-area: 2 / 1 / 3 / 3;
+}
+
+html.short .calc-msg {
+  grid-area: 3 / 1 / 4 / 3;
+  padding: 0.3rem 0.55rem;
+  background: var(--bg-subcard);
+  border-top: 1px solid var(--border-color);
+}
+
+html.short .opts {
+  gap: 0.3rem;
+}
+
+html.short .opt {
+  padding: 0.36rem 0.75rem;
+}
+
+@media (max-width: 900px) {
+  body {
+    height: auto;
+    display: block;
+  }
+
+  .workbench {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .stage {
+    aspect-ratio: 760 / 520;
+    flex: none;
+  }
+
+  .foot-row {
+    height: auto;
+    min-height: 2.3rem;
+    flex-wrap: wrap;
+    overflow: visible;
+  }
+
+  .task-card {
+    overflow: visible;
+  }
+
+  .calc-panel,
+  .calc-panel.calc-left {
+    position: static;
+    width: auto;
+    max-width: none;
+    height: 28rem;
+    margin: 0 0.65rem 0.65rem;
+  }
+
+  body.calc-open .task-card {
+    padding-bottom: 0.9rem;
+  }
+}
+
+@media print {
+
+  .calc-panel,
+  .app-header {
+    display: none;
+  }
+}
+
+.group-import-box {
+  background: var(--bg-subcard);
+  border: 2px solid var(--accent);
+  border-radius: 0.75rem;
+  padding: 0.7rem 0.85rem;
+  margin-bottom: 0.75rem;
+  display: grid;
+  gap: 0.55rem;
+}
+.group-match-banner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.55rem;
+  padding: 0.55rem 0.7rem;
+  border-radius: 0.6rem;
+  background: rgba(21, 128, 61, 0.12);
+  border: 1.5px solid var(--good);
+}
+.group-match-sub {
+  font-size: 0.84rem;
+  color: var(--text-muted);
+  font-weight: 600;
+  margin-top: 0.1rem;
+}
+.group-picker-head {
+  font-size: 0.84rem;
+  line-height: 1.35;
+  color: var(--text-muted);
+}
+.group-picker-head strong { color: var(--text-main); }
+.group-picker-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  align-items: center;
+}
+.group-picker-row select {
+  flex: 1 1 13rem;
+  min-width: 0;
+  padding: 0.42rem 0.55rem;
+  border: 1.5px solid var(--border-color);
+  border-radius: 0.5rem;
+  background: var(--bg-card);
+  color: var(--text-main);
+  font: inherit;
+  font-size: 0.86rem;
+  font-weight: 700;
+}
+
+.btn-test { background: var(--bg-subcard); color: var(--text-main); border: 2px solid var(--border-color); border-radius: 0.55rem; padding: 0.3rem 0.6rem; font-weight: 700; font-size: 0.9rem; white-space: nowrap; }
+.btn-test:hover:not(:disabled) { border-color: var(--accent); }
+.btn-test.on { border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); }
+.btn-test:disabled { opacity: 0.6; }
+</style>
+  <style>
+    .scene-svg { width: 100%; height: auto; display: block; border-radius: 12px; }
+    .svg-bg { fill: #ffffff; }
+    .theme-dark .svg-bg { fill: #0f172a; }
+    .svg-title { font-family: 'Outfit', system-ui, sans-serif; font-size: 18px; font-weight: 800; fill: #0f172a; }
+    .theme-dark .svg-title { fill: #f8fafc; }
+    .svg-sub { font-family: 'Outfit', system-ui, sans-serif; font-size: 13.5px; font-weight: 700; fill: #334155; }
+    .theme-dark .svg-sub { fill: #cbd5e1; }
+    .svg-tick { font-family: 'Outfit', system-ui, sans-serif; font-size: 13px; font-weight: 700; fill: #475569; }
+    .theme-dark .svg-tick { fill: #94a3b8; }
+    .svg-axis-label { font-family: 'Outfit', system-ui, sans-serif; font-size: 15px; font-weight: 800; fill: #0f172a; }
+    .theme-dark .svg-axis-label { fill: #f8fafc; }
+    .svg-accent-cyan { font-family: 'Outfit', system-ui, sans-serif; font-size: 13.5px; font-weight: 800; fill: #0284c7; }
+    .svg-accent-purple { font-family: 'Outfit', system-ui, sans-serif; font-size: 13.5px; font-weight: 800; fill: #7c3aed; }
+    .svg-accent-teal { font-family: 'Outfit', system-ui, sans-serif; font-size: 13.5px; font-weight: 800; fill: #0f766e; }
+    .svg-accent-amber { font-family: 'Outfit', system-ui, sans-serif; font-size: 13.5px; font-weight: 800; fill: #b45309; }
+    .g-grid { stroke: #cbd5e1; stroke-width: 1.25; }
+    .theme-dark .g-grid { stroke: #334155; }
+    .g-grid-minor { stroke: #e2e8f0; stroke-width: 0.75; }
+    .theme-dark .g-grid-minor { stroke: #1e293b; }
+    .g-tick-major { stroke: #0f172a; stroke-width: 1.8; }
+    .theme-dark .g-tick-major { stroke: #e2e8f0; }
+    .g-tick-minor { stroke: #475569; stroke-width: 1.2; }
+    .theme-dark .g-tick-minor { stroke: #94a3b8; }
+    .g-axis { stroke: #0f172a; stroke-width: 2.4; stroke-linecap: round; }
+    .theme-dark .g-axis { stroke: #e2e8f0; }
+    .graph-svg { cursor: crosshair; }
+    .popper-picker { display: grid; gap: 0.4rem; padding: 0.55rem 0.7rem; background: var(--bg-subcard); border: 1.5px solid var(--accent); border-radius: 0.6rem; margin-bottom: 0.35rem; }
+    .popper-picker select { font: inherit; font-weight: 700; padding: 0.35rem 0.55rem; border: 2px solid var(--accent); border-radius: 0.45rem; background: var(--bg-card); color: var(--text-main); }
+    .popper-desc { font-size: 0.88rem; color: var(--text-main); background: color-mix(in srgb, var(--accent) 10%, var(--bg-card)); border-left: 3px solid var(--accent); padding: 0.35rem 0.6rem; border-radius: 0.35rem; }
+  </style>
+
+  <style>
+/* === assets/public-lab/start.css === */
+.public-start { position: fixed; inset: 0; z-index: 200; overflow-y: auto; display: flex; padding: 1rem; background: var(--bg-page); }
+.ps-card { margin: auto; width: min(34rem, 100%); display: grid; gap: 0.6rem; }
+.ps-home { justify-self: start; font-weight: 800; color: var(--accent); }
+.ps-card h1 { margin: 0; font-size: 2.1rem; line-height: 1.1; font-weight: 800; display: flex; align-items: center; gap: 0.7rem; }
+.ps-card h2 { margin: 0.6rem 0 0; font-size: 1.1rem; }
+.ps-about { margin: 0; font-size: 1.1rem; }
+.ps-open, .ps-path { display: grid; gap: 0.1rem; text-align: left; border-radius: 0.7rem; padding: 0.7rem 1rem; }
+.ps-open { background: #0369a1; color: #fff; border: 0; padding: 0.9rem 1rem; }
+.ps-open:hover { background: #075985; }
+.ps-open strong { font-size: 1.35rem; }
+.ps-row { display: flex; gap: 0.4rem; }
+.ps-path { flex: 1; min-width: 0; background: var(--bg-card); color: var(--text-main); border: 2px solid var(--border-color); }
+.ps-path:hover { border-color: var(--accent); }
+.ps-path strong { font-size: 1.1rem; }
+.ps-path em { font-style: normal; font-weight: 700; color: var(--good); }
+.ps-over { background: transparent; color: var(--text-main); border: 1px solid var(--border-color); border-radius: 0.7rem; padding: 0 0.7rem; font-weight: 600; font-size: 0.9rem; }
+.ps-over[data-sure] { border-color: var(--bad); color: var(--bad); }
+.ps-small { margin: 0.4rem 0 0; font-size: 0.92rem; color: var(--text-dim); }
+.public-where { font-weight: 700; font-size: 0.88rem; color: var(--text-dim); }
+
+.part-strip { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+.foot-row { gap: 0.35rem 0.3rem; }
+#setLabel { min-width: 6.6rem; }
+.idea { padding: 0.55rem 0.75rem; border-radius: 0.6rem; background: var(--bg-subcard); border: 1px solid var(--border-subtle); display: grid; gap: 0.25rem; justify-items: start; }
+.idea p { margin: 0; font-size: 1.05rem; }
+.open-graph svg { display: block; width: 100%; height: auto; }
+.open-seg { display: flex; flex-wrap: wrap; align-items: center; gap: 0.35rem; font-weight: 700; }
+.fl-pt-other { opacity: 0.3; }
+
+@media (max-width: 600px) {
+  #setLabel { flex: 1 0 100%; }
+  .cam-bar { gap: 0.15rem; }
+  .cam-btn { font-size: 0.62rem; padding: 0.1rem 0.25rem; }
+  .part-tab { padding: 0.2rem 0.25rem; }
+  .part-name { white-space: normal; font-size: 0.74rem; line-height: 1.15; text-align: center; min-height: 2.6em; }
+  #dataTable { overflow-x: auto; }
+  .data-table { min-width: 30rem; }
+}
+
+.open-hills { flex: 1 0 100%; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.3rem 0.9rem; }
+.open-hills.open-set { flex: 1 1 0; min-width: 0; }   .open-hills.open-four { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.open-hill select { font: inherit; font-size: 0.85rem; padding: 0 0.3rem; line-height: 1.1; border-radius: 0.4rem; min-width: 0; }
+.open-hill { display: grid; font-size: 0.92rem; font-weight: 700; }
+.open-hill input { width: 100%; accent-color: var(--pe); }
+.open-hill strong { font-variant-numeric: tabular-nums; }
+.open-key { display: flex; flex-wrap: wrap; gap: 0.2rem 1rem; font-weight: 700; font-size: 0.95rem; }
+.open-key span::before { content: ''; display: inline-block; width: 0.8rem; height: 0.8rem; border-radius: 0.2rem; background: var(--c); margin-right: 0.35rem; vertical-align: -0.05rem; }
+.open-scrub { width: calc(500 / 580 * 100% + 16px); margin: 0 0 0 calc(62 / 580 * 100% - 8px); accent-color: var(--accent); }
+@media (max-width: 600px) {
+  .open-hills { grid-template-columns: 1fr; }
+  .open-hills.open-four { grid-template-columns: 1fr 1fr; }
+  .open-hills.open-set { flex: 1 0 100%; }
+  .open-table { min-width: 42rem; }
+  .ctl-note { white-space: normal; }
+}
+#openMath { text-align: left; font-size: 1.05rem; }
+.open-pull { flex: 1 1 12rem; min-width: 0; display: flex; align-items: center; gap: 0.35rem; font-weight: 700; }
+.open-pull input { flex: 1; min-width: 0; accent-color: var(--accent); }
+.open-pull .btn-test { min-width: 2.2rem; }
+.open-rig { display: flex; align-items: center; gap: 0.4rem; }
+.open-rig .open-hill { display: flex; align-items: center; gap: 0.3rem; }
+</style>
+</head>
+<body>
+
+  <div id="publicStart" class="public-start" hidden></div>
+
+  <header class="app-header">
+    <div class="header-row">
+      <div class="header-left">
+        <span class="app-icon" aria-hidden="true">🚀</span>
+        <h1 class="app-title">Jumpeez Pop-Up Energy Challenge</h1>
+      </div>
+      <div class="header-right">
+        <span id="publicWhere" class="public-where"></span>
+        <button type="button" id="btnStartMenu" class="btn-tool">☰ Menu</button>
+        <button type="button" id="btn-projector-mode" class="btn-tool" title="Big text and extra contrast for the classroom projector">🖥️ Projector</button>
+        <button type="button" id="btn-theme-toggle" class="btn-tool" title="Toggle light / dark theme">🌙 Dark</button>
+      </div>
+    </div>
+    <nav id="partStrip" class="part-strip" aria-label="Parts"></nav>
+  </header>
+
+  <main class="workbench">
+    <section class="card stage-card" aria-label="Picture">
+      <div id="stage" class="stage" tabindex="0" role="img" aria-label="Bench guide or graph for the current step."></div>
+      <div class="stage-foot">
+        <div id="stageCtl" class="foot-row"></div>
+        <div id="dataTable" class="table-wrapper" tabindex="0" role="region" aria-label="Your Jumpeez data table" hidden></div>
+      </div>
+    </section>
+
+    <section class="card task-card" id="taskCard" aria-live="polite"></section>
+  </main>
+
+  <script>
+// === Unit_3/jumpeez_lab/js/site.public.js ===
+window.Site = {
+  id: 'public',
+  graded: false,
+  anyPart: true,
+  readTime: false,
+  virtual: true,
+  saveKey: 'jl_public_v1',
+  title: 'Jumpeez Pop-Up Energy Challenge',
+  about: 'Pop a virtual spring toy, measure how high it jumps, and use a graph to find mystery masses.',
+  ngss: 'HS-PS3-1 and HS-PS3-2',
+  openAbout: 'Choose a spring, press it down, stack washers, and pop it.',
+  paths: [
+    { id: 'patterns', label: 'Patterns', about: 'Easy numbers. Twice the mass, half the height.', tier: 'conceptual' },
+    { id: 'calculate', label: 'Calculate', about: 'The same lab with a new toy. You calculate the new heights yourself.', tier: 'cp' }
+  ],
+  ideas: [
+    'Pop the medium spring with no washers, then with 2. The mass doubles. What happens to the height?',
+    'How many washers make the medium spring jump one third as high as it does with none?',
+    'Press the medium spring all the way, then halfway. Does it jump half as high?',
+    'Find the number of washers that makes the stiff spring jump as high as a medium spring with none.',
+    'Record 3 pops with different washers and turn on the trendline. Predict the height with 5 washers, then test it.',
+    'Pop one spring with 0, 2 and 4 washers and show the math each time. What stays the same?',
+    'Find two different setups that both jump 60 cm.'
+  ]
+};
+
+// === Unit_3/jumpeez_lab/js/text.js ===
+(function () {
+  const SUB_RE = /\b(L|F|k|x|PE|W|E|m|h)_(0|1|2|3|s|g|eff|real|max|series|total|avg|base|obj|object|new|original)\b/g;
+  const NBSP = '\u00a0';
+  window.subHTML = str => String(str).split(/(<[^>]+>)/).map(part => (part.startsWith('<') ? part : part
+    .replace(SUB_RE, '$1<sub>$2</sub>')
+    .replace(/(\d)\s+(?=(?:m\/s²|N\/m|cm|mm|kg|m|N|J|s|times)(?![A-Za-z]))/g, '$1' + NBSP)
+    .replace(/\s+([=−+×÷])\s+/g, NBSP + '$1' + NBSP)
+  )).join('');
+  window.SUB_RE = SUB_RE;
+})();
+
+// === Unit_3/jumpeez_lab/js/physics.js ===
+(function (root) {
+  const G = 10;
+
+  const HW = {
+    G,
+    JUMPEE_MIN_G: 1,
+    JUMPEE_MAX_G: 150,
+    SCREW_MIN_G: 0.2,
+    SCREW_MAX_G: 40,
+    WASHER_MIN_G: 0.5,
+    WASHER_MAX_G: 60,
+    MASS_MIN_G: 2,
+    MASS_MAX_G: 350,
+    HEIGHT_MIN_CM: 5,
+    HEIGHT_MAX_CM: 300,
+    TRIALS: [
+      { id: 1, washers: 0, label: '0 Washers (Jumpee + Rivet)', short: '0 W' },
+      { id: 2, washers: 1, label: '1 Washer',  short: '1 W' },
+      { id: 3, washers: 2, label: '2 Washers', short: '2 W' },
+      { id: 4, washers: 3, label: '3 Washers', short: '3 W' },
+      { id: 5, washers: 4, label: '4 Washers', short: '4 W' }
+    ],
+    MYSTERIES: [
+      { id: 'A', label: 'Mystery Mass #1', color: '#d97706' },
+      { id: 'B', label: 'Mystery Mass #2', color: '#7c3aed' },
+      { id: 'C', label: 'Mystery Mass #3', color: '#0284c7' }
+    ]
+  };
+
+  function parseNum(raw) {
+    if (typeof raw === 'number') return Number.isFinite(raw) ? raw : null;
+    const s = String(raw === null || raw === undefined ? '' : raw).trim().replace(/,/g, '').replace(/−/g, '-');
+    if (!s || !/^-?(\d+(\.\d*)?|\.\d+)$/.test(s)) return null;
+    const n = Number(s);
+    return Number.isFinite(n) ? n : null;
+  }
+
+  function fmt(n, digits = 3) {
+    if (n === null || n === undefined || !Number.isFinite(Number(n))) return '';
+    const v = Number(Number(n).toFixed(digits));
+    return String(Object.is(v, -0) ? 0 : v);
+  }
+
+  function close(got, want, rel = 0.04, abs = 0.005) {
+    if (!Number.isFinite(got) || !Number.isFinite(want)) return false;
+    return Math.abs(got - want) <= Math.max(abs, Math.abs(want) * rel);
+  }
+
+  function stack(lines) {
+    return `<div class="stack">${lines.map(l => `<div>${l}</div>`).join('')}</div>`;
+  }
+
+  const peG = (m_kg, h_m) => m_kg * G * h_m;
+  const predictHeight = (e_J, m_kg) => (m_kg > 0 ? e_J / (m_kg * G) : 0);
+  const predictTotalMassKg = (e_J, h_m) => (h_m > 0 ? e_J / (G * h_m) : 0);
+  const predictTotalMassG = (e_J, h_m) => predictTotalMassKg(e_J, h_m) * 1000;
+  const attachedMassG = (m_total_g, base_g) => Math.max(0, m_total_g - base_g);
+  const pctDiff = (pred, actual) => (actual > 0 ? (Math.abs(pred - actual) / actual) * 100 : 0);
+
+  function avgEnergy(trials) {
+    const valid = (trials || []).filter(t => t && t.m_kg > 0 && t.h_m > 0);
+    if (!valid.length) return 0;
+    const sum = valid.reduce((acc, t) => acc + peG(t.m_kg, t.h_m), 0);
+    return sum / valid.length;
+  }
+
+  function workProblem(work, needs = {}) {
+    if (!work || !Number.isFinite(work.value)) return 'Type a complete calculation into the calculator first.';
+    const raw = String(work.latex || '');
+    const hasOp = /[+\-*/×÷^]|\\frac|\\times|\\div|\\cdot|\\sqrt/.test(raw);
+    if (needs.op !== false && !hasOp) return 'Show your calculation step in the calculator (not just a single number).';
+    if (needs.sqrt && !/\\sqrt|\^\{?0\.5\}?|\^\(1\/2\)/.test(raw)) return 'Use the square root (√) button in the calculator for this calculation.';
+    return null;
+  }
+
+  function grade(q, raw) {
+    const v = parseNum(raw);
+    if (v === null) return { ok: false, mistake: 'blank', retry: true, msg: 'Enter a number first.' };
+    const want = q.want;
+    const rel = q.rel !== undefined ? q.rel : 0.04;
+    const abs = q.abs !== undefined ? q.abs : 0.005;
+    if (close(v, want, rel, abs)) return { ok: true, msg: q.okMsg || `Nice work — ${fmt(want)} ${q.unit || ''}.` };
+    if (q.traps) {
+      for (const tr of q.traps) {
+        if (tr.test(v)) return { ok: false, mistake: tr.id, retry: !!tr.retry, msg: tr.msg };
+      }
+    }
+    return { ok: false, mistake: q.mistake || 'calc', retry: !!q.retry, msg: q.badMsg || 'Check your numbers and formula, then try again.' };
+  }
+
+  function auditSetup(inp) {
+    const team = String(inp.team || '').trim();
+    const mj = parseNum(inp.m_jumpee_g);
+    const ms = parseNum(inp.m_screw_g);
+    const mw = parseNum(inp.m_washer_g);
+    const mb = parseNum(inp.m_base_g);
+    if ([mj, ms, mw, mb].some(v => v === null)) {
+      return { ok: false, mistake: 'blank', msg: 'Fill in every mass box first (Jumpee, rivet, 1 washer, and base total).' };
+    }
+    if (mj < HW.JUMPEE_MIN_G || mj > HW.JUMPEE_MAX_G) {
+      return { ok: false, mistake: 'm_range', msg: `Check your bare Jumpee mass (${fmt(mj)} g). It should be between ${HW.JUMPEE_MIN_G} and ${HW.JUMPEE_MAX_G} g.` };
+    }
+    if (ms < HW.SCREW_MIN_G || ms > HW.SCREW_MAX_G) {
+      return { ok: false, mistake: 'm_range', msg: `Check your rivet mass (${fmt(ms)} g). It should be between ${HW.SCREW_MIN_G} and ${HW.SCREW_MAX_G} g.` };
+    }
+    if (mw < HW.WASHER_MIN_G || mw > HW.WASHER_MAX_G) {
+      return { ok: false, mistake: 'm_range', msg: `Check your single washer mass (${fmt(mw)} g). It should be between ${HW.WASHER_MIN_G} and ${HW.WASHER_MAX_G} g.` };
+    }
+    const wantBase = mj + ms;
+    if (!close(mb, wantBase, 0.03, 0.25)) {
+      return { ok: false, mistake: 'base_add', msg: `Base mass = Jumpee + Rivet = ${fmt(mj)} + ${fmt(ms)} = ${fmt(wantBase, 2)} g. Re-check your addition.` };
+    }
+    return {
+      ok: true,
+      data: {
+        team: team || 'Team',
+        m_jumpee_g: Number(mj.toFixed(2)),
+        m_screw_g: Number(ms.toFixed(2)),
+        m_washer_g: Number(mw.toFixed(2)),
+        m_base_g: Number(mb.toFixed(2))
+      }
+    };
+  }
+
+  function auditTrial(inp, prevTrials = [], setup = null, washers = 0) {
+    const m_g = parseNum(inp.m_g);
+    const hasKgInp = inp.m_kg !== undefined && inp.m_kg !== null && String(inp.m_kg).trim() !== '';
+    const m_kg = hasKgInp ? parseNum(inp.m_kg) : (m_g !== null ? m_g / 1000 : null);
+    const h1 = parseNum(inp.h1_cm), h2 = parseNum(inp.h2_cm), h3 = parseNum(inp.h3_cm);
+    const h_avg_cm = parseNum(inp.h_avg_cm), h_m = parseNum(inp.h_m);
+    if ([m_g, m_kg, h1, h2, h3, h_avg_cm, h_m].some(v => v === null)) {
+      return { ok: false, mistake: 'blank', msg: 'Fill in the mass (g), all 3 pop heights, the average (cm), and height (m).' };
+    }
+    if (m_g < HW.MASS_MIN_G || m_g > HW.MASS_MAX_G) {
+      return { ok: false, mistake: 'm_range', msg: `Total mass (${fmt(m_g)} g) is outside expected lab range (${HW.MASS_MIN_G}–${HW.MASS_MAX_G} g). Check your addition.` };
+    }
+    if (setup && setup.m_base_g > 0 && setup.m_washer_g > 0) {
+      const expG = setup.m_base_g + washers * setup.m_washer_g;
+      if (!close(m_g, expG, 0.12, 1.5)) {
+        return { ok: false, mistake: 'm_washer_sum', msg: `Expected about ${fmt(expG, 1)} g (${fmt(setup.m_base_g, 1)} g base + ${washers} × ${fmt(setup.m_washer_g, 1)} g). Re-check your total mass!` };
+      }
+    }
+    if (hasKgInp) {
+      if (close(m_kg, m_g, 0.05, 0.1) && m_g >= 1) {
+        return { ok: false, mistake: 'g_not_kg', msg: `Did you forget to divide grams by 1,000? ${fmt(m_g)} g ÷ 1,000 = ${fmt(m_g / 1000, 4)} kg.` };
+      }
+      if (!close(m_kg, m_g / 1000, 0.03, 0.0005)) {
+        return { ok: false, mistake: 'g_to_kg', msg: `Check your g → kg conversion: divide ${fmt(m_g)} g by 1,000.` };
+      }
+    }
+    const prev = prevTrials.length ? prevTrials[prevTrials.length - 1] : null;
+    if (prev && m_g <= prev.m_g + 0.2) {
+      return { ok: false, mistake: 'm_not_inc', msg: `Adding another washer must make total mass greater than your previous trial (${fmt(prev.m_g)} g).` };
+    }
+    for (const [k, h] of [['Pop 1', h1], ['Pop 2', h2], ['Pop 3', h3]]) {
+      if (h < HW.HEIGHT_MIN_CM || h > HW.HEIGHT_MAX_CM) {
+        return { ok: false, mistake: 'h_range', msg: `${k} (${fmt(h)} cm) is outside realistic meter-stick range (${HW.HEIGHT_MIN_CM}–${HW.HEIGHT_MAX_CM} cm).` };
+      }
+    }
+    const wantAvg = (h1 + h2 + h3) / 3;
+    if (!close(h_avg_cm, wantAvg, 0.03, 1.0)) {
+      return { ok: false, mistake: 'avg_err', msg: `Re-check your average: add (${fmt(h1)} + ${fmt(h2)} + ${fmt(h3)}) and divide by 3.` };
+    }
+    if (close(h_m, h_avg_cm, 0.05, 0.1) && h_avg_cm >= 4) {
+      return { ok: false, mistake: 'cm_not_m', msg: `It looks like you entered centimeters (${fmt(h_m)}) in the meters box. Divide cm by 100!` };
+    }
+    if (!close(h_m, h_avg_cm / 100, 0.03, 0.01)) {
+      return { ok: false, mistake: 'cm_to_m', msg: `Convert average height (${fmt(h_avg_cm)} cm) to meters by dividing by 100.` };
+    }
+    if (prev && h_m > prev.h_m * 1.18) {
+      return { ok: false, mistake: 'h_increased', msg: `A heavier Jumpee (${fmt(m_g)} g) jumped much higher than a lighter one (${fmt(prev.m_g)} g). Re-check your meter stick readings!` };
+    }
+    const pe = peG(m_kg, h_m);
+    return {
+      ok: true,
+      row: {
+        washers,
+        m_g: Number(m_g.toFixed(2)),
+        m_kg: Number(m_kg.toFixed(4)),
+        pops: [h1, h2, h3],
+        h_avg_cm: Number(h_avg_cm.toFixed(1)),
+        h_m: Number(h_m.toFixed(3)),
+        pe_J: Number(pe.toFixed(4))
+      }
+    };
+  }
+
+  function auditMysteryHeight(inp) {
+    const h1 = parseNum(inp.h1_cm), h2 = parseNum(inp.h2_cm), h3 = parseNum(inp.h3_cm);
+    const h_avg_cm = parseNum(inp.h_avg_cm), h_m = parseNum(inp.h_m);
+    if ([h1, h2, h3, h_avg_cm, h_m].some(v => v === null)) {
+      return { ok: false, mistake: 'blank', msg: 'Enter all 3 pop heights, their average (cm), and height in meters.' };
+    }
+    for (const [k, h] of [['Pop 1', h1], ['Pop 2', h2], ['Pop 3', h3]]) {
+      if (h < HW.HEIGHT_MIN_CM || h > HW.HEIGHT_MAX_CM) {
+        return { ok: false, mistake: 'h_range', msg: `${k} (${fmt(h)} cm) is outside realistic meter-stick range (${HW.HEIGHT_MIN_CM}–${HW.HEIGHT_MAX_CM} cm).` };
+      }
+    }
+    const wantAvg = (h1 + h2 + h3) / 3;
+    if (!close(h_avg_cm, wantAvg, 0.03, 1.0)) {
+      return { ok: false, mistake: 'avg_err', msg: `Re-check your average: (${fmt(h1)} + ${fmt(h2)} + ${fmt(h3)}) ÷ 3.` };
+    }
+    if (close(h_m, h_avg_cm, 0.05, 0.1) && h_avg_cm >= 4) {
+      return { ok: false, mistake: 'cm_not_m', msg: `It looks like you entered cm (${fmt(h_m)}) in the meters box. Divide by 100!` };
+    }
+    if (!close(h_m, h_avg_cm / 100, 0.03, 0.01)) {
+      return { ok: false, mistake: 'cm_to_m', msg: `Convert ${fmt(h_avg_cm)} cm to meters by dividing by 100.` };
+    }
+    return {
+      ok: true,
+      data: {
+        pops: [h1, h2, h3],
+        h_avg_cm: Number(h_avg_cm.toFixed(1)),
+        h_m: Number(h_m.toFixed(3))
+      }
+    };
+  }
+
+  function sampleData() {
+    return {
+      setup: {
+        safety: [true, true, true],
+        team: 'Sample Squad',
+        groupMembers: [
+          { studentId: 'preview', name: 'Preview Student', isPrimary: true, rosterVerified: true },
+          { name: 'Alex Rivera', isPrimary: false, rosterVerified: true }
+        ],
+        m_jumpee_g: 8.0,
+        m_screw_g: 2.0,
+        m_washer_g: 5.0,
+        m_base_g: 10.0
+      },
+      trials: [
+        { washers: 0, m_g: 10.0, m_kg: 0.010, pops: [118, 121, 121], h_avg_cm: 120.0, h_m: 1.20, pe_J: 0.120 },
+        { washers: 1, m_g: 15.0, m_kg: 0.015, pops: [78, 81, 81],    h_avg_cm: 80.0,  h_m: 0.80, pe_J: 0.120 },
+        { washers: 2, m_g: 20.0, m_kg: 0.020, pops: [58, 60, 62],    h_avg_cm: 60.0,  h_m: 0.60, pe_J: 0.120 },
+        { washers: 3, m_g: 25.0, m_kg: 0.025, pops: [46, 48, 50],    h_avg_cm: 48.0,  h_m: 0.48, pe_J: 0.120 },
+        { washers: 4, m_g: 30.0, m_kg: 0.030, pops: [39, 40, 41],    h_avg_cm: 40.0,  h_m: 0.40, pe_J: 0.120 }
+      ],
+      mysteries: {
+        A: { pops: [74, 75, 76], h_avg_cm: 75.0, h_m: 0.75, m_total_g: 16.0, m_obj_g: 6.0, locked: true },
+        B: { pops: [49, 50, 51], h_avg_cm: 50.0, h_m: 0.50, m_total_g: 24.0, m_obj_g: 14.0, locked: true },
+        C: { pops: [34, 35, 36], h_avg_cm: 35.0, h_m: 0.35, m_total_g: 34.3, m_obj_g: 24.3, locked: true }
+      }
+    };
+  }
+
+  const JL = {
+    G, HW, parseNum, fmt, close, stack,
+    peG, predictHeight, predictTotalMassKg, predictTotalMassG, attachedMassG, pctDiff, avgEnergy,
+    workProblem, grade, auditSetup, auditTrial, auditMysteryHeight, sampleData
+  };
+
+  root.JL = JL;
+  if (typeof module !== 'undefined' && module.exports) module.exports = JL;
+})(typeof window !== 'undefined' ? window : globalThis);
+
+// === Unit_3/jumpeez_lab/js/questions.js ===
+(function (root) {
+  const JL = root.JL || (typeof require === 'function' ? require('./physics') : null);
+  const { fmt, close, parseNum } = JL;
+
+  const QUIZ_SKILLS = {
+    trendline: 'Reading total mass from a Height vs. Mass trendline',
+    subtract:  'Subtracting Jumpee + rivet mass to isolate attached object mass',
+    scale:     'Predicting height when mass doubles or triples',
+    energy:    'Calculating gravitational potential energy (PE_g = m · g · h)',
+    loss:      'Explaining real-world energy losses'
+  };
+
+  function pick(arr) { return arr[Math.floor(Math.random() * arr.length)]; }
+
+  function buildQuiz(tier = 'cp') {
+    const E1 = pick([0.12, 0.16, 0.20, 0.24]);
+    const h1 = pick([0.40, 0.50, 0.80]);
+    const mKg1 = Number((E1 / (10 * h1)).toFixed(4));
+    const mG1 = Number((mKg1 * 1000).toFixed(1));
+    const sampleTrials = [10, 15, 20, 25, 30].map(mg => ({
+      m_g: mg,
+      m_kg: mg / 1000,
+      h_m: Number((E1 / (10 * (mg / 1000))).toFixed(3))
+    }));
+    const q1 = {
+      id: 'q_trendline', skill: 'trendline', type: 'graph',
+      E: E1, hQuery: h1, trials: sampleTrials,
+      ask: `Look at this calibration trendline (E<sub>total</sub> = ${fmt(E1, 2)} J). A mystery Jumpee jumped h = ${fmt(h1, 2)} m. Follow the dashed guide on the graph to find its TOTAL mass in grams.`,
+      formula: 'Read Total Mass (g) straight off the horizontal axis',
+      sym: 'm_total', unit: 'g', want: mG1, abs: 1.5, rel: 0.08, calc: false,
+      needs: { op: false },
+      explain: `Following the dashed line from h = ${fmt(h1, 2)} m to the curve and down to the horizontal axis gives m_total = ${fmt(mG1, 1)} g.`
+    };
+
+    const baseG2 = pick([9, 10, 12, 14]);
+    const objG2 = pick([7, 11, 15, 18, 22]);
+    const totG2 = baseG2 + objG2;
+    const q2 = {
+      id: 'q_subtract', skill: 'subtract', type: 'calc',
+      baseG: baseG2, totG: totG2,
+      ask: `A Jumpee + rivet alone has a mass of ${baseG2} g. When a mystery topper is placed on its rivet, the trendline shows a total mass of ${totG2} g. What is the mass of the attached mystery topper alone?`,
+      formula: 'm<sub>object</sub> = m<sub>total</sub> − m<sub>base</sub>',
+      note: `Subtract Jumpee + rivet (${baseG2} g) from total (${totG2} g)`,
+      sym: 'm<sub>object</sub>', unit: 'g', want: objG2, abs: 0.2, rel: 0.02, calc: true,
+      needs: { op: true },
+      explain: `Subtract the Jumpee + rivet base mass: ${totG2} g − ${baseG2} g = ${objG2} g.`
+    };
+
+    const mult = pick([2, 3]);
+    const hBase3 = mult === 2 ? pick([0.80, 1.00, 1.20, 1.40]) : pick([0.90, 1.20, 1.50]);
+    const wantH3 = Number((hBase3 / mult).toFixed(2));
+    const q3 = tier === 'conceptual'
+      ? {
+        id: 'q_scale', skill: 'scale', type: 'choice',
+        hBase: hBase3, mult,
+        ask: `A Jumpee jumps ${fmt(hBase3)} m high. You stack washers onto its rivet until its total mass is ${mult}× heavier (same Jumpee, same push). How high will it jump now?`,
+        options: [
+          { id: 'same', label: `Still ${fmt(hBase3)} m (mass does not change height)` },
+          { id: 'div',  label: `${fmt(wantH3)} m (${mult}× lower because the same energy lifts ${mult}× the mass)` },
+          { id: 'mul',  label: `${fmt(hBase3 * mult)} m (${mult}× higher because it is heavier)` }
+        ],
+        wantChoice: 'div',
+        explain: `The Jumpee stores the same elastic energy E_total. Lifting ${mult}× the mass means it reaches 1/${mult} the height (${fmt(wantH3)} m).`
+      }
+      : {
+        id: 'q_scale', skill: 'scale', type: 'calc',
+        hBase: hBase3, mult,
+        ask: `A Jumpee reaches ${fmt(hBase3)} m high. If you attach washers so its total mass becomes ${mult}× larger (same stored energy), calculate its new ideal peak height.`,
+        formula: 'h<sub>new</sub> = h<sub>original</sub> ÷ mass multiplier',
+        note: 'Same stored energy → same m · g · h',
+        sym: 'h<sub>new</sub>', unit: 'm', want: wantH3, abs: 0.02, rel: 0.04, calc: true,
+        needs: { op: true },
+        explain: `Because E_total = m · g · h stays constant, ${mult}× the mass gives h_new = ${fmt(hBase3)} ÷ ${mult} = ${fmt(wantH3)} m.`
+      };
+
+    const mG4 = pick([20, 25, 40, 50]);
+    const h4 = pick([0.40, 0.50, 0.60, 0.80]);
+    const wantPE4 = Number(((mG4 / 1000) * 10 * h4).toFixed(3));
+    const q4 = {
+      id: 'q_energy', skill: 'energy', type: 'calc',
+      mG: mG4, h: h4,
+      ask: `A ${mG4} g Jumpee with washers reaches a peak height of ${fmt(h4, 2)} m (g = 10 m/s²). Convert grams to kg first, then calculate its peak gravitational potential energy (PE<sub>g</sub>).`,
+      formula: 'PE<sub>g</sub> = (m ÷ 1,000) × 10 × h',
+      note: `Convert ${mG4} g → kg first, then multiply by 10 × ${fmt(h4, 2)} m`,
+      sym: 'PE<sub>g</sub>', unit: 'J', want: wantPE4, abs: 0.005, rel: 0.04, calc: true,
+      needs: { op: true },
+      explain: `${mG4} g = ${fmt(mG4 / 1000, 3)} kg, so PE_g = ${fmt(mG4 / 1000, 3)} × 10 × ${fmt(h4, 2)} = ${fmt(wantPE4, 3)} J.`
+    };
+
+    const q5 = {
+      id: 'q_loss', skill: 'loss', type: 'choice',
+      ask: 'In lab, a team predicted a mystery Jumpee would reach 0.60 m, but it only reached 0.54 m. What best explains why real jumps fall slightly short of ideal?',
+      options: [
+        { id: 'destroy', label: 'Energy was destroyed halfway up the jump.' },
+        { id: 'loss',    label: 'Some stored mechanical energy transferred into air drag, sound, and bending friction in the mesh.' },
+        { id: 'gravity', label: 'Gravity stopped acting before the Jumpee reached its peak.' }
+      ],
+      wantChoice: 'loss',
+      explain: 'Energy is never destroyed—some mechanical energy leaves through air resistance, sound, and internal friction in the mesh.'
+    };
+
+    return [q1, q2, q3, q4, q5];
+  }
+
+  function quizQuestion(it) {
+    return {
+      ask: it.ask,
+      formula: it.formula || '',
+      note: it.note || '',
+      sym: it.sym || '',
+      unit: it.unit || '',
+      calc: !!it.calc,
+      needs: it.needs || {},
+      options: it.options || []
+    };
+  }
+
+  function gradeQuiz(items, answers) {
+    const results = [], mistakes = [], skills = {};
+    let score = 0;
+    items.forEach((it, i) => {
+      const a = answers[i] || {};
+      let ok = false;
+      if (it.type === 'choice') {
+        ok = a.choice === it.wantChoice;
+      } else {
+        const v = parseNum(a.value);
+        ok = v !== null && close(v, it.want, it.rel || 0.04, it.abs || 0.01);
+      }
+      if (ok) score++;
+      else mistakes.push(`quiz_${it.skill}`);
+      skills[it.skill] = ok;
+      results.push({ ok, skill: it.skill, msg: it.explain });
+    });
+    const total = items.length;
+    const percent = Math.round((score / total) * 100);
+    return { score, total, percent, results, mistakes, skills };
+  }
+
+  const Q = { QUIZ_SKILLS, buildQuiz, quizQuestion, gradeQuiz };
+  Object.assign(JL, Q);
+  if (typeof module !== 'undefined' && module.exports) module.exports = Q;
+})(typeof window !== 'undefined' ? window : globalThis);
+
+// === Unit_3/jumpeez_lab/js/scene.js ===
+(function () {
+  const JL = window.JL;
+  const esc = s => String(s === null || s === undefined ? '' : s).replace(/[&<>"]/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[m]));
+
+  function meshDefs() {
+    return `<defs>
+      <pattern id="jmesh" width="4" height="4" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+        <line x1="0" y1="0" x2="0" y2="4" stroke="#b45309" stroke-width="0.7"/>
+        <line x1="0" y1="0" x2="4" y2="0" stroke="#b45309" stroke-width="0.7"/>
+      </pattern>
+    </defs>`;
+  }
+
+  function drawJumpee(cx, bottomY, hPx, masses = 0, compressed = false) {
+    const topY = bottomY - hPx;
+    const r = compressed ? Math.max(5.5, hPx * 0.25) : Math.max(5.5, hPx * 0.185);
+    const headCy = topY + r;
+    const neckY = topY + r * 1.85;
+    const nw = r * 0.30;
+    const bw = r * (compressed ? 1.55 : 1.12);
+    const sw = Math.max(1.0, Math.min(2.0, r * 0.12));
+    const skirtBottom = bottomY - r * 0.12;
+    const armY1 = neckY + r * 0.30;
+    const armX2 = cx - r * (compressed ? 1.48 : 1.22);
+    const armX2R = cx + r * (compressed ? 1.48 : 1.22);
+    const armY2 = neckY + r * 0.72;
+    const fLen = r * 0.20;
+    let out = '';
+
+    if (masses >= 0) {
+      const pinH = Math.max(3.5, r * 0.42);
+      const pinW = Math.max(2.6, r * 0.24);
+      const wh = Math.max(2.2, Math.min(4.2, r * 0.24));
+      const ww = Math.max(10, r * 1.45);
+      const totalH = Math.max(pinH, masses * (wh + 0.6) + 2.5);
+      out += `<rect x="${(cx - pinW / 2).toFixed(1)}" y="${(topY - totalH).toFixed(1)}" width="${pinW.toFixed(1)}" height="${totalH.toFixed(1)}" rx="1" fill="#94a3b8" stroke="#1e293b" stroke-width="0.9"/>`;
+      for (let m = 0; m < masses; m++) {
+        const wy = topY - wh - 0.6 - m * (wh + 0.7);
+        out += `<rect x="${(cx - ww / 2).toFixed(1)}" y="${wy.toFixed(1)}" width="${ww.toFixed(1)}" height="${wh.toFixed(1)}" rx="1.2" fill="#64748b" stroke="#0f172a" stroke-width="0.9"/>`;
+      }
+    }
+
+    out += `<line x1="${(cx - nw * 1.1).toFixed(1)}" y1="${armY1.toFixed(1)}" x2="${armX2.toFixed(1)}" y2="${armY2.toFixed(1)}" stroke="#1f2937" stroke-width="${(sw * 1.35).toFixed(1)}" stroke-linecap="round"/>`;
+    out += `<line x1="${armX2.toFixed(1)}" y1="${armY2.toFixed(1)}" x2="${(armX2 - fLen).toFixed(1)}" y2="${(armY2 - fLen * 0.9).toFixed(1)}" stroke="#1f2937" stroke-width="${(sw * 0.9).toFixed(1)}" stroke-linecap="round"/>`;
+    out += `<line x1="${armX2.toFixed(1)}" y1="${armY2.toFixed(1)}" x2="${(armX2 - fLen * 1.1).toFixed(1)}" y2="${(armY2 + fLen * 0.35).toFixed(1)}" stroke="#1f2937" stroke-width="${(sw * 0.9).toFixed(1)}" stroke-linecap="round"/>`;
+    out += `<line x1="${(cx + nw * 1.1).toFixed(1)}" y1="${armY1.toFixed(1)}" x2="${armX2R.toFixed(1)}" y2="${armY2.toFixed(1)}" stroke="#1f2937" stroke-width="${(sw * 1.35).toFixed(1)}" stroke-linecap="round"/>`;
+    out += `<line x1="${armX2R.toFixed(1)}" y1="${armY2.toFixed(1)}" x2="${(armX2R + fLen).toFixed(1)}" y2="${(armY2 - fLen * 0.9).toFixed(1)}" stroke="#1f2937" stroke-width="${(sw * 0.9).toFixed(1)}" stroke-linecap="round"/>`;
+    out += `<line x1="${armX2R.toFixed(1)}" y1="${armY2.toFixed(1)}" x2="${(armX2R + fLen * 1.1).toFixed(1)}" y2="${(armY2 + fLen * 0.35).toFixed(1)}" stroke="#1f2937" stroke-width="${(sw * 0.9).toFixed(1)}" stroke-linecap="round"/>`;
+
+    const skirtPath = `M ${(cx - nw).toFixed(1)} ${neckY.toFixed(1)} L ${(cx - bw).toFixed(1)} ${skirtBottom.toFixed(1)} Q ${cx.toFixed(1)} ${(bottomY + r * 0.08).toFixed(1)} ${(cx + bw).toFixed(1)} ${skirtBottom.toFixed(1)} L ${(cx + nw).toFixed(1)} ${neckY.toFixed(1)} Z`;
+    out += `<path d="${skirtPath}" fill="#fcd34d"/>`;
+    out += `<path d="${skirtPath}" fill="url(#jmesh)" stroke="#1f2937" stroke-width="${sw.toFixed(1)}" stroke-linejoin="round"/>`;
+
+    out += `<circle cx="${cx.toFixed(1)}" cy="${headCy.toFixed(1)}" r="${r.toFixed(1)}" fill="#fcd34d" stroke="#1f2937" stroke-width="${sw.toFixed(1)}"/>`;
+    out += `<ellipse cx="${(cx - r * 0.35).toFixed(1)}" cy="${(headCy - r * 0.21).toFixed(1)}" rx="${(r * 0.11).toFixed(1)}" ry="${(r * 0.16).toFixed(1)}" fill="#1f2937"/>`;
+    out += `<ellipse cx="${(cx + r * 0.35).toFixed(1)}" cy="${(headCy - r * 0.21).toFixed(1)}" rx="${(r * 0.11).toFixed(1)}" ry="${(r * 0.16).toFixed(1)}" fill="#1f2937"/>`;
+    out += `<path d="M ${(cx - r * 0.50).toFixed(1)} ${(headCy + r * 0.22).toFixed(1)} Q ${cx.toFixed(1)} ${(headCy + r * 0.72).toFixed(1)} ${(cx + r * 0.50).toFixed(1)} ${(headCy + r * 0.22).toFixed(1)}" fill="none" stroke="#1f2937" stroke-width="${sw.toFixed(1)}" stroke-linecap="round"/>`;
+    return out;
+  }
+
+  function benchScene(opts = {}) {
+    const mode = opts.mode || 'jump';
+    const masses = opts.masses || 0;
+    const h_m = opts.h_m || 0;
+    const h_pred = opts.h_pred || 0;
+    const L0 = opts.L0 || 9.0;
+    const Lc = opts.Lc || 4.0;
+    const label = opts.label || '';
+
+    if (mode === 'compress') {
+      return `<svg viewBox="0 0 600 360" class="scene-svg" role="img" aria-label="Diagram comparing resting Jumpee height L0 and compressed height Lc to measure compression x">
+        ${meshDefs()}
+        <rect x="0" y="0" width="600" height="360" rx="14" class="svg-bg"/>
+        <text x="300" y="34" text-anchor="middle" class="svg-title">Measure Compression: x = L₀ − Lc</text>
+        <!-- Desk line -->
+        <line x1="40" y1="290" x2="560" y2="290" stroke="#0f172a" stroke-width="3"/>
+        <rect x="40" y="290" width="520" height="16" fill="#e2e8f0"/>
+
+        <!-- Left: Resting Jumpee (L0) -->
+        ${drawJumpee(180, 290, 96, -1, false)}
+        <line x1="120" y1="194" x2="120" y2="290" stroke="#0284c7" stroke-width="2.5"/>
+        <line x1="112" y1="194" x2="128" y2="194" stroke="#0284c7" stroke-width="2.5"/>
+        <line x1="112" y1="290" x2="128" y2="290" stroke="#0284c7" stroke-width="2.5"/>
+        <text x="104" y="246" text-anchor="end" class="svg-accent-cyan">L₀ (${JL.fmt(L0)} cm)</text>
+        <text x="180" y="330" text-anchor="middle" class="svg-sub">1. Resting (0 N)</text>
+
+        <!-- Right: Compressed Jumpee (Lc) -->
+        ${drawJumpee(410, 290, 48, -1, true)}
+        <!-- Dashed L0 reference -->
+        <line x1="340" y1="194" x2="480" y2="194" stroke="#94a3b8" stroke-width="2" stroke-dasharray="6 4"/>
+        <!-- x bracket -->
+        <line x1="472" y1="194" x2="472" y2="242" stroke="#7c3aed" stroke-width="3"/>
+        <line x1="464" y1="194" x2="480" y2="194" stroke="#7c3aed" stroke-width="3"/>
+        <line x1="464" y1="242" x2="480" y2="242" stroke="#7c3aed" stroke-width="3"/>
+        <text x="488" y="222" class="svg-accent-purple">x = L₀ − Lc</text>
+        <!-- Lc bracket -->
+        <line x1="350" y1="242" x2="350" y2="290" stroke="#0f766e" stroke-width="2.5"/>
+        <text x="340" y="270" text-anchor="end" class="svg-sub">Lc (${JL.fmt(Lc)} cm)</text>
+        <text x="410" y="330" text-anchor="middle" class="svg-sub">2. Pressed Flat (PEs stored)</text>
+      </svg>`;
+    }
+
+    const maxM = Math.max(2.0, h_m * 1.15, h_pred * 1.15);
+    const yOf = m => 300 - (Math.min(m, maxM) / maxM) * 238;
+    const peakY = h_m > 0 ? yOf(h_m) : yOf(maxM * 0.62);
+    const predY = h_pred > 0 ? yOf(h_pred) : null;
+    const seamY = yOf(1.0);
+
+    const compH = 22;
+    const peakH = Math.min(34, Math.max(18, 298 - peakY));
+    const peakBottom = peakY + peakH;
+
+    const legendY = peakY > 155 ? 58 : 214;
+    const peakBadgeY = Math.max(52, Math.min(268, peakY - 14));
+
+    let ticks = '';
+    for (let m = 0; m <= maxM + 0.001; m += 0.5) {
+      const y = yOf(m);
+      ticks += `<line x1="118" y1="${y}" x2="132" y2="${y}" stroke="#0f172a" stroke-width="2"/>`;
+      ticks += `<text x="110" y="${y + 5}" text-anchor="end" class="svg-tick">${Math.round(m * 100)} cm</text>`;
+    }
+
+    return `<svg viewBox="0 0 600 360" class="scene-svg" role="img" aria-label="Jumpee vertical launch beside 2 stacked meter sticks showing PEs at bottom, KE during launch, and PEg at peak height">
+      ${meshDefs()}
+      <rect x="0" y="0" width="600" height="360" rx="14" class="svg-bg"/>
+      <text x="320" y="32" text-anchor="middle" class="svg-title">${esc(label || 'Vertical Launch Next to 2 Stacked Meter Sticks')}</text>
+
+      <!-- Desk -->
+      <line x1="116" y1="300" x2="556" y2="300" stroke="#0f172a" stroke-width="3"/>
+      <rect x="116" y="300" width="440" height="14" fill="#e2e8f0"/>
+
+      <!-- 2 Stacked Vertical Meter Sticks (0–1.0 m bottom, 1.0–2.0 m top) -->
+      <rect x="122" y="${seamY}" width="16" height="${300 - seamY}" rx="2" fill="#fef08a" stroke="#0f172a" stroke-width="2"/>
+      <rect x="122" y="62" width="16" height="${seamY - 62}" rx="2" fill="#fde047" stroke="#0f172a" stroke-width="2"/>
+      <line x1="119" y1="${seamY}" x2="141" y2="${seamY}" stroke="#0f172a" stroke-width="3"/>
+      ${ticks}
+
+      <!-- Launch trajectory arrow (only when peak Jumpee is clearly above desk) -->
+      ${peakBottom + 14 < 285 ? `<line x1="285" y1="288" x2="285" y2="${(peakBottom + 10).toFixed(1)}" stroke="#0284c7" stroke-width="2.6" stroke-dasharray="6 4"/>
+      <polygon points="285,${(peakBottom + 3).toFixed(1)} 279,${(peakBottom + 14).toFixed(1)} 291,${(peakBottom + 14).toFixed(1)}" fill="#0284c7"/>` : ''}
+
+      <!-- Compressed Jumpee at desk -->
+      ${drawJumpee(215, 300, compH, masses, true)}
+      <text x="215" y="336" text-anchor="middle" class="svg-sub">1. Compressed (PEs)</text>
+
+      <!-- Peak Jumpee (top of foam head aligned to peakY) -->
+      ${drawJumpee(285, peakBottom, peakH, masses, false)}
+
+      <!-- Energy Stage Legend (placed away from peak height) -->
+      <rect x="378" y="${legendY}" width="192" height="72" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+      <text x="392" y="${legendY + 22}" class="svg-sub">1. Pressed: max PEs</text>
+      <text x="392" y="${legendY + 42}" class="svg-accent-cyan">2. Launch: max KE</text>
+      <text x="392" y="${legendY + 62}" class="svg-accent-purple">3. Peak: max PEg = m·g·h</text>
+
+      ${h_m > 0 ? `<line x1="138" y1="${peakY}" x2="355" y2="${peakY}" stroke="#7c3aed" stroke-width="2.2" stroke-dasharray="5 4"/>
+        <rect x="360" y="${peakBadgeY}" width="210" height="28" rx="7" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.8"/>
+        <text x="465" y="${peakBadgeY + 19}" text-anchor="middle" class="svg-accent-purple">Peak h = ${Math.round(h_m * 100)} cm (${JL.fmt(h_m, 2)} m)</text>` : ''}
+
+      ${predY !== null ? `<line x1="138" y1="${predY}" x2="365" y2="${predY}" stroke="#d97706" stroke-width="2.5" stroke-dasharray="6 4"/>
+        <rect x="370" y="${Math.max(52, Math.min(268, predY - 14))}" width="175" height="28" rx="7" fill="#fffbeb" stroke="#d97706" stroke-width="1.8"/>
+        <text x="457" y="${Math.max(52, Math.min(268, predY - 14)) + 19}" text-anchor="middle" class="svg-accent-amber">Predicted h = ${JL.fmt(h_pred, 2)} m</text>` : ''}
+    </svg>`;
+  }
+
+  function quizProblem(it) {
+    if (it && it.id === 'q_subtract') {
+      const b = it.baseG || 12, t = it.totG || 23;
+      return `<svg viewBox="0 0 600 360" class="scene-svg" role="img" aria-label="Diagram showing Jumpee plus rivet base mass plus mystery object equals total mass">
+        ${meshDefs()}
+        <rect x="0" y="0" width="600" height="360" rx="14" class="svg-bg"/>
+        <text x="300" y="34" text-anchor="middle" class="svg-title">Isolating the Attached Mystery Object Mass</text>
+
+        <!-- Box 1: Jumpee + Rivet (Base) -->
+        <rect x="30" y="62" width="146" height="196" rx="12" fill="#f0fdfa" stroke="#0f766e" stroke-width="2"/>
+        ${drawJumpee(103, 198, 66, 0, false)}
+        <text x="103" y="222" text-anchor="middle" class="svg-accent-teal">Jumpee + Rivet</text>
+        <text x="103" y="244" text-anchor="middle" class="svg-title" style="font-size:16px;">${b} g</text>
+
+        <!-- Plus -->
+        <text x="197" y="168" text-anchor="middle" class="svg-title" style="font-size:28px;">+</text>
+
+        <!-- Box 2: Mystery Object (?) -->
+        <rect x="218" y="62" width="146" height="196" rx="12" fill="#fffbeb" stroke="#d97706" stroke-width="2.5" stroke-dasharray="6 4"/>
+        <rect x="266" y="114" width="50" height="50" rx="10" fill="#fef3c7" stroke="#d97706" stroke-width="2.5"/>
+        <text x="291" y="149" text-anchor="middle" class="svg-accent-amber" style="font-size:28px;">?</text>
+        <text x="291" y="222" text-anchor="middle" class="svg-accent-amber">Mystery Object</text>
+        <text x="291" y="244" text-anchor="middle" class="svg-title" style="font-size:16px;">? g</text>
+
+        <!-- Equals -->
+        <text x="385" y="168" text-anchor="middle" class="svg-title" style="font-size:28px;">=</text>
+
+        <!-- Box 3: Total from Trendline -->
+        <rect x="406" y="62" width="164" height="196" rx="12" fill="#f5f3ff" stroke="#7c3aed" stroke-width="2.2"/>
+        ${drawJumpee(488, 200, 66, 0, false)}
+        <rect x="470" y="106" width="36" height="22" rx="5" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+        <text x="488" y="121" text-anchor="middle" font-size="12" font-weight="800" fill="#b45309">?</text>
+        <text x="488" y="224" text-anchor="middle" class="svg-accent-purple">Total (Trendline)</text>
+        <text x="488" y="246" text-anchor="middle" class="svg-title" style="font-size:16px;">${t} g</text>
+
+        <!-- Bottom visual subtraction bar -->
+        <rect x="70" y="280" width="460" height="54" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.8"/>
+        <text x="300" y="303" text-anchor="middle" class="svg-sub">To find the Mystery Object alone, subtract the Base from the Total:</text>
+        <text x="300" y="324" text-anchor="middle" class="svg-accent-purple">Total (${t} g)  −  Base (${b} g)  =  Mystery Object (? g)</text>
+      </svg>`;
+    }
+
+    if (it && it.id === 'q_scale') {
+      const mult = it.mult || 2, hB = it.hBase || 1.2;
+      return `<svg viewBox="0 0 600 360" class="scene-svg" role="img" aria-label="Comparing jump height for original mass versus heavier mass with the same stored energy">
+        ${meshDefs()}
+        <rect x="0" y="0" width="600" height="360" rx="14" class="svg-bg"/>
+        <text x="300" y="34" text-anchor="middle" class="svg-title">Same Stored Energy · ${mult}× More Mass</text>
+        <line x1="60" y1="300" x2="540" y2="300" stroke="#0f172a" stroke-width="3"/>
+        <rect x="60" y="300" width="480" height="12" fill="#e2e8f0"/>
+
+        <!-- Left: 1x Mass -->
+        ${drawJumpee(180, 146, 56, 0, false)}
+        <line x1="120" y1="90" x2="240" y2="90" stroke="#0284c7" stroke-width="2.4" stroke-dasharray="5 4"/>
+        <text x="180" y="76" text-anchor="middle" class="svg-accent-cyan">h = ${JL.fmt(hB, 2)} m</text>
+        <text x="180" y="334" text-anchor="middle" class="svg-sub">Original Mass (1×)</text>
+
+        <!-- Right: mult x Mass -->
+        ${drawJumpee(410, 240, 56, Math.min(4, mult), false)}
+        <line x1="350" y1="184" x2="470" y2="184" stroke="#7c3aed" stroke-width="2.4" stroke-dasharray="5 4"/>
+        <text x="410" y="${170 - Math.min(4, mult) * 4}" text-anchor="middle" class="svg-accent-purple">New height = ? m</text>
+        <text x="410" y="334" text-anchor="middle" class="svg-accent-purple">${mult}× Heavier (Same Spring!)</text>
+      </svg>`;
+    }
+
+    if (it && it.id === 'q_energy') {
+      const mG = it.mG || 25, h = it.h || 0.6;
+      return `<svg viewBox="0 0 600 360" class="scene-svg" role="img" aria-label="Jumpee at peak height showing mass in grams, height in meters, and PEg formula">
+        ${meshDefs()}
+        <rect x="0" y="0" width="600" height="360" rx="14" class="svg-bg"/>
+        <text x="300" y="34" text-anchor="middle" class="svg-title">Peak Gravitational Potential Energy (PEg)</text>
+        <line x1="70" y1="296" x2="260" y2="296" stroke="#0f172a" stroke-width="3"/>
+        ${drawJumpee(165, 168, 56, 2, false)}
+        <line x1="110" y1="112" x2="220" y2="112" stroke="#7c3aed" stroke-width="2.2" stroke-dasharray="5 4"/>
+        <line x1="115" y1="112" x2="115" y2="296" stroke="#0284c7" stroke-width="2.2"/>
+        <text x="104" y="206" text-anchor="end" class="svg-accent-cyan">h = ${JL.fmt(h, 2)} m</text>
+        <text x="165" y="84" text-anchor="middle" class="svg-accent-teal">m = ${mG} g</text>
+
+        <rect x="285" y="80" width="275" height="205" rx="12" fill="#f8fafc" stroke="#cbd5e1" stroke-width="2"/>
+        <text x="305" y="114" class="svg-accent-teal">1. Convert mass to kg:</text>
+        <text x="320" y="140" class="svg-sub">m = ${mG} g ÷ 1,000</text>
+        <text x="305" y="178" class="svg-accent-purple">2. Use g = 10 m/s²:</text>
+        <text x="320" y="206" class="svg-accent-purple">PEg = m × 10 × ${JL.fmt(h, 2)}</text>
+        <text x="305" y="252" class="svg-sub">Units: kg · (m/s²) · m = Joules (J)</text>
+      </svg>`;
+    }
+
+    return `<svg viewBox="0 0 600 360" class="scene-svg" role="img" aria-label="Comparing ideal predicted jump height versus real measured jump height">
+      ${meshDefs()}
+      <rect x="0" y="0" width="600" height="360" rx="14" class="svg-bg"/>
+      <text x="300" y="34" text-anchor="middle" class="svg-title">Ideal vs. Real-World Jump Height</text>
+      <line x1="70" y1="300" x2="530" y2="300" stroke="#0f172a" stroke-width="3"/>
+      <rect x="70" y="300" width="460" height="12" fill="#e2e8f0"/>
+      <line x1="110" y1="100" x2="490" y2="100" stroke="#7c3aed" stroke-width="2.5" stroke-dasharray="6 4"/>
+      <text x="485" y="90" text-anchor="end" class="svg-accent-purple">Ideal Predicted: 0.60 m</text>
+      <line x1="110" y1="142" x2="490" y2="142" stroke="#0f766e" stroke-width="2.5"/>
+      <text x="485" y="164" text-anchor="end" class="svg-accent-teal">Actual Measured: 0.54 m</text>
+      ${drawJumpee(240, 200, 58, 2, false)}
+      <text x="300" y="336" text-anchor="middle" class="svg-sub">Where did the missing 0.06 m of energy go?</text>
+    </svg>`;
+  }
+
+  drawJumpee.defs = meshDefs;
+  window.Scene = Object.assign(window.Scene || {}, { benchScene, quizProblem, drawJumpee });
+})();
+
+// === Unit_3/jumpeez_lab/js/scene-graph.js ===
+(function () {
+  const JL = window.JL;
+
+  const BOX = { x0: 84, y0: 54, w: 468, h: 236 };
+
+  function niceAxis(rawMax, minMax, steps) {
+    const target = Math.max(rawMax || 0, minMax);
+    for (const s of steps) {
+      const count = Math.ceil(target / s.major);
+      if (count >= 3 && count <= 6) {
+        return { max: Number((count * s.major).toPrecision(4)), major: s.major, count, minorPer: s.minorPer };
+      }
+    }
+    const last = steps[steps.length - 1];
+    const count = Math.max(4, Math.ceil(target / last.major));
+    return { max: Number((count * last.major).toPrecision(4)), major: last.major, count, minorPer: last.minorPer };
+  }
+
+  function heightMassGraph(opts = {}) {
+    const trials = opts.trials || [];
+    const plotted = opts.plotted !== undefined ? opts.plotted : trials.length;
+    const showCurve = !!opts.showCurve;
+    const eAvg = opts.eAvg || JL.avgEnergy(trials);
+    const guide = opts.mysteryGuide || null; // { label, h_m, showMass, color }
+    const guideMG = guide && guide.h_m > 0 && eAvg > 0 ? JL.predictTotalMassG(eAvg, guide.h_m) : 0;
+    const massG = t => (t && t.m_g !== undefined && t.m_g !== null ? Number(t.m_g) : Number((t && t.m_kg) || 0) * 1000);
+
+    const xAx = niceAxis(Math.max(...trials.map(massG), guideMG || 0, 30) * 1.18, 40, [
+      { major: 5,   minorPer: 5 },
+      { major: 10,  minorPer: 5 },
+      { major: 20,  minorPer: 4 },
+      { major: 50,  minorPer: 5 },
+      { major: 100, minorPer: 5 }
+    ]);
+    const yAx = niceAxis(Math.max(...trials.map(t => t.h_m), guide ? guide.h_m : 0, 1.0) * 1.15, 1.2, [
+      { major: 0.25, minorPer: 5 },
+      { major: 0.5,  minorPer: 5 },
+      { major: 1.0,  minorPer: 5 }
+    ]);
+    const maxMG = xAx.max;
+    const maxH = yAx.max;
+    const px = mg => BOX.x0 + (mg / maxMG) * BOX.w;
+    const py = h => BOX.y0 + BOX.h - (h / maxH) * BOX.h;
+
+    let minorGrid = '', majorGrid = '', ticks = '';
+    const xTotalMinor = xAx.count * xAx.minorPer;
+    for (let i = 0; i <= xTotalMinor; i++) {
+      const gx = BOX.x0 + (i / xTotalMinor) * BOX.w;
+      const isMajor = i % xAx.minorPer === 0;
+      if (isMajor) {
+        const mv = (i / xTotalMinor) * maxMG;
+        majorGrid += `<line x1="${gx}" y1="${BOX.y0}" x2="${gx}" y2="${BOX.y0 + BOX.h}" class="g-grid"/>`;
+        ticks += `<line x1="${gx}" y1="${BOX.y0 + BOX.h}" x2="${gx}" y2="${BOX.y0 + BOX.h + 7}" class="g-tick-major"/>`;
+        ticks += `<text x="${gx}" y="${BOX.y0 + BOX.h + 23}" text-anchor="middle" class="svg-tick">${JL.fmt(mv, 0)}</text>`;
+      } else {
+        minorGrid += `<line x1="${gx}" y1="${BOX.y0}" x2="${gx}" y2="${BOX.y0 + BOX.h}" class="g-grid-minor"/>`;
+        ticks += `<line x1="${gx}" y1="${BOX.y0 + BOX.h}" x2="${gx}" y2="${BOX.y0 + BOX.h + 4}" class="g-tick-minor"/>`;
+      }
+    }
+
+    const yTotalMinor = yAx.count * yAx.minorPer;
+    for (let i = 0; i <= yTotalMinor; i++) {
+      const gy = BOX.y0 + BOX.h - (i / yTotalMinor) * BOX.h;
+      const isMajor = i % yAx.minorPer === 0;
+      if (isMajor) {
+        const hv = (i / yTotalMinor) * maxH;
+        majorGrid += `<line x1="${BOX.x0}" y1="${gy}" x2="${BOX.x0 + BOX.w}" y2="${gy}" class="g-grid"/>`;
+        ticks += `<line x1="${BOX.x0 - 7}" y1="${gy}" x2="${BOX.x0}" y2="${gy}" class="g-tick-major"/>`;
+        ticks += `<text x="${BOX.x0 - 11}" y="${gy + 5}" text-anchor="end" class="svg-tick">${JL.fmt(hv, 2)}</text>`;
+      } else {
+        minorGrid += `<line x1="${BOX.x0}" y1="${gy}" x2="${BOX.x0 + BOX.w}" y2="${gy}" class="g-grid-minor"/>`;
+        ticks += `<line x1="${BOX.x0 - 4}" y1="${gy}" x2="${BOX.x0}" y2="${gy}" class="g-tick-minor"/>`;
+      }
+    }
+    const grid = minorGrid + majorGrid + ticks;
+
+    let curve = '';
+    if (showCurve && eAvg > 0) {
+      const pts = [];
+      for (let i = 1; i <= 80; i++) {
+        const mg = (i / 80) * maxMG;
+        const h = eAvg / ((mg / 1000) * JL.G);
+        if (h <= maxH && h >= 0) pts.push(`${px(mg).toFixed(1)},${py(h).toFixed(1)}`);
+      }
+      if (pts.length > 2) curve = `<polyline points="${pts.join(' ')}" fill="none" stroke="#0f766e" stroke-width="3.5" stroke-linecap="round"/>`;
+    }
+
+    let dots = '';
+    for (let i = 0; i < Math.min(plotted, trials.length); i++) {
+      const t = trials[i];
+      dots += `<circle cx="${px(massG(t))}" cy="${py(t.h_m)}" r="7" fill="${t.color || '#0f766e'}" ${t.faint ? 'opacity="0.3"' : ''} stroke="#ffffff" stroke-width="2.5"/>`;
+    }
+
+    let guideHtml = '';
+    if (guide && guide.h_m > 0) {
+      const col = guide.color || '#d97706';
+      const gy = py(guide.h_m);
+      const gx = guideMG > 0 ? px(guideMG) : px(maxMG * 0.5);
+      const badgeTxt = `${guide.label || 'Mystery'}: h = ${JL.fmt(guide.h_m, 2)} m`;
+      const pillW = Math.max(148, Math.min(250, Math.ceil(badgeTxt.length * 7.4) + 22));
+      const pillY = (gy + 32 < BOX.y0 + BOX.h) ? gy + 6 : gy - 28;
+      guideHtml += `<line x1="${BOX.x0}" y1="${gy}" x2="${Math.min(BOX.x0 + BOX.w, gx)}" y2="${gy}" stroke="${col}" stroke-width="2.6" stroke-dasharray="7 4"/>`;
+      guideHtml += `<rect x="${BOX.x0 + 8}" y="${pillY}" width="${pillW}" height="22" rx="6" fill="#fffbeb" stroke="${col}" stroke-width="1.6"/>`;
+      guideHtml += `<text x="${BOX.x0 + 8 + pillW / 2}" y="${pillY + 15}" text-anchor="middle" font-size="12" font-weight="800" fill="${col}">${badgeTxt}</text>`;
+      if (guideMG > 0 && guideMG <= maxMG) {
+        guideHtml += `<line x1="${gx}" y1="${gy}" x2="${gx}" y2="${BOX.y0 + BOX.h}" stroke="${col}" stroke-width="2.4" stroke-dasharray="6 4"/>`;
+        guideHtml += `<circle cx="${gx}" cy="${gy}" r="8" fill="${col}" stroke="#ffffff" stroke-width="2.5"/>`;
+        if (guide.showMass) {
+          const mGrams = JL.fmt(guideMG, 1);
+          const bx = Math.min(BOX.x0 + BOX.w - 130, Math.max(BOX.x0 + 6, gx - 62));
+          guideHtml += `<rect x="${bx}" y="${BOX.y0 + BOX.h - 30}" width="124" height="22" rx="6" fill="#ffffff" stroke="${col}" stroke-width="1.8"/>`;
+          guideHtml += `<text x="${bx + 62}" y="${BOX.y0 + BOX.h - 15}" text-anchor="middle" font-size="12" font-weight="800" fill="${col}">Total ≈ ${mGrams} g</text>`;
+        }
+      }
+    }
+
+    const clickHint = opts.clickPrompt ? `<text x="${BOX.x0 + BOX.w / 2}" y="${BOX.y0 - 10}" text-anchor="middle" class="svg-accent-amber">${opts.clickPrompt}</text>` : '';
+
+    return `<svg viewBox="0 0 600 360" class="scene-svg graph-svg" data-gtype="hm" data-maxm="${maxMG}" data-maxh="${maxH}" role="img" aria-label="Trendline Graph: Peak Jump Height versus Total Mass">
+      <rect x="0" y="0" width="600" height="360" rx="14" class="svg-bg"/>
+      <text x="318" y="28" text-anchor="middle" class="svg-title">${opts.title || 'Trendline Graph: Peak Jump Height vs. Total Mass'}</text>
+      ${clickHint}
+      ${grid}
+      ${curve}
+      <line x1="${BOX.x0}" y1="${BOX.y0}" x2="${BOX.x0}" y2="${BOX.y0 + BOX.h}" class="g-axis"/>
+      <line x1="${BOX.x0}" y1="${BOX.y0 + BOX.h}" x2="${BOX.x0 + BOX.w}" y2="${BOX.y0 + BOX.h}" class="g-axis"/>
+      ${dots}
+      ${guideHtml}
+      <g id="hoverHud" style="display:none;pointer-events:none;">
+        <line id="hLineX" x1="${BOX.x0}" y1="${BOX.y0}" x2="${BOX.x0}" y2="${BOX.y0 + BOX.h}" stroke="#0284c7" stroke-width="1.3" stroke-dasharray="4 3" opacity="0.75"/>
+        <line id="hLineY" x1="${BOX.x0}" y1="${BOX.y0}" x2="${BOX.x0 + BOX.w}" y2="${BOX.y0}" stroke="#0284c7" stroke-width="1.3" stroke-dasharray="4 3" opacity="0.75"/>
+        <circle id="hDot" cx="0" cy="0" r="4" fill="#0284c7" stroke="#ffffff" stroke-width="1.5"/>
+        <rect id="hBadgeRect" x="0" y="0" width="166" height="24" rx="6" fill="#0f172a" fill-opacity="0.92" stroke="#38bdf8" stroke-width="1.2"/>
+        <text id="hBadgeText" x="0" y="0" text-anchor="middle" font-family="Outfit, system-ui, sans-serif" font-size="12" font-weight="800" fill="#ffffff"></text>
+      </g>
+      <text x="${BOX.x0 + BOX.w / 2}" y="346" text-anchor="middle" class="svg-axis-label">Total Mass, m (g)</text>
+      <text x="24" y="${BOX.y0 + BOX.h / 2}" text-anchor="middle" transform="rotate(-90 24 ${BOX.y0 + BOX.h / 2})" class="svg-axis-label">Max Jump Height, h (m)</text>
+    </svg>`;
+  }
+
+  function mapClickToHM(pt, maxM, maxH) {
+    return {
+      m: ((pt.x - BOX.x0) / BOX.w) * maxM,
+      h: ((BOX.y0 + BOX.h - pt.y) / BOX.h) * maxH
+    };
+  }
+
+  function bindGraphHover(svg) {
+    if (!svg || svg.dataset.gtype !== 'hm' || !svg.createSVGPoint) return;
+    const hud = svg.querySelector('#hoverHud');
+    const lx = svg.querySelector('#hLineX');
+    const ly = svg.querySelector('#hLineY');
+    const dot = svg.querySelector('#hDot');
+    const rect = svg.querySelector('#hBadgeRect');
+    const txt = svg.querySelector('#hBadgeText');
+    if (!hud || !lx || !ly || !dot || !rect || !txt) return;
+
+    const maxM = Number(svg.dataset.maxm);
+    const maxH = Number(svg.dataset.maxh);
+
+    svg.addEventListener('pointermove', e => {
+      const ctm = svg.getScreenCTM();
+      if (!ctm) return;
+      const pt = svg.createSVGPoint();
+      pt.x = e.clientX; pt.y = e.clientY;
+      const p = pt.matrixTransform(ctm.inverse());
+      if (p.x < BOX.x0 || p.x > BOX.x0 + BOX.w || p.y < BOX.y0 || p.y > BOX.y0 + BOX.h) {
+        hud.style.display = 'none';
+        return;
+      }
+      const { m, h } = mapClickToHM(p, maxM, maxH);
+      hud.style.display = '';
+      lx.setAttribute('x1', p.x); lx.setAttribute('x2', p.x);
+      ly.setAttribute('y1', p.y); ly.setAttribute('y2', p.y);
+      dot.setAttribute('cx', p.x); dot.setAttribute('cy', p.y);
+
+      const label = `m = ${JL.fmt(Math.max(0, m), 1)} g,  h = ${JL.fmt(Math.max(0, h), 2)} m`;
+      txt.textContent = label;
+      const bw = 166, bh = 24;
+      let bx = p.x + 12;
+      if (bx + bw > BOX.x0 + BOX.w - 4) bx = p.x - bw - 12;
+      let by = p.y - bh - 10;
+      if (by < BOX.y0 + 4) by = p.y + 12;
+      rect.setAttribute('x', bx); rect.setAttribute('y', by);
+      txt.setAttribute('x', bx + bw / 2); txt.setAttribute('y', by + 16);
+    });
+
+    svg.addEventListener('pointerleave', () => { hud.style.display = 'none'; });
+  }
+
+  window.Scene = Object.assign(window.Scene || {}, {
+    BOX, heightMassGraph, mapClickToHM, bindGraphHover
+  });
+})();
+
+// === Unit_3/jumpeez_lab/js/lesson.js ===
+(function (root) {
+  const PARTS = [
+    { id: 'setup',   name: 'Setup',            icon: '🔩', weight: 1.0 },
+    { id: 'measure', name: 'Calibrate (0–4)',  icon: '📏', weight: 2.0 },
+    { id: 'graph',   name: 'Trendline Graph',  icon: '📈', weight: 1.5 },
+    { id: 'predict', name: 'Mystery Masses',   icon: '🎯', weight: 1.5 },
+    { id: 'quiz',    name: 'Mastery Check',    icon: '🏆', weight: 0 }
+  ];
+
+  function pages(partId, tier = 'cp') {
+    if (partId === 'setup') {
+      const all = [
+        { id: 's_team', kind: 'team',     title: 'Team Check-In' },
+        { id: 's_safe', kind: 'safety',   title: 'Lab Safety & Hardware Check' },
+        { id: 's_base', kind: 'baseline', title: 'Enter Jumpee, Rivet & Washer Masses' },
+        { id: 's_pred', kind: 'pred0',    title: 'Your Prediction' }
+      ];
+      return root.Site && root.Site.virtual ? all.filter(p => p.kind === 'baseline' || p.kind === 'pred0') : all;
+    }
+    if (partId === 'measure') {
+      return [
+        { id: 'm1', kind: 'trial', n: 1, washers: 0, title: 'Trial 1: 0 Washers (Base)' },
+        { id: 'm2', kind: 'trial', n: 2, washers: 1, title: 'Trial 2: 1 Washer' },
+        { id: 'm3', kind: 'trial', n: 3, washers: 2, title: 'Trial 3: 2 Washers' },
+        { id: 'm4', kind: 'trial', n: 4, washers: 3, title: 'Trial 4: 3 Washers' },
+        { id: 'm5', kind: 'trial', n: 5, washers: 4, title: 'Trial 5: 4 Washers' }
+      ];
+    }
+    if (partId === 'graph') {
+      return [
+        { id: 'g_pe',   kind: 'calcPE',  title: 'Calculate Peak PE_g (0 Washers)' },
+        { id: 'g_axes', kind: 'axes',    title: 'Choose Graph Axes (h vs. m)' },
+        { id: 'g_p1',   kind: 'plot', n: 1, title: 'Plot 0 Washers' },
+        { id: 'g_p2',   kind: 'plot', n: 2, title: 'Plot 1 Washer' },
+        { id: 'g_p3',   kind: 'plot', n: 3, title: 'Plot 2 Washers' },
+        { id: 'g_p4',   kind: 'plot', n: 4, title: 'Plot 3 Washers' },
+        { id: 'g_p5',   kind: 'plot', n: 5, title: 'Plot 4 Washers & Trendline' },
+        { id: 'g_pat',  kind: 'pattern', title: 'Interpret Your Trendline' }
+      ];
+    }
+    if (partId === 'predict') {
+      return [
+        { id: 'mys_A', kind: 'mystery', key: 'A', title: 'Mystery Mass 1' },
+        { id: 'mys_B', kind: 'mystery', key: 'B', title: 'Mystery Mass 2' },
+        { id: 'mys_C', kind: 'mystery', key: 'C', title: 'Mystery Mass 3' }
+      ];
+    }
+    return [];
+  }
+
+  function partProgress(st, partId, tier = 'cp') {
+    const p = st && st.parts && st.parts[partId];
+    if (!p) return 0;
+    if (p.done) return 1;
+    const total = pages(partId, tier).length;
+    if (!total) return 0;
+    return Math.min(1, Math.max(0, (p.far || 0) / total));
+  }
+
+  function earnedPoints(st, tier = 'cp') {
+    const guided = PARTS.reduce((sum, p) => sum + p.weight * partProgress(st, p.id, tier), 0);
+    const quizPts = ((st && st.quiz && st.quiz.best) || 0) / 100 * 4;
+    return guided + quizPts;
+  }
+
+  const Lesson = { PARTS, pages, partProgress, earnedPoints };
+  root.Lesson = Lesson;
+  if (typeof module !== 'undefined' && module.exports) module.exports = Lesson;
+})(typeof window !== 'undefined' ? window : globalThis);
+
+// === Unit_3/jumpeez_lab/js/app-core.js ===
+(function () {
+  const Site = window.Site;
+  if (Site.graded) document.addEventListener('contextmenu', e => e.preventDefault());
+  const $ = id => document.getElementById(id);
+  const JL = window.JL, Lesson = window.Lesson;
+  const esc = s => String(s === null || s === undefined ? '' : s).replace(/[&<>"]/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[m]));
+  const A = window.JLApp = { $, esc, kinds: {}, modes: {}, state: null, cloud: null, profile: null, tier: null, CERT_PERCENT: 75 };
+  A.ui = { fb: null, draft: '', work: null, hints: 0 };
+
+  A.newState = () => {
+    const parts = {};
+    Lesson.PARTS.filter(p => p.id !== 'quiz').forEach(p => { parts[p.id] = { i: 0, far: 0, done: false }; });
+    return {
+      v: 2,
+      tier: null,
+      current: 'setup',
+      quizOnly: false,
+      setup: { safety: [false, false, false], team: '', groupMembers: [], m_jumpee_g: null, m_screw_g: null, m_washer_g: null, m_base_g: null },
+      prediction: null,
+      parts,
+      pg: {},
+      trials: [],
+      graph: { plotted: 0, eAvg: null },
+      mysteries: { A: null, B: null, C: null },
+      quiz: { best: 0, attempts: [], cur: null, last: null, lockUntil: 0 },
+      mistakes: {},
+      tries: {},
+      time: {},
+      calcUnavailable: false,
+      bestPoints: 0,
+      savedAt: 0
+    };
+  };
+  A.validState = s => !!(s && s.v === 2 && s.parts && s.parts.setup && s.quiz && s.pg && typeof s.current === 'string');
+
+  A.scoreState = (st, forTier) => {
+    const tier = forTier || A.tier || st.tier || 'cp';
+    const earned = Math.round(Lesson.earnedPoints(st, tier) * 10) / 10;
+    st.bestPoints = Math.max(st.bestPoints || 0, earned);
+    const req = Lesson.PARTS.filter(p => p.weight > 0);
+    const guidedPoints = Math.round(req.reduce((s, p) => s + p.weight * Lesson.partProgress(st, p.id, tier), 0) * 10) / 10;
+    const quizPoints = Math.round((((st.quiz && st.quiz.best) || 0) / 100 * 4) * 10) / 10;
+    const done = req.filter(p => st.parts[p.id] && st.parts[p.id].done).map(p => p.id);
+    if ((st.quiz.attempts || []).length) done.push('quiz');
+    const last = st.quiz.attempts[st.quiz.attempts.length - 1];
+    const tries = Object.values(st.tries || {});
+    return {
+      points: st.bestPoints,
+      guidedPoints,
+      quizPoints,
+      quizOnly: !!st.quizOnly,
+      percentage: Math.round(st.bestPoints * 10),
+      progress: Object.fromEntries(req.map(p => [p.id, Math.round(Lesson.partProgress(st, p.id, tier) * 100)])),
+      done,
+      required: req.length + 1,
+      quizBest: st.quiz.best || 0,
+      quizHistory: st.quiz.attempts.map(a => a.pct),
+      skills: last ? last.skills : {},
+      mistakes: st.mistakes,
+      calcUnavailable: !!st.calcUnavailable,
+      cert: st.cert || null,
+      questions: tries.length,
+      firstTry: tries.length ? Math.round((100 * tries.filter(t => t.first).length) / tries.length) : null,
+      minutes: Math.round(Object.values(st.time || {}).reduce((s, v) => s + v, 0) / 60)
+    };
+  };
+
+  A.save = immediate => {
+    A.scoreState(A.state);
+    if (A.cloud) A.cloud.queueSave(immediate);
+    if (A.updateScoreChip) A.updateScoreChip();
+  };
+
+  A.recordMistake = id => { if (id && id !== 'blank') A.state.mistakes[id] = (A.state.mistakes[id] || 0) + 1; };
+  A.recordTry = (key, ok) => { const t = A.state.tries[key] || (A.state.tries[key] = { n: 0, first: !!ok }); t.n++; };
+
+  A.fast = typeof location !== 'undefined' && /^(localhost|127\.0\.0\.1)$/.test(location.hostname) && /[?&]fast\b/.test(location.search);
+  A.wait = secs => (Site.readTime ? Date.now() + secs * (A.fast ? 50 : 1000) : 0);
+  A.left = until => { const ms = (until || 0) - Date.now(); return ms > 0 && ms < 120000 ? Math.ceil(ms / 1000) : 0; };
+  A.btn = (id, label, cls = 'btn-primary', until = 0, attrs = '') => {
+    const left = A.left(until);
+    return `<button type="button" class="${cls}" id="${id}" ${attrs} ${left ? `disabled data-until="${until}" data-label="${esc(label)}"` : ''}>${label}${left ? ` (${left})` : ''}</button>`;
+  };
+  if (typeof setInterval !== 'undefined' && typeof document !== 'undefined') {
+    setInterval(() => document.querySelectorAll('[data-until]').forEach(b => {
+      const left = A.left(Number(b.dataset.until));
+      if (left) { b.textContent = `${b.dataset.label} (${left})`; return; }
+      b.disabled = false; b.textContent = b.dataset.label; b.removeAttribute('data-until');
+    }), 250);
+
+    let lastTick = Date.now(), lastInput = Date.now();
+    ['pointerdown', 'keydown'].forEach(ev => document.addEventListener(ev, () => { lastInput = Date.now(); }, true));
+    setInterval(() => {
+      const now = Date.now(), gap = Math.min(30, (now - lastTick) / 1000);
+      lastTick = now;
+      if (!A.state || document.hidden || now - lastInput > 120000) return;
+      const key = A.state.current === 'quiz' ? 'quiz' : (A.page() ? A.page().id : null);
+      if (key) A.state.time[key] = Math.round(((A.state.time[key] || 0) + gap) * 10) / 10;
+    }, 5000);
+  }
+
+  A.part = () => A.state.parts[A.state.current];
+  A.pages = () => Lesson.pages(A.state.current, A.tier);
+  A.page = () => (A.state.current === 'quiz' || !A.part() || A.part().i >= A.pages().length ? null : A.pages()[A.part().i]);
+  A.d = id => { const k = id || A.page().id; return A.state.pg[k] || (A.state.pg[k] = {}); };
+  A.kind = () => { const pg = A.page(); return pg ? A.kinds[pg.kind] : null; };
+  A.mode = () => A.modes[A.state.current] || null;
+  A.partName = id => Lesson.PARTS.find(p => p.id === id).name;
+
+  const unlockedAll = () => A.profile && ((A.profile.teacher && !A.profile.simStudent) || A.profile.preview);
+  A.isUnlocked = id => {
+    if (unlockedAll() || Site.anyPart) return true;
+    if (id === 'quiz' && A.state && A.state.quizOnly) return true;
+    const list = Lesson.PARTS, idx = list.findIndex(p => p.id === id);
+    return idx === 0 || !!(A.state.parts[list[idx - 1].id] && A.state.parts[list[idx - 1].id].done);
+  };
+
+  A.fillSampleData = (opts = {}) => {
+    if (!unlockedAll() && !Site.anyPart) return;
+    const st = A.state, tier = A.tier;
+    const s = JL.sampleData();
+    if (!st.setup.m_base_g || opts.force) st.setup = { ...s.setup, groupMembers: (s.setup.groupMembers || []).map(m => ({ ...m })) };
+    A.d('s_team').ok = true;
+    if (!st.prediction) st.prediction = 'lower';
+    if (!st.trials || st.trials.length < 5 || opts.force) st.trials = s.trials.map(r => ({ ...r }));
+    st.parts.setup.done = true; st.parts.setup.far = Lesson.pages('setup', tier).length;
+    if (opts.markMeasureDone) {
+      st.parts.measure.done = true; st.parts.measure.far = Lesson.pages('measure', tier).length;
+    }
+    if (opts.plotAll) {
+      A.d('g_pe').ok = true;
+      A.d('g_axes').ok = true;
+      for (let n = 1; n <= 5; n++) A.d(`g_p${n}`).ok = true;
+      st.graph.plotted = 5;
+      st.graph.eAvg = JL.avgEnergy(st.trials);
+    }
+  };
+
+  A.fresh = () => {
+    A.ui = { fb: null, draft: '', work: null, hints: A.tier === 'conceptual' ? 1 : 0 };
+    A.rec = {};
+    if (A.clearCalc) A.clearCalc();
+  };
+  A.enter = () => {
+    A.fresh();
+    if (A.resetCalcPref) A.resetCalcPref();
+    if (A.mode()) { A.mode().enter(); return; }
+    const pg = A.page(), k = A.kind();
+    if (pg && k && k.enter) k.enter(pg, A.d());
+    if (A.quizEnter) A.quizEnter();
+  };
+  A.goTo = i => { const p = A.part(); p.far = Math.max(p.far || 0, i); p.i = i; A.enter(); A.save(); A.render(); };
+  A.advance = () => {
+    const p = A.part(), n = A.pages().length;
+    if (p.i + 1 < n) return A.goTo(p.i + 1);
+    p.far = n; p.i = n; p.done = true;
+    A.fresh(); A.save(true); A.render();
+  };
+  const previousPart = () => { const list = Lesson.PARTS, idx = list.findIndex(x => x.id === A.state.current); return idx > 0 ? list[idx - 1].id : null; };
+  A.canBack = () => !(A.ui.fb && A.ui.fb.bad) && (!!previousPart() || (A.part() && A.part().i > 0));
+  A.goBack = () => {
+    if (A.state.current === 'quiz') return A.quizBack();
+    const p = A.part();
+    if (p.i === 0) return A.openPart(previousPart());
+    p.i = Math.min(p.i, A.pages().length) - 1;
+    A.enter(); A.save(); A.render();
+  };
+  A.openPart = id => {
+    if (!id || !A.isUnlocked(id)) return;
+    A.state.current = id;
+    if ((id === 'graph' || id === 'predict') && (unlockedAll() || Site.anyPart) && (!A.state.trials || A.state.trials.length < 5)) {
+      A.fillSampleData({ markMeasureDone: true, plotAll: id === 'predict' });
+    }
+    A.enter(); A.save(); A.render();
+  };
+
+  const READ = '<button type="button" class="btn-read" id="btnRead" title="Read this page out loud">🔊 Read to me</button>';
+  A.top = label => {
+    const canJump = unlockedAll() && A.state.current !== 'quiz' && A.pages().length > 1;
+    const stepSelect = canJump ? `<select id="stepJump" class="step-jump" aria-label="Teacher: jump to step">${A.pages().map((pg, idx) => `<option value="${idx}" ${idx === A.part().i ? 'selected' : ''}>Step ${idx + 1}: ${esc(pg.title.replace(/_/g, ''))}</option>`).join('')}</select>` : '';
+    return `<div class="task-top"><span class="task-count">${label}</span><div class="task-top-tools">${stepSelect}${READ}</div></div>`;
+  };
+  A.header = () => A.top(`${A.partName(A.state.current)} · Step ${A.part().i + 1} of ${A.pages().length}`);
+  A.backBtn = () => (A.canBack() ? '<button type="button" class="btn-secondary" id="btnBack">◀ Back</button>' : '');
+  A.nextBtn = (label = 'Next ▶') => `<button type="button" class="btn-primary" id="btnNext">${label}</button>`;
+  A.actions = (...buttons) => `<div class="task-actions">${A.backBtn()}${buttons.join('')}</div>`;
+  A.title = t => `<h2 class="task-title" id="readable">${t}</h2>`;
+  A.note = (cls, html) => `<div class="feedback ${cls}" role="status">${html}</div>`;
+  A.okNote = msg => A.note('fb-ok', `<strong>✓ Correct!</strong> ${msg || ''}`);
+  A.fbHTML = () => {
+    const fb = A.ui.fb;
+    if (!fb) return '';
+    if (fb.retry) return A.note('fb-retry', fb.msg);
+    return A.note(fb.ok ? 'fb-ok' : 'fb-bad', `<strong>${fb.ok ? '✓ Correct!' : '✗ Not yet.'}</strong> ${fb.msg || ''}`);
+  };
+  A.hintsHTML = hints => {
+    if (!hints || !hints.length) return '';
+    const open = A.ui.hints, shown = hints.slice(0, open).map(h => `<div class="hint">💡 ${h}</div>`).join('');
+    const more = open < hints.length ? `<button type="button" class="btn-hint" id="btnHint">${open ? 'Another hint' : 'Show a hint'}</button>` : '';
+    return `<div class="hints">${shown}${more}</div>`;
+  };
+  A.answerBox = (q, disabled, value) => {
+    const useCalc = q.calc && window.Desmos;
+    if (q.calc && !window.Desmos) A.state.calcUnavailable = true;
+    return `<label class="ans-row"><span class="ans-sym">${q.sym}${q.noEq ? '' : ' ='}</span>
+      <input id="answer" type="text" inputmode="decimal" autocomplete="off" value="${esc(value)}"
+        placeholder="${useCalc ? 'type or use calc' : ''}" ${disabled ? 'disabled' : ''}
+        aria-label="${q.sym.replace(/<[^>]+>/g, '').replace(/_/g, ' ')}">
+      <span class="ans-unit">${q.unit}</span></label>`;
+  };
+  A.qHTML = (q, s, o = {}) => {
+    const done = !!s.ok, bad = !done && !!s.bad;
+    const button = done ? (o.next || A.nextBtn()) : bad ? A.btn('btnNew', 'Try again ▶', 'btn-primary', s.until) : A.btn('btnCheck', 'Check', 'btn-primary', s.until);
+    return `${o.tag ? `<p class="launch-tag">${o.tag}</p>` : ''}${A.title(o.title || q.ask)}
+      ${q.visual || (q.formula ? `<p class="formula-box"><span class="formula">${q.formula}</span></p>` : '')}
+      ${A.answerBox(q, done || bad, done ? JL.fmt(s.val) : A.ui.draft)}
+      ${done ? A.okNote(s.msg) : bad ? A.note('fb-bad', `<strong>✗ Not yet.</strong> ${s.bad}`) : A.fbHTML()}
+      ${A.actions(button + (o.extra || ''))}${done || bad ? '' : A.hintsHTML(q.hints)}`;
+  };
+  A.checkQ = (q, s, key, o = {}) => {
+    if (s.ok || A.left(s.until)) return;
+    const r = JL.grade(q, A.ui.draft);
+    if (r.mistake === 'blank') { A.ui.fb = { retry: true, msg: r.msg }; return A.renderTask(); }
+    A.recordTry(key, r.ok);
+    if (r.ok) {
+      s.ok = true; s.val = JL.parseNum(A.ui.draft); s.msg = o.okMsg ? o.okMsg(s.val) : r.msg;
+      if (A.ui.work) s.work = A.ui.work;
+      A.ui.fb = null;
+      if (o.onOk) o.onOk(s.val);
+      A.ui.draft = ''; A.ui.work = null;
+      if (A.clearCalc) A.clearCalc();
+    } else {
+      A.recordMistake(r.mistake);
+      s.miss = (s.miss || 0) + 1;
+      if (r.retry) { s.until = A.wait(Math.min(16, 3 + 3 * s.miss)); A.ui.fb = { retry: true, msg: r.msg }; }
+      else { s.until = A.wait(6); s.bad = r.msg; A.ui.fb = { bad: true, msg: r.msg }; }
+      A.ui.draft = ''; A.ui.work = null;
+      if (A.clearCalc) A.clearCalc();
+    }
+    A.save(); A.render();
+  };
+
+  A.readAloud = () => {
+    const el = $('readable');
+    if (!window.speechSynthesis || !el) return;
+    speechSynthesis.cancel();
+    const clean = el.innerText.replace(/\s*\n+\s*=\s*\n+\s*/g, ' equals ')
+      .replace(/m\/s²/g, 'meters per second squared').replace(/N\/m/g, 'newtons per meter')
+      .replace(/²/g, ' squared').replace(/\bJ\b/g, 'joules').replace(/\bN\b/g, 'newtons')
+      .replace(/−/g, ' minus ').replace(/×/g, ' times ').replace(/÷/g, ' divided by ').replace(/→/g, ' gives ');
+    speechSynthesis.speak(new SpeechSynthesisUtterance(clean));
+  };
+})();
+
+// === Unit_3/jumpeez_lab/js/app-shell.js ===
+(function () {
+  const Site = window.Site, A = window.JLApp, { $, esc } = A, JL = window.JL, Lesson = window.Lesson, Scene = window.Scene;
+
+  A.renderStrip = () => {
+    const st = A.state;
+    $('partStrip').hidden = !!A.mode();
+    if (A.mode()) return;
+    $('partStrip').innerHTML = Lesson.PARTS.map(p => {
+      const open = A.isUnlocked(p.id), on = st.current === p.id;
+      const pct = p.id === 'quiz' ? (st.quiz.best || 0) : Math.round(Lesson.partProgress(st, p.id, A.tier) * 100);
+      const finished = p.id === 'quiz' ? st.quiz.attempts.length > 0 : st.parts[p.id].done;
+      return `<button type="button" class="part-tab ${on ? 'part-on' : ''} ${finished ? 'part-done' : ''}" data-part="${p.id}" ${open ? '' : 'disabled'} ${on ? 'aria-current="step"' : ''}>
+        <span class="part-name">${open ? p.icon : '🔒'} ${p.name}${finished && p.id !== 'quiz' ? ' ✓' : ''}</span>
+        <span class="part-bar"><span style="width:${pct}%"></span></span></button>`;
+    }).join('');
+    document.querySelectorAll('#partStrip [data-part]').forEach(b => b.addEventListener('click', () => A.openPart(b.dataset.part)));
+  };
+
+  A.updateScoreChip = () => {
+    if (!Site.graded) return;
+    const el = $('scoreChip');
+    if (el && A.state) {
+      if (A.state.quizOnly) {
+        const qp = (((A.state.quiz && A.state.quiz.best) || 0) / 100 * 4).toFixed(1);
+        el.textContent = `Quiz ${qp} / 4`;
+      } else {
+        el.textContent = `${(A.state.bestPoints || 0).toFixed(1)} / 10`;
+      }
+    }
+    if (A.certStatus) $('btnCert').hidden = !(A.certStatus().ready && (!A.profile.guest || A.profile.preview));
+  };
+
+  A.tableHTML = () => {
+    const st = A.state, tr = st.trials || [], pg = A.page();
+    const now = pg && (pg.kind === 'trial' || pg.kind === 'plot') ? pg.n - 1 : -1;
+    const cls = i => (i === now ? ' class="cell-now"' : '');
+    const cols = [0, 1, 2, 3, 4];
+    const head = `<thead><tr><th scope="col">Washers</th>${cols.map(i => `<th scope="col"${cls(i)}>${JL.HW.TRIALS[i].short}</th>`).join('')}</tr></thead>`;
+    const graphing = st.current === 'graph' && !!(st.pg.g_axes && st.pg.g_axes.ok);
+    const showPE = (st.current === 'graph' || st.current === 'predict') && !!(st.pg.g_pe && st.pg.g_pe.ok);
+    const rows = [
+      ['mass, m (g)', i => (tr[i] ? tr[i].m_g : undefined), 'hl-x-text', 'x'],
+      ['max height, h (m)', i => (tr[i] ? tr[i].h_m : undefined), 'hl-F-text', 'y'],
+      ...(showPE ? [['peak PE_g (J)', i => (tr[i] ? tr[i].pe_J : undefined), 'hl-F2-text', '']] : [])
+    ];
+    const body = `<tbody>${rows.map(([label, get, color, axis]) => `<tr class="${graphing ? (axis ? 'row-plot' : 'row-dim') : ''}"><th scope="row" class="${color}">${graphing && axis ? `<span class="axis-chip">${axis}</span>` : ''}${label}</th>${cols.map(i => {
+      const v = get(i);
+      return `<td${cls(i)}>${v === undefined || v === null ? '' : esc(typeof v === 'number' ? JL.fmt(v, 3) : v)}</td>`;
+    }).join('')}</tr>`).join('')}</tbody>`;
+    const members = (st.setup && Array.isArray(st.setup.groupMembers)) ? st.setup.groupMembers.filter(m => m && m.name) : [];
+    const eNow = JL.avgEnergy(tr) || st.graph.eAvg;
+    const baseStrip = st.setup && st.setup.m_base_g
+      ? `<div class="table-strip"><strong>Base (Jumpee + Rivet):</strong> ${JL.fmt(st.setup.m_base_g, 1)} g · <strong>1 Washer:</strong> ${JL.fmt(st.setup.m_washer_g, 1)} g${eNow ? ` · <strong>Avg E<sub>total</sub>:</strong> ${JL.fmt(eNow, 3)} J` : ''}${members.length > 1 ? ` · <strong>Group:</strong> ${members.length} credited` : ''}</div>`
+      : '';
+    return `<table class="data-table" aria-label="Your Jumpeez lab data table">${head}${body}</table>${baseStrip}`;
+  };
+
+  A.renderTable = () => {
+    if (A.mode()) { $('dataTable').hidden = false; $('dataTable').innerHTML = window.subHTML(A.mode().table()); return; }
+    const el = $('dataTable'), show = ['measure', 'graph', 'predict'].includes(A.state.current);
+    el.hidden = !show;
+    el.innerHTML = show ? window.subHTML(A.tableHTML()) : '';
+  };
+
+  function doneHTML() {
+    const list = Lesson.PARTS, idx = list.findIndex(p => p.id === A.state.current), next = list[idx + 1];
+    return `<div class="done-card"><div class="done-mark" aria-hidden="true">✅</div>
+      <h2 class="task-title">${list[idx].name} finished!</h2>
+      <p>${Site.graded ? 'Your work for this part is saved.' : 'Your work is saved in this browser.'}</p>
+      <div class="task-actions">${A.backBtn()}
+        <button type="button" class="btn-secondary" id="btnReview">Go through it again</button>
+        ${next ? `<button type="button" class="btn-primary" data-part="${next.id}">${next.name} ▶</button>` : ''}
+      </div></div>`;
+  }
+
+  const restScene = () => (A.state.current === 'graph' ? Scene.heightMassGraph({ trials: A.state.trials, plotted: A.state.graph.plotted, showCurve: true, eAvg: A.state.graph.eAvg }) : Scene.benchScene({ mode: 'jump', h_m: (A.state.trials[0] && A.state.trials[0].h_m) || 1.2 }));
+
+  A.renderTask = () => {
+    if (A.state.current === 'quiz') { A.quizTask(); A.syncCalc(); return; }
+    if (A.mode()) { $('taskCard').innerHTML = window.subHTML(A.mode().task()); bindTask(); A.mode().bindTask(); return; }
+    const pg = A.page(), k = A.kind();
+    $('taskCard').innerHTML = window.subHTML(pg ? A.header() + k.task(pg, A.d()) : doneHTML());
+    bindTask();
+    if (pg && k.bindTask) k.bindTask(pg, A.d());
+    A.syncCalc();
+  };
+
+  A.renderStage = () => {
+    if (A.mode()) { $('stage').innerHTML = A.mode().scene(); $('stageCtl').innerHTML = window.subHTML(A.mode().ctl()); A.mode().bindStage(); return; }
+    const pg = A.page(), k = A.kind();
+    if (A.state.current === 'quiz') {
+      $('stage').innerHTML = A.quizScene();
+      $('stageCtl').innerHTML = A.quizCtl ? A.quizCtl() : '';
+      if (A.quizBindStage) A.quizBindStage();
+      if (Scene.bindGraphHover) Scene.bindGraphHover($('stage').querySelector('svg.graph-svg'));
+      return;
+    }
+    $('stage').innerHTML = pg ? k.scene(pg, A.d()) : restScene();
+    $('stageCtl').innerHTML = pg && k.ctl ? k.ctl(pg, A.d()) : '';
+    if (pg && k.bindStage) k.bindStage(pg, A.d());
+    if (Scene.bindGraphHover) Scene.bindGraphHover($('stage').querySelector('svg.graph-svg'));
+  };
+
+  A.render = () => {
+    A.renderStrip();
+    A.renderStage();
+    A.renderTable();
+    A.renderTask();
+    A.updateScoreChip();
+  };
+
+  A.scenePoint = e => {
+    const svg = $('stage').querySelector('svg');
+    if (!svg || !svg.createSVGPoint) return null;
+    const pt = svg.createSVGPoint();
+    pt.x = e.clientX; pt.y = e.clientY;
+    const m = svg.getScreenCTM();
+    return m ? pt.matrixTransform(m.inverse()) : null;
+  };
+  A.onStageClick = fn => { const svg = $('stage').querySelector('svg'); if (svg) svg.addEventListener('click', e => { const p = A.scenePoint(e); if (p) fn(p, e); }); };
+  A.on = (id, fn) => { const el = $(id); if (el) el.addEventListener('click', fn); };
+
+  function bindTask() {
+    A.on('btnNext', () => A.advance());
+    A.on('btnBack', () => A.goBack());
+    A.on('btnHint', () => { A.ui.hints++; A.renderTask(); });
+    A.on('btnRead', A.readAloud);
+    A.on('btnReview', () => { A.part().i = 0; A.enter(); A.save(); A.render(); });
+    const jump = $('stepJump');
+    if (jump) {
+      jump.addEventListener('change', e => {
+        const idx = Number(e.target.value);
+        if (A.state.current === 'graph' && (!A.state.trials || A.state.trials.length < 5)) {
+          A.fillSampleData({ markMeasureDone: true, plotAll: idx >= 7 });
+        }
+        A.goTo(idx);
+      });
+    }
+    document.querySelectorAll('#taskCard [data-part]').forEach(b => b.addEventListener('click', () => A.openPart(b.dataset.part)));
+    const input = $('answer');
+    if (input && !input.readOnly) {
+      input.addEventListener('input', () => { A.ui.draft = input.value; if (A.quizDraft) A.quizDraft(); });
+      input.addEventListener('keydown', e => { if (e.key === 'Enter') { const b = $('btnCheck') || $('btnQuizNext'); if (b && !b.disabled) b.click(); } });
+      if (!input.disabled) input.focus({ preventScroll: true });
+    }
+  }
+  A.bindCommon = bindTask;
+
+  A.rec = {};
+  A.recInput = (key, label, unit, sub = '', cls = '') => `<div class="rec-field${cls ? ' ' + cls : ''}"><div class="rec-field-head"><label for="rec_${key}">${label}</label>${sub ? `<span class="rec-field-sub">${sub}</span>` : ''}</div><div class="rec-field-inp"><input id="rec_${key}" type="text" inputmode="decimal" autocomplete="off" data-rec="${key}" value="${esc(A.rec[key] || '')}"><span>${unit}</span></div></div>`;
+  A.bindRec = submit => document.querySelectorAll('#taskCard [data-rec]').forEach(el => {
+    el.addEventListener('input', () => { A.rec[el.dataset.rec] = el.value; });
+    el.addEventListener('keydown', e => { if (e.key === 'Enter' && submit) submit(); });
+  });
+})();
+
+// === Unit_3/jumpeez_lab/js/app-setup.js ===
+(function () {
+  const A = window.JLApp, JL = window.JL, Scene = window.Scene;
+
+  const CHECKS = [
+    'Place the Jumpee flat on the desk right beside 2 meter sticks stacked vertically end-to-end (0 cm on the desk, up to 200 cm).',
+    'Slide the washers onto the aluminum pop rivet in the foam head so nothing wobbles off mid-air.',
+    'Keep faces and eyes clear above the Jumpee before launching.'
+  ];
+
+  A.kinds.safety = {
+    scene: () => Scene.benchScene({ mode: 'jump', masses: 1, label: 'Lab Setup: Foam Head + Rivet + Washers + 2 Meter Sticks' }),
+    task: () => {
+      const saf = A.state.setup.safety || [false, false, false];
+      const all = saf.every(Boolean);
+      const list = CHECKS.map((txt, i) => `<label class="check-row"><input type="checkbox" data-saf="${i}" ${saf[i] ? 'checked' : ''}><span>${txt}</span></label>`).join('');
+      return `${A.title('Check off your lab bench & hardware setup')}
+        <div class="task-body"><p>Confirm these three steps with your team before measuring:</p><div class="check-list">${list}</div></div>
+        ${A.actions(all ? A.nextBtn() : '<button type="button" class="btn-primary" disabled>Check all 3 boxes first</button>')}`;
+    },
+    bindTask: () => {
+      document.querySelectorAll('#taskCard [data-saf]').forEach(cb => cb.addEventListener('change', () => {
+        A.state.setup.safety[Number(cb.dataset.saf)] = cb.checked;
+        A.save(); A.renderTask();
+      }));
+    }
+  };
+
+  A.kinds.baseline = {
+    enter: () => {
+      const s = A.state.setup;
+      A.rec = {
+        team: s.team || '',
+        m_jumpee_g: s.m_jumpee_g !== null && s.m_jumpee_g !== undefined ? JL.fmt(s.m_jumpee_g) : '',
+        m_screw_g:  s.m_screw_g  !== null && s.m_screw_g  !== undefined ? JL.fmt(s.m_screw_g)  : '',
+        m_washer_g: s.m_washer_g !== null && s.m_washer_g !== undefined ? JL.fmt(s.m_washer_g) : '',
+        m_base_g:   s.m_base_g   !== null && s.m_base_g   !== undefined ? JL.fmt(s.m_base_g)   : ''
+      };
+    },
+    scene: () => Scene.benchScene({ mode: 'jump', masses: 1, label: 'Record Known Masses: Jumpee, Rivet & 1 Washer (grams)' }),
+    task: (pg, d) => {
+      const done = !!d.ok;
+      const fields = `<div class="rec-grid">
+        ${A.recInput('m_jumpee_g', 'Bare Jumpee mass', 'g', 'Foam head + mesh only')}
+        ${A.recInput('m_screw_g',  'Rivet mass', 'g', 'Aluminum pop rivet')}
+        ${A.recInput('m_washer_g', '1 Washer mass', 'g', 'Mass of one washer')}
+        ${A.recInput('m_base_g',   'Base mass (Jumpee + Rivet)', 'g', '0 washers on head', 'rec-mass')}
+      </div>`;
+      const teamBadge = A.state.setup.team ? `Team <strong>${A.esc(A.state.setup.team)}</strong> — ` : '';
+      return `${A.title('Record your Jumpee, rivet & washer masses')}
+        <p class="task-sub">Enter the given mass (in grams) for your Jumpee, rivet, and 1 washer, then add Jumpee + Rivet for your base mass. Later, you will subtract this base mass to find your mystery objects!</p>
+        ${fields}
+        ${done ? A.okNote(`${teamBadge}Base (Jumpee + Rivet) = ${JL.fmt(A.state.setup.m_base_g, 2)} g, 1 Washer = ${JL.fmt(A.state.setup.m_washer_g, 2)} g.`) : A.fbHTML()}
+        ${A.actions(done ? `<button type="button" class="btn-secondary" id="btnCheckBase">Update Masses</button>${A.nextBtn()}` : '<button type="button" class="btn-primary" id="btnCheckBase">Save Hardware Masses</button>')}
+        ${done ? '' : A.hintsHTML(['Add your bare Jumpee mass + rivet mass to get Base mass (0 washers).'])}`;
+    },
+    bindTask: (pg, d) => {
+      const submit = () => {
+        const res = JL.auditSetup(A.rec);
+        A.recordTry('s_base', res.ok);
+        if (!res.ok) {
+          A.recordMistake(res.mistake);
+          A.ui.fb = { retry: true, msg: res.msg };
+          return A.renderTask();
+        }
+        Object.assign(A.state.setup, res.data);
+        d.ok = true;
+        A.ui.fb = null;
+        A.save(); A.render();
+      };
+      A.bindRec(submit);
+      A.on('btnCheckBase', submit);
+    }
+  };
+
+  A.kinds.pred0 = {
+    scene: () => Scene.benchScene({ mode: 'jump', masses: 2, label: 'Predict: What happens as you stack on more washers?' }),
+    task: (pg, d) => {
+      const picked = A.state.prediction;
+      const opts = [
+        { id: 'higher', label: 'Higher — heavier objects have more energy' },
+        { id: 'same',   label: 'The same height — same spring, same jump' },
+        { id: 'lower',  label: 'Lower — the same stored energy must lift more mass' }
+      ];
+      return `${A.title('Predict before you test (ungraded)')}
+        <p class="task-sub">As you stack 1, 2, 3, and 4 washers onto the Jumpee’s pop rivet, what will happen to its maximum jump height?</p>
+        <div class="opts">${opts.map(o => `<button type="button" class="opt ${picked === o.id ? 'opt-picked' : ''}" data-p0="${o.id}">${o.label}</button>`).join('')}</div>
+        ${picked ? A.note('fb-ok', '<strong>Prediction locked in!</strong> Now let’s calibrate with 0 to 4 washers to build your trendline.') : ''}
+        ${A.actions(picked ? A.nextBtn('Start Calibrating ▶') : '<button type="button" class="btn-primary" disabled>Pick a prediction first</button>')}`;
+    },
+    bindTask: (pg, d) => {
+      document.querySelectorAll('#taskCard [data-p0]').forEach(b => b.addEventListener('click', () => {
+        A.state.prediction = b.dataset.p0;
+        d.ok = true;
+        A.save(); A.renderTask();
+      }));
+    }
+  };
+})();
+
+// === Unit_3/jumpeez_lab/js/app-measure.js ===
+(function () {
+  const A = window.JLApp, JL = window.JL, Scene = window.Scene;
+
+  A.kinds.trial = {
+    enter: pg => {
+      const idx = pg.n - 1;
+      const row = A.state.trials[idx];
+      const s = A.state.setup || {};
+      const estG = s.m_base_g ? (s.m_base_g + (pg.washers || 0) * (s.m_washer_g || 0)) : null;
+      A.rec = {
+        m_g:      row ? JL.fmt(row.m_g) : '',
+        h1_cm:    row ? JL.fmt(row.pops[0]) : '',
+        h2_cm:    row ? JL.fmt(row.pops[1]) : '',
+        h3_cm:    row ? JL.fmt(row.pops[2]) : '',
+        h_avg_cm: row ? JL.fmt(row.h_avg_cm, 1) : '',
+        h_m:      row ? JL.fmt(row.h_m, 3) : ''
+      };
+      A.ui.estG = estG;
+    },
+    scene: pg => {
+      const idx = pg.n - 1;
+      const row = A.state.trials[idx];
+      const info = JL.HW.TRIALS[idx];
+      return Scene.benchScene({
+        mode: 'jump',
+        masses: Math.min(4, pg.washers || 0),
+        h_m: row ? row.h_m : 0,
+        label: `Trial ${pg.n}: ${info.label}`
+      });
+    },
+    task: (pg, d) => {
+      const idx = pg.n - 1;
+      const info = JL.HW.TRIALS[idx];
+      const row = A.state.trials[idx];
+      const done = !!d.ok && !!row;
+      const wCount = pg.washers || 0;
+      const estSub = wCount === 0 ? 'Jumpee + Rivet (base)' : `Base + ${wCount} washer${wCount > 1 ? 's' : ''}`;
+      const fields = `<div class="rec-col">
+        ${A.recInput('m_g',      'Total mass', 'g', estSub, 'rec-mass')}
+        ${A.recInput('h1_cm',    'Pop 1 height', 'cm', 'Top of head on meter stick')}
+        ${A.recInput('h2_cm',    'Pop 2 height', 'cm', 'Top of head on meter stick')}
+        ${A.recInput('h3_cm',    'Pop 3 height', 'cm', 'Top of head on meter stick')}
+        ${A.recInput('h_avg_cm', 'Average height', 'cm', '(Pop 1 + Pop 2 + Pop 3) ÷ 3', 'rec-avg')}
+        ${A.recInput('h_m',      'Convert to meters (m)', 'm', 'Divide average cm by 100', 'rec-conv')}
+      </div>`;
+      return `${A.title(`Trial ${pg.n} of 5: ${info.label}`)}
+        <p class="task-sub">Slide <strong>${wCount} washer${wCount === 1 ? '' : 's'}</strong> onto the pop rivet, calculate the total mass (base + washers), pop 3 times beside the 2 stacked meter sticks, average, and convert to meters.</p>
+        ${fields}
+        ${done ? A.okNote(`Saved Trial ${pg.n}: m = ${JL.fmt(row.m_g, 1)} g, h = ${JL.fmt(row.h_m, 3)} m.`) : A.fbHTML()}
+        ${A.actions(done ? `<button type="button" class="btn-secondary" id="btnCheckTrial">Update Trial</button>${A.nextBtn()}` : '<button type="button" class="btn-primary" id="btnCheckTrial">Check & Save Trial</button>')}
+        ${done ? '' : A.hintsHTML(['Average = (Pop 1 + Pop 2 + Pop 3) ÷ 3.', 'Convert average height from cm to meters by dividing by 100.'])}`;
+    },
+    bindTask: (pg, d) => {
+      const idx = pg.n - 1;
+      const submit = () => {
+        const prev = A.state.trials.slice(0, idx);
+        const res = JL.auditTrial(A.rec, prev, A.state.setup, pg.washers || 0);
+        A.recordTry(`m${pg.n}`, res.ok);
+        if (!res.ok) {
+          A.recordMistake(res.mistake);
+          A.ui.fb = { retry: true, msg: res.msg };
+          return A.renderTask();
+        }
+        A.state.trials[idx] = res.row;
+        A.state.graph.eAvg = JL.avgEnergy(A.state.trials);
+        d.ok = true;
+        A.ui.fb = null;
+        A.save(); A.render();
+      };
+      A.bindRec(submit);
+      A.on('btnCheckTrial', submit);
+    }
+  };
+})();
+
+// === Unit_3/jumpeez_lab/js/app-graph.js ===
+(function () {
+  const A = window.JLApp, JL = window.JL, Scene = window.Scene;
+
+  function bare() { return (A.state.trials && A.state.trials[0]) || { m_g: 10, m_kg: 0.01, h_m: 1.2, pe_J: 0.12 }; }
+  function eAvg() { return JL.avgEnergy(A.state.trials) || A.state.graph.eAvg || 0.12; }
+
+  function qPE() {
+    const t = bare();
+    const mG = t.m_g !== undefined ? t.m_g : t.m_kg * 1000;
+    const mKg = t.m_kg || mG / 1000;
+    const want = JL.peG(mKg, t.h_m);
+    return {
+      ask: `${window.Site.graded ? 'Use the calculator to find' : 'Find'} your 0-Washer Jumpee's peak Gravitational Potential Energy (PE_g) from Trial 1 (m = ${JL.fmt(mG, 1)} g, h = ${JL.fmt(t.h_m, 3)} m).`,
+      formula: 'PE_g = (m_g ÷ 1,000) × 10 × h',
+      sym: 'PE_g', unit: 'J', want, abs: 0.004, rel: 0.04, calc: true, needs: { op: true },
+      hints: [
+        `First convert ${JL.fmt(mG, 1)} g to kg by dividing by 1,000, then multiply by g (10 m/s²) and h (${JL.fmt(t.h_m, 3)} m).`,
+        'This stored energy stays nearly constant even when you add washers!'
+      ],
+      okMsg: `Your Jumpee's launch energy is PE_g = ${JL.fmt(want, 3)} J — and your 5-trial average is ${JL.fmt(JL.avgEnergy(A.state.trials), 3)} J!`
+    };
+  }
+  A.kinds.calcPE = {
+    enter: () => { A.state.graph.eAvg = JL.avgEnergy(A.state.trials) || A.state.graph.eAvg; },
+    calc: () => (A.d().ok ? null : qPE()),
+    scene: () => Scene.benchScene({ mode: 'jump', masses: 0, h_m: bare().h_m, label: 'Peak Energy: PEg = m · g · h' }),
+    task: (pg, d) => A.qHTML(qPE(), d),
+    bindTask: (pg, d) => {
+      A.on('btnCheck', () => A.checkQ(qPE(), d, 'g_pe', {
+        onOk: () => { A.state.graph.eAvg = JL.avgEnergy(A.state.trials); }
+      }));
+      A.on('btnNew', () => { d.bad = null; A.ui.fb = null; A.render(); });
+    }
+  };
+
+  A.kinds.axes = {
+    scene: () => Scene.heightMassGraph({ trials: A.state.trials, plotted: 0 }),
+    task: (pg, d) => {
+      const done = !!d.ok;
+      const opts = [
+        { id: 'mh', label: 'Horizontal (x): Total Mass m (g)   |   Vertical (y): Max Jump Height h (m)' },
+        { id: 'hm', label: 'Horizontal (x): Max Jump Height h (m)   |   Vertical (y): Total Mass m (g)' },
+        { id: 'tp', label: 'Horizontal (x): Washer Count   |   Vertical (y): Rivet Mass (g)' }
+      ];
+      return `${A.title('Set up your Trendline Graph: Which variable goes on each axis?')}
+        <p class="task-sub">You changed the <strong>Total Mass (m)</strong> on purpose (independent variable) and measured the resulting <strong>Max Jump Height (h)</strong> (dependent variable).</p>
+        <div class="opts">${opts.map(o => `<button type="button" class="opt ${d.pick === o.id ? 'opt-picked' : ''}" data-ax="${o.id}" ${done ? 'disabled' : ''}>${o.label}</button>`).join('')}</div>
+        ${done ? A.okNote('Independent variable (Total Mass m) goes on the x-axis; dependent variable (Max Height h) goes on the y-axis!') : A.fbHTML()}
+        ${A.actions(done ? A.nextBtn() : '')}`;
+    },
+    bindTask: (pg, d) => {
+      document.querySelectorAll('#taskCard [data-ax]').forEach(b => b.addEventListener('click', () => {
+        d.pick = b.dataset.ax;
+        const ok = b.dataset.ax === 'mh';
+        A.recordTry('g_axes', ok);
+        if (ok) { d.ok = true; A.ui.fb = null; A.save(); A.render(); }
+        else { A.recordMistake('axes_swap'); A.ui.fb = { retry: true, msg: 'Remember: the variable YOU changed (Total Mass m) goes on the horizontal x-axis.' }; A.renderTask(); }
+      }));
+    }
+  };
+
+  A.kinds.plot = {
+    scene: (pg, d) => {
+      const n = pg.n;
+      const t = A.state.trials[n - 1] || bare();
+      const mG = t.m_g !== undefined ? t.m_g : t.m_kg * 1000;
+      return Scene.heightMassGraph({
+        trials: A.state.trials,
+        plotted: d.ok ? Math.max(A.state.graph.plotted || 0, n) : n - 1,
+        showCurve: d.ok && n === 5,
+        eAvg: eAvg(),
+        clickPrompt: d.ok ? '' : `Click on the graph to plot (${JL.fmt(mG, 1)} g, ${JL.fmt(t.h_m, 2)} m)`
+      });
+    },
+    task: (pg, d) => {
+      const n = pg.n, t = A.state.trials[n - 1] || bare();
+      const mG = t.m_g !== undefined ? t.m_g : t.m_kg * 1000;
+      const done = !!d.ok;
+      return `${A.title(`Plot ${JL.HW.TRIALS[n - 1].short} (${JL.HW.TRIALS[n - 1].label})`)}
+        <p class="task-sub">Find <strong>m = ${JL.fmt(mG, 1)} g</strong> on the horizontal axis and <strong>h = ${JL.fmt(t.h_m, 3)} m</strong> on the vertical axis, then click the graph to place your dot.</p>
+        ${done ? A.okNote(n === 5 ? `All 5 washer points plotted and your trendline is drawn!` : `Plotted (${JL.fmt(mG, 1)} g, ${JL.fmt(t.h_m, 3)} m)!`) : A.fbHTML()}
+        ${A.actions(done ? A.nextBtn() : '')}`;
+    },
+    bindStage: (pg, d) => {
+      if (d.ok) return;
+      A.onStageClick(pt => {
+        const svg = document.querySelector('#stage svg');
+        const maxM = Number(svg.dataset.maxm), maxH = Number(svg.dataset.maxh);
+        const got = Scene.mapClickToHM(pt, maxM, maxH);
+        const t = A.state.trials[pg.n - 1] || bare();
+        const mG = t.m_g !== undefined ? t.m_g : t.m_kg * 1000;
+        const ok = Math.abs(got.m - mG) <= maxM * 0.08 && Math.abs(got.h - t.h_m) <= maxH * 0.08;
+        A.recordTry(`g_p${pg.n}`, ok);
+        if (ok) {
+          d.ok = true;
+          A.state.graph.plotted = Math.max(A.state.graph.plotted || 0, pg.n);
+          A.ui.fb = null;
+          A.save(); A.render();
+        } else {
+          A.recordMistake('plot_miss');
+          A.ui.fb = { retry: true, msg: `You clicked near (${JL.fmt(Math.max(0, got.m), 1)} g, ${JL.fmt(Math.max(0, got.h), 2)} m). Aim closer to (${JL.fmt(mG, 1)} g, ${JL.fmt(t.h_m, 2)} m).` };
+          A.renderTask();
+        }
+      });
+    }
+  };
+
+  A.kinds.pattern = {
+    scene: () => Scene.heightMassGraph({ trials: A.state.trials, plotted: 5, showCurve: true, eAvg: eAvg() }),
+    task: (pg, d) => {
+      const done = !!d.ok;
+      const opts = [
+        { id: 'inv',  label: 'Peak height drops as mass increases (inverse curve), while total energy (PE_g = m · g · h) stays nearly constant.' },
+        { id: 'lin',  label: 'Peak height increases linearly as you add more washers.' },
+        { id: 'flat', label: 'Peak height stays flat no matter how many washers you add.' }
+      ];
+      return `${A.title('Interpret your Trendline: How can it identify mystery objects?')}
+        <p class="task-sub">Look at your 5 plotted washer points, your smooth curve, and your <strong>PE_g (J)</strong> row below.</p>
+        <div class="opts">${opts.map(o => `<button type="button" class="opt ${d.pick === o.id ? 'opt-picked' : ''}" data-pat="${o.id}" ${done ? 'disabled' : ''}>${o.label}</button>`).join('')}</div>
+        ${done ? A.okNote(`${window.Site.graded ? 'Ready for the Showdown! ' : ''}Because E_total ≈ ${JL.fmt(eAvg(), 3)} J stays steady, measuring any mystery mass’s jump height lets your trendline reveal its total mass!`) : A.fbHTML()}
+        ${A.actions(done ? A.nextBtn(window.Site.graded ? 'Start Mystery Masses Showdown ▶' : 'Find the mystery masses ▶') : '')}`;
+    },
+    bindTask: (pg, d) => {
+      document.querySelectorAll('#taskCard [data-pat]').forEach(b => b.addEventListener('click', () => {
+        d.pick = b.dataset.pat;
+        const ok = b.dataset.pat === 'inv';
+        A.recordTry('g_pat', ok);
+        if (ok) { d.ok = true; A.ui.fb = null; A.save(); A.render(); }
+        else { A.recordMistake('pattern_miss'); A.ui.fb = { retry: true, msg: 'Look at your 5 plotted points from left to right: as mass m increases, does jump height go up, stay flat, or curve down?' }; A.renderTask(); }
+      }));
+    }
+  };
+})();
+
+// === Unit_3/jumpeez_lab/js/app-predict.js ===
+(function () {
+  const A = window.JLApp, JL = window.JL, Scene = window.Scene;
+  const eAvg = () => JL.avgEnergy(A.state.trials) || A.state.graph.eAvg || 0.12;
+  const baseG = () => (A.state.setup && A.state.setup.m_base_g) || 10.0;
+
+  function infoFor(key) {
+    return JL.HW.MYSTERIES.find(m => m.id === key) || { id: key, label: `Mystery Mass ${key}`, color: '#d97706' };
+  }
+
+  function getCatalog() {
+    if (A.basket) return A.basket.items();
+    return (A.cloud && Array.isArray(A.cloud.mysteryCatalog) && A.cloud.mysteryCatalog.length) ? A.cloud.mysteryCatalog : [];
+  }
+
+  function usedPopperIds(exceptKey) {
+    const mys = A.state.mysteries || {};
+    const used = new Set();
+    ['A', 'B', 'C'].forEach(k => {
+      if (k !== exceptKey && mys[k] && mys[k].popperId) used.add(mys[k].popperId);
+    });
+    return used;
+  }
+
+  A.kinds.mystery = {
+    enter: pg => {
+      const m = (A.state.mysteries && A.state.mysteries[pg.key]) || {};
+      A.ui.confirmMys = null;
+      A.rec = {
+        h1_cm:     m.pops ? JL.fmt(m.pops[0]) : '',
+        h2_cm:     m.pops ? JL.fmt(m.pops[1]) : '',
+        h3_cm:     m.pops ? JL.fmt(m.pops[2]) : '',
+        h_avg_cm:  m.h_avg_cm !== undefined && m.h_avg_cm !== null ? JL.fmt(m.h_avg_cm, 1) : '',
+        h_m:       m.h_m      !== undefined && m.h_m      !== null ? JL.fmt(m.h_m, 3)      : '',
+        m_total_g: m.m_total_g !== undefined && m.m_total_g !== null ? JL.fmt(m.m_total_g, 1) : '',
+        m_obj_g:   m.m_obj_g   !== undefined && m.m_obj_g   !== null ? JL.fmt(m.m_obj_g, 1)   : ''
+      };
+      if (A.cloud && A.cloud.onCatalogReady) {
+        A.cloud.onCatalogReady(() => { if (A.page() && A.page().kind === 'mystery') A.renderTask(); });
+      }
+      if (!getCatalog().length && A.cloud && A.cloud.refreshCatalog) {
+        A.cloud.refreshCatalog();
+      }
+    },
+    scene: pg => {
+      const m = (A.state.mysteries && A.state.mysteries[pg.key]) || {};
+      const info = infoFor(pg.key);
+      const dispName = m.popperName || info.label;
+      if (!m.h_m) {
+        return Scene.benchScene({ mode: 'jump', masses: 2, h_m: 0, label: `${dispName}: Launch 3 Pops Beside 2 Meter Sticks` });
+      }
+      return Scene.heightMassGraph({
+        trials: A.state.trials,
+        plotted: 5,
+        showCurve: true,
+        eAvg: eAvg(),
+        title: `Use Your Trendline to Find ${dispName}'s Mass`,
+        mysteryGuide: {
+          label: dispName.length > 16 ? dispName.slice(0, 15) + '…' : dispName,
+          h_m: m.h_m,
+          color: info.color,
+          showMass: !!m.locked
+        }
+      });
+    },
+    task: (pg, d) => {
+      const key = pg.key;
+      const info = infoFor(key);
+      if (!A.state.mysteries) A.state.mysteries = { A: null, B: null, C: null };
+      const m = A.state.mysteries[key] || {};
+      const catalog = getCatalog();
+      const used = usedPopperIds(key);
+      const pickedItem = catalog.find(c => c.id === m.popperId) || null;
+      const dispName = (pickedItem && pickedItem.name) || m.popperName || info.label;
+      const dispDesc = (pickedItem && pickedItem.desc) || m.popperDesc || '';
+      const slotNum = key === 'A' ? 1 : key === 'B' ? 2 : 3;
+      const hasH = !!m.h_m;
+      const done = !!d.ok && !!m.locked;
+      const confirm = A.ui.confirmMys;
+
+      const pickerHTML = catalog.length ? `<div class="popper-picker">
+        <label for="selMysteryPopper"><strong>Which Mystery Mass did you grab from the basket?</strong></label>
+        <select id="selMysteryPopper">
+          <option value="">— Select a Mystery Mass —</option>
+          ${catalog.map(c => {
+            const taken = used.has(c.id);
+            return `<option value="${A.esc(c.id)}" ${m.popperId === c.id ? 'selected' : ''} ${taken ? 'disabled' : ''}>${A.esc(c.name)}${taken ? ' (already tested)' : ''}</option>`;
+          }).join('')}
+        </select>
+        ${dispDesc ? `<div class="popper-desc">📝 <strong>Shape / Description:</strong> ${A.esc(dispDesc)}</div>` : ''}
+      </div>` : '';
+
+      if (!hasH) {
+        return `${A.title(`Mystery Mass ${slotNum} of 3 — Step 1: Launch & Measure Height`)}
+          ${pickerHTML}
+          <p class="task-sub">Remove the washers, slide <strong>${A.esc(dispName)}</strong> onto the pop rivet of your <strong>same calibrated Jumpee</strong>, pop it 3 times beside your 2 stacked meter sticks, average, and convert to meters.</p>
+          <div class="rec-col">
+            ${A.recInput('h1_cm',    'Pop 1 height', 'cm', 'Top of head on meter stick')}
+            ${A.recInput('h2_cm',    'Pop 2 height', 'cm', 'Top of head on meter stick')}
+            ${A.recInput('h3_cm',    'Pop 3 height', 'cm', 'Top of head on meter stick')}
+            ${A.recInput('h_avg_cm', 'Average height', 'cm', '(Pop 1 + Pop 2 + Pop 3) ÷ 3', 'rec-avg')}
+            ${A.recInput('h_m',      'Convert to meters (m)', 'm', 'Divide average cm by 100', 'rec-conv')}
+          </div>
+          ${A.fbHTML()}
+          ${A.actions('<button type="button" class="btn-primary" id="btnSaveMysH">Plot Height on Trendline ▶</button>')}
+          ${A.hintsHTML(['Average = (Pop 1 + Pop 2 + Pop 3) ÷ 3, then divide cm by 100 to get meters.'])}`;
+      }
+
+      const base = baseG();
+      let actionButtons;
+      let statusHTML = '';
+      if (confirm) {
+        statusHTML = `<div class="feedback fb-retry" role="status">Are you sure you want to submit <strong>${A.esc(confirm.dispName)} = ${JL.fmt(confirm.mObj, 1)} g</strong> (Total ${JL.fmt(confirm.mTot, 1)} g − Base ${JL.fmt(base, 1)} g)${window.Site.graded ? ' to the class leaderboard' : ''}?</div>`;
+        actionButtons = '<button type="button" class="btn-secondary" id="btnCancelMysM">Keep Editing</button><button type="button" class="btn-primary" id="btnConfirmMysM">✓ Yes, Submit Mass</button>';
+      } else if (done) {
+        statusHTML = A.okNote(`Locked in <strong>${A.esc(dispName)}</strong> = <strong>${JL.fmt(m.m_obj_g, 1)} g</strong> (Total ${JL.fmt(m.m_total_g, 1)} g − Base ${JL.fmt(base, 1)} g)! ${A.basket ? A.basket.reveal(m) : window.Site.entryNote}`);
+        actionButtons = `<button type="button" class="btn-secondary" id="btnEditMysH">Edit / Re-test</button>${A.nextBtn(key === 'C' ? window.Site.graded ? 'Finish Mystery Showdown ▶' : 'Finish ▶' : `Next: Mystery Mass ${slotNum + 1} ▶`)}`;
+      } else {
+        statusHTML = A.fbHTML();
+        actionButtons = '<button type="button" class="btn-secondary" id="btnEditMysH">Edit Heights</button><button type="button" class="btn-primary" id="btnSaveMysM">Submit Object Mass</button>';
+      }
+
+      return `${A.title(`${A.esc(dispName)} — Step 2: Find Attached Object Mass`)}
+        ${dispDesc ? `<div class="popper-desc">📝 <strong>Shape / Description:</strong> ${A.esc(dispDesc)}</div>` : ''}
+        <p class="task-sub"><strong>${A.esc(dispName)}</strong> reached <strong>h = ${JL.fmt(m.h_m, 3)} m</strong> (${JL.fmt(m.h_avg_cm, 1)} cm). Follow the dashed line on your trendline to find its <strong>Total Mass (g)</strong>, then subtract your <strong>Jumpee + Rivet base (${JL.fmt(base, 1)} g)</strong>.</p>
+        <div class="formula-box" style="display:flex;flex-direction:column;gap:0.25rem;white-space:normal;">
+          <div><strong>1.</strong> Read <strong>m<sub>total</sub> (g)</strong> straight off your trendline at <strong>h = ${JL.fmt(m.h_m, 2)} m</strong></div>
+          <div><strong>2.</strong> <strong>m<sub>object</sub> = m<sub>total</sub> − m<sub>base</sub></strong> <span style="font-weight:600;color:var(--text-dim);">(m<sub>base</sub> = ${JL.fmt(base, 1)} g)</span></div>
+        </div>
+        <div class="rec-grid">
+          ${A.recInput('m_total_g', 'Total mass from trendline', 'g', 'Jumpee + Rivet + Object')}
+          ${A.recInput('m_obj_g',   'Attached object mass', 'g', `m<sub>total</sub> − ${JL.fmt(base, 1)} g`)}
+        </div>
+        ${statusHTML}
+        ${A.actions(actionButtons)}
+        ${(done || confirm) ? '' : A.hintsHTML([
+          `Follow the dashed line across from h = ${JL.fmt(m.h_m, 2)} m to your curve, then straight down to read Total Mass (g) on the horizontal axis.`,
+          `Subtract your Jumpee + Rivet base mass (${JL.fmt(base, 1)} g): m<sub>object</sub> = m<sub>total</sub> − ${JL.fmt(base, 1)} g.`
+        ])}`;
+    },
+    bindTask: (pg, d) => {
+      const key = pg.key;
+      if (!A.state.mysteries) A.state.mysteries = { A: null, B: null, C: null };
+      const catalog = getCatalog();
+
+      const sel = document.getElementById('selMysteryPopper');
+      if (sel) {
+        sel.addEventListener('change', () => {
+          const picked = catalog.find(c => c.id === sel.value);
+          A.state.mysteries[key] = Object.assign(A.state.mysteries[key] || {}, {
+            popperId: picked ? picked.id : null,
+            popperName: picked ? picked.name : null,
+            popperDesc: picked ? picked.desc : null
+          });
+          A.ui.fb = null;
+          A.ui.confirmMys = null;
+          A.save(); A.render();
+        });
+      }
+
+      const saveH = () => {
+        if (catalog.length && !(A.state.mysteries[key] && A.state.mysteries[key].popperId)) {
+          A.ui.fb = { retry: true, msg: 'Choose which Mystery Mass you grabbed from the basket first!' };
+          return A.renderTask();
+        }
+        const res = JL.auditMysteryHeight(A.rec);
+        A.recordTry(`mys_${key}_h`, res.ok);
+        if (!res.ok) {
+          A.recordMistake(res.mistake);
+          A.ui.fb = { retry: true, msg: res.msg };
+          return A.renderTask();
+        }
+        const bareH = A.state.trials && A.state.trials[0] && A.state.trials[0].h_m;
+        const estTotG = JL.predictTotalMassG(eAvg(), res.data.h_m);
+        if ((bareH && res.data.h_m >= bareH * 0.99) || estTotG <= baseG() + 0.3) {
+          A.recordMistake('h_too_high');
+          A.ui.fb = {
+            retry: true,
+            msg: `That height (${JL.fmt(res.data.h_m, 2)} m) is as high as or higher than your 0-washer Jumpee${bareH ? ' (' + JL.fmt(bareH, 2) + ' m)' : ''}. Adding a mystery mass to the same Jumpee must lower its jump height. Repeat your 3 pops for this mystery mass — or go back to Part 2 to re-check your 0-washer calibration trial.`
+          };
+          return A.renderTask();
+        }
+        A.state.mysteries[key] = Object.assign(A.state.mysteries[key] || {}, res.data, { locked: false });
+        A.ui.confirmMys = null;
+        d.ok = false;
+        A.ui.fb = null;
+        A.save(); A.render();
+      };
+
+      const saveM = () => {
+        const m = A.state.mysteries[key];
+        const mTot = JL.parseNum(A.rec.m_total_g);
+        const mObj = JL.parseNum(A.rec.m_obj_g);
+        if (mTot === null || mObj === null) {
+          A.ui.fb = { retry: true, msg: 'Enter both Total Mass (g) and Attached Object Mass (g).' };
+          return A.renderTask();
+        }
+        const wantTotG = JL.predictTotalMassG(eAvg(), m.h_m);
+        if (mTot < 1 && wantTotG >= 5) {
+          A.recordMistake('kg_not_g');
+          A.ui.fb = { retry: true, msg: `It looks like you entered kilograms (${JL.fmt(mTot, 4)}) instead of grams! Multiply kg by 1,000.` };
+          return A.renderTask();
+        }
+        if (!JL.close(mTot, wantTotG, 0.16, 2.5)) {
+          A.recordMistake('trendline_read');
+          A.ui.fb = { retry: true, msg: `Check your trendline at h = ${JL.fmt(m.h_m, 2)} m — follow the dashed line across to the curve and straight down to read Total Mass in grams.` };
+          return A.renderTask();
+        }
+        const base = baseG();
+        const wantObj = mTot - base;
+        if (wantObj <= 0) {
+          A.recordMistake('h_too_high');
+          A.ui.fb = { retry: true, msg: `Total mass from your height (${JL.fmt(mTot, 1)} g) is not heavier than your base mass (${JL.fmt(base, 1)} g). Click "Edit Heights" to repeat your 3 pops or re-check Part 2.` };
+          return A.renderTask();
+        }
+        if (JL.close(mObj, mTot, 0.04, 0.5) && base >= 2) {
+          A.recordMistake('forgot_sub_base');
+          A.ui.fb = { retry: true, msg: `Don’t forget to subtract the Jumpee + Rivet base mass (${JL.fmt(base, 1)} g) from ${JL.fmt(mTot, 1)} g!` };
+          return A.renderTask();
+        }
+        if (!JL.close(mObj, wantObj, 0.05, 0.6)) {
+          A.recordMistake('sub_err');
+          A.ui.fb = { retry: true, msg: `Check your subtraction: ${JL.fmt(mTot, 1)} g − ${JL.fmt(base, 1)} g.` };
+          return A.renderTask();
+        }
+        const pickedItem = catalog.find(c => c.id === m.popperId) || null;
+        const dispName = (pickedItem && pickedItem.name) || m.popperName || infoFor(key).label;
+        A.ui.fb = null;
+        A.ui.confirmMys = {
+          mTot: Number(mTot.toFixed(1)),
+          mObj: Number(mObj.toFixed(1)),
+          dispName
+        };
+        A.renderTask();
+      };
+
+      const confirmSaveM = () => {
+        const m = A.state.mysteries[key];
+        const c = A.ui.confirmMys;
+        if (!m || !c) return;
+        A.recordTry(`mys_${key}_m`, true);
+        A.state.mysteries[key] = Object.assign(m, {
+          m_total_g: c.mTot,
+          m_obj_g: c.mObj,
+          locked: true
+        });
+        A.ui.confirmMys = null;
+        d.ok = true;
+        A.ui.fb = null;
+        A.save(true); A.render();
+      };
+
+      const hasH = !!(A.state.mysteries[key] && A.state.mysteries[key].h_m);
+      A.bindRec(hasH ? saveM : saveH);
+      document.querySelectorAll('#taskCard [data-rec]').forEach(el => {
+        el.addEventListener('input', () => { if (A.ui.confirmMys) A.ui.confirmMys = null; });
+      });
+      A.on('btnSaveMysH', saveH);
+      A.on('btnSaveMysM', saveM);
+      A.on('btnConfirmMysM', confirmSaveM);
+      A.on('btnCancelMysM', () => {
+        A.ui.confirmMys = null;
+        A.renderTask();
+      });
+      A.on('btnEditMysH', () => {
+        if (A.state.mysteries[key]) {
+          A.state.mysteries[key].h_m = null;
+          A.state.mysteries[key].locked = false;
+        }
+        A.ui.confirmMys = null;
+        d.ok = false;
+        A.ui.fb = null;
+        A.save(); A.render();
+      });
+    }
+  };
+})();
+
+// === Unit_3/jumpeez_lab/js/app-quiz.js ===
+(function () {
+  const Site = window.Site, A = window.JLApp, { $ } = A, JL = window.JL, Scene = window.Scene, Lesson = window.Lesson;
+  const Q = () => A.state.quiz;
+  const cur = () => Q().cur;
+  const item = () => cur().items[cur().i];
+  const ans = () => cur().answers[cur().i] || {};
+  const isNum = it => it.type === 'calc' || it.type === 'graph';
+
+  A.certStatus = () => {
+    const missing = (A.state && A.state.quizOnly) ? [] : Lesson.PARTS.filter(p => p.weight > 0 && !A.state.parts[p.id].done);
+    const best = Q().best || 0;
+    return { ready: !missing.length && Q().attempts.length > 0 && best >= A.CERT_PERCENT, missing, best };
+  };
+  A.updateCert = () => {
+    const p = A.profile;
+    if ((p.guest && !p.preview) || !A.certStatus().ready) return;
+    const id = p.preview ? 'SAMPLE' : (A.cloud && A.cloud.studentId) || 'TEACHER';
+    const code = window.Certificate.code(id, Q().best);
+    if (A.state.cert && A.state.cert.code === code) return;
+    A.state.cert = { code, at: (A.state.cert && A.state.cert.at) || Date.now() };
+  };
+  const certHTML = () => {
+    if (!Site.graded) return '';
+    const c = A.certStatus();
+    if (A.profile.guest && !A.profile.preview) return '<div class="cert-box cert-wait">🎓 <strong>Certificates are for signed-in students.</strong> Sign in with your school account to earn yours.</div>';
+    if (c.ready) return '<div class="cert-box cert-ready"><strong>🎓 You earned your certificate!</strong><button type="button" class="btn-primary" data-cert>📄 Download certificate (PDF)</button></div>';
+    const need = c.missing.length ? `finish ${c.missing.map(p => p.name).join(', ')} and ` : '';
+    return `<div class="cert-box cert-wait">🎓 <strong>Earn your certificate:</strong> ${need}score ${A.CERT_PERCENT}% or higher on the Mastery Check. Your best so far is <span class="nowrap">${c.best}%</span>.</div>`;
+  };
+  A.downloadCertificate = async btn => {
+    A.updateCert();
+    if (!A.state.cert) return;
+    const label = btn.textContent, p = A.profile;
+    btn.disabled = true; btn.textContent = 'Making your certificate…';
+    try {
+      await window.Certificate.download({
+        name: p.preview ? 'Sample Student' : p.name, sample: !!p.preview, best: Q().best, honors: A.tier === 'honors',
+        period: p.teacher ? 'Teacher' : (p.period !== null && p.period !== undefined) ? `Period ${p.period}` : '',
+        earned: A.state.cert.at, code: A.state.cert.code
+      });
+      btn.textContent = label;
+    } catch (e) { console.error('Certificate failed:', e); btn.textContent = 'It did not download. Try again'; }
+    btn.disabled = false;
+    A.save(true);
+  };
+
+  A.quizScene = () => {
+    if (!cur()) {
+      const hasTrials = Array.isArray(A.state.trials) && A.state.trials.length > 0;
+      const sampleTrials = [{ m_g: 5, h_m: 1.8 }, { m_g: 10, h_m: 0.9 }, { m_g: 15, h_m: 0.6 }, { m_g: 20, h_m: 0.45 }, { m_g: 25, h_m: 0.36 }];
+      return Scene.heightMassGraph({
+        trials: hasTrials ? A.state.trials : sampleTrials,
+        plotted: 5,
+        showCurve: true,
+        eAvg: hasTrials ? A.state.graph.eAvg : 0.09,
+        title: hasTrials ? undefined : 'Sample Trendline · Height vs. Mass (E ≈ 0.09 J)'
+      });
+    }
+    const it = item();
+    if (it.type === 'graph') {
+      return Scene.heightMassGraph({
+        trials: it.trials || A.state.trials,
+        plotted: 5,
+        showCurve: true,
+        eAvg: it.E,
+        title: `Mastery Check · Total Energy = ${JL.fmt(it.E, 2)} J`,
+        mysteryGuide: { label: 'Mystery', h_m: it.hQuery, color: '#d97706', showMass: false }
+      });
+    }
+    return Scene.quizProblem(it);
+  };
+  A.quizCtl = () => '';
+  A.quizBindStage = () => {};
+
+  A.quizEnter = () => {
+    if (A.state.current === 'quiz' && cur() && isNum(item())) {
+      A.ui.draft = ans().value || '';
+      A.ui.work = ans().work || null;
+    }
+  };
+  function load() { A.enter(); A.save(); A.render(); }
+  function start() {
+    if (A.left(Q().lockUntil)) return;
+    const items = JL.buildQuiz(A.tier);
+    Q().cur = { items, answers: items.map(() => null), i: 0, startedAt: Date.now() };
+    load();
+  }
+  A.quizDraft = () => {
+    if (cur() && isNum(item())) {
+      cur().answers[cur().i] = { value: A.ui.draft, work: A.ui.work || null };
+      A.save();
+    }
+  };
+  A.quizCalc = () => (A.state.current === 'quiz' && cur() && isNum(item()) ? (q => (q.calc ? q : null))(JL.quizQuestion(item())) : null);
+  A.quizBack = () => { if (cur() && cur().i > 0) { cur().i--; return load(); } A.openPart(A.state && A.state.quizOnly ? 'setup' : 'predict'); };
+
+  function next() {
+    const it = item(), a = ans();
+    const empty = it.type === 'choice' ? !a.choice : JL.parseNum(a.value) === null;
+    if (empty) { $('quizMsg').textContent = it.type === 'choice' ? 'Pick an answer first.' : 'Enter an answer first.'; return; }
+    if (cur().i + 1 < cur().items.length) { cur().i++; return load(); }
+    finish();
+  }
+  function finish() {
+    const c = cur(), g = JL.gradeQuiz(c.items, c.answers);
+    g.mistakes.forEach(A.recordMistake);
+    g.results.forEach((r, i) => A.recordTry(`quiz${Q().attempts.length + 1}_${i + 1}`, r.ok));
+    Q().attempts.push({ pct: g.percent, score: g.score, total: g.total, at: Date.now(), secs: c.startedAt ? Math.round((Date.now() - c.startedAt) / 1000) : null, skills: g.skills });
+    Q().best = Math.max(Q().best || 0, g.percent);
+    Q().last = { items: c.items, answers: c.answers };
+    Q().cur = null;
+    Q().lockUntil = g.score < g.total ? A.wait(8 * (g.total - g.score)) : 0;
+    A.updateCert();
+    A.fresh(); A.save(true); A.render();
+  }
+
+  function questionHTML() {
+    const c = cur(), it = item(), last = c.i + 1 === c.items.length;
+    const top = A.top(`Mastery Check · Question ${c.i + 1} of ${c.items.length}`);
+    const actions = `<p id="quizMsg" class="quiz-msg" role="alert"></p>${A.actions(`<button type="button" class="btn-primary" id="btnQuizNext">${last ? 'Finish' : 'Next ▶'}</button>`)}`;
+    const q = JL.quizQuestion(it);
+    if (it.type === 'choice') {
+      const picked = ans().choice;
+      const opts = q.options.map(o => `<button type="button" class="opt ${picked === o.id ? 'opt-picked' : ''}" data-qopt="${o.id}">${o.label}</button>`).join('');
+      return top + A.title(q.ask) + `<div class="opts">${opts}</div>` + actions;
+    }
+    const box = q.formula ? `<p class="formula-box"><span class="formula">${q.formula}</span>${q.note ? `<span class="formula-sub">${q.note}</span>` : ''}</p>` : '';
+    return top + A.title(q.ask) + box + A.answerBox(q, false, A.ui.draft) + A.fbHTML() + actions;
+  }
+
+  function resultsHTML() {
+    const q = Q(), last = q.attempts[q.attempts.length - 1], s = A.scoreState(A.state);
+    const g = q.last ? JL.gradeQuiz(q.last.items, q.last.answers) : null;
+    const right = g ? g.results.filter(r => r.ok).map(r => JL.QUIZ_SKILLS[r.skill]) : [];
+    const misses = g ? g.results.filter(r => !r.ok).map(r => `<li><strong>${JL.QUIZ_SKILLS[r.skill]}.</strong> ${r.msg}</li>`).join('') : '';
+    const members = (A.state.setup && Array.isArray(A.state.setup.groupMembers)) ? A.state.setup.groupMembers.map(m => m && m.name).filter(Boolean) : [];
+    const qPts = ((q.best || 0) / 100 * 4).toFixed(1);
+    const gradeLine = A.state.quizOnly
+      ? `<p class="grade-line">Your Mastery Check score: <strong class="nowrap">${qPts} / 4</strong> <span class="sub">(+ up to 6 pts from your group’s lab Chromebook)</span></p>`
+      : `<p class="grade-line">Your grade so far: <strong class="nowrap">${s.points.toFixed(1)} / 10</strong></p>`;
+    const groupLine = A.state.quizOnly
+      ? '<p class="sub" style="margin-top:0.25rem;"><strong>Individual Mastery Check mode:</strong> your 0–4 quiz pts automatically combine with your group’s 0–6 lab pts in Classroom.</p>'
+      : (members.length ? `<p class="sub" style="margin-top:0.25rem;"><strong>Shared lab group (6 pts):</strong> ${A.esc(members.join(', '))} <span class="sub">(each teammate takes their own 4-pt Mastery Check)</span></p>` : '');
+    return `${A.top('Mastery Check · Results')}<h2 class="task-title">Mastery Check results</h2>
+      <div class="score-big"><strong>${last.pct}%</strong><span>this try · best ${q.best}%</span></div>
+      ${Site.graded ? gradeLine + groupLine : ''}
+      ${certHTML()}
+      <div class="task-body" id="readable">${right.length ? `<p><strong>✓ You showed:</strong> ${right.join(' · ')}</p>` : ''}
+      ${misses ? `<p><strong>Read these before you try again:</strong></p><ul class="misses">${misses}</ul>` : ''}</div>
+      ${A.actions(A.btn('btnStartQuiz', 'Retake with new situations ▶', A.certStatus().ready ? 'btn-secondary' : 'btn-primary', q.lockUntil))}`;
+  }
+
+  const introHTML = () => `${A.top('Mastery Check')}<h2 class="task-title">Mastery Check</h2>
+    <div class="task-body" id="readable">
+      <p><strong>5 new situations.</strong> You will read a Height vs. Mass trendline to find total mass, subtract Jumpee + rivet base mass, predict washer mass scaling, calculate PE_g, and explain real-world energy losses.</p>
+      <p>You will not see right or wrong until the end. You can go back and change an answer before you finish.</p>
+      <p>You can retake it with new situations. ${Site.graded ? 'Your <strong>best score</strong> counts for 4 of your 10 points.' : 'Your best score is kept in this browser.'}</p>
+    </div>${certHTML()}${A.actions('<button type="button" class="btn-primary" id="btnStartQuiz">Start ▶</button>')}`;
+
+  A.quizTask = () => {
+    $('taskCard').innerHTML = window.subHTML(cur() ? questionHTML() : Q().attempts.length ? resultsHTML() : introHTML());
+    A.bindCommon();
+    A.on('btnStartQuiz', start);
+    A.on('btnQuizNext', next);
+    document.querySelectorAll('#taskCard [data-qopt]').forEach(b => b.addEventListener('click', () => {
+      cur().answers[cur().i] = { choice: b.dataset.qopt };
+      A.save(); A.renderTask();
+    }));
+    document.querySelectorAll('#taskCard [data-cert]').forEach(b => b.addEventListener('click', () => A.downloadCertificate(b)));
+  };
+})();
+
+// === Unit_3/jumpeez_lab/js/scene-bench.js ===
+(function () {
+  const JL = window.JL, { drawJumpee } = window.Scene;
+  const X = 215, DESK = 300, TOP = 62, MAX_CM = 200, TOY = 46, REST = 32;
+  const yOf = cm => DESK - (cm / MAX_CM) * (DESK - TOP);
+  const T = (x, y, t, cls, anchor = 'middle') => `<text x="${x}" y="${y}" text-anchor="${anchor}" class="${cls}">${t}</text>`;
+
+  const SHAPES = {
+    star: ['#facc15', 'M0 -20L4 -12L12 -11L6 -5L8 0H-8L-6 -5L-12 -11L-4 -12Z'],
+    crown: ['#f59e0b', 'M-12 0V-15L-6 -8L0 -18L6 -8L12 -15V0Z'],
+    hat: ['#475569', 'M-14 0V-4H-8V-18H8V-4H14V0Z'],
+    diamond: ['#38bdf8', 'M0 0L-13 -11L-8 -18H8L13 -11Z'],
+    rook: ['#a8a29e', 'M-10 0V-4L-7 -7V-12H-10V-19H-5V-16H-2.5V-19H2.5V-16H5V-19H10V-12H7V-7L10 -4V0Z'],
+    pyramid: ['#d97706', 'M-14 0V-6H-9V-12H-4V-18H4V-12H9V-6H14V0Z']
+  };
+  const topper = (id, x, y) => (SHAPES[id] ? `<path transform="translate(${x} ${y})" d="${SHAPES[id][1]}" fill="${SHAPES[id][0]}" stroke="#1f2937" stroke-width="1.6" stroke-linejoin="round"/>` : '');
+
+  function sticks() {
+    let s = `<rect x="70" y="${TOP}" width="22" height="${yOf(100) - TOP}" fill="#fde047" stroke="#0f172a" stroke-width="2"/><rect x="70" y="${yOf(100)}" width="22" height="${DESK - yOf(100)}" fill="#fef08a" stroke="#0f172a" stroke-width="2"/>`;
+    for (let cm = 0; cm <= MAX_CM; cm += 10) {
+      const big = cm % 50 === 0;
+      s += `<line x1="${92 - (big ? 14 : 7)}" y1="${yOf(cm)}" x2="92" y2="${yOf(cm)}" stroke="#0f172a" stroke-width="${big ? 2.2 : 1.2}"/>`;
+      if (big) s += T(62, yOf(cm) + 5, `${cm} cm`, 'svg-tick', 'end');
+    }
+    return s;
+  }
+
+  function lens(cm) {
+    const x = 410, y = 84, w = 160, h = 200, px = h / 12, mid = y + h / 2;
+    let s = `<clipPath id="stickLens"><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="12"/></clipPath>${T(x + w / 2, y - 12, '🔍 close-up (cm)', 'svg-sub')}<g clip-path="url(#stickLens)"><rect x="${x}" y="${y}" width="${w}" height="${h}" fill="#fef9c3"/>`;
+    for (let c = Math.max(0, Math.floor(cm - 7)); c <= cm + 7; c++) {
+      const ty = mid - (c - cm) * px, big = c % 5 === 0;
+      s += `<line x1="${x}" y1="${ty}" x2="${x + (big ? 58 : 34)}" y2="${ty}" stroke="#0f172a" stroke-width="${big ? 3 : 1.8}"/>`;
+      if (big) s += `<text x="${x + 68}" y="${ty + 8}" font-family="Outfit, sans-serif" font-size="24" font-weight="800" fill="#0f172a">${c}</text>`;
+    }
+    return s + `<line x1="${x + 14}" y1="${mid}" x2="${x + 62}" y2="${mid}" stroke="#be123c" stroke-width="3"/><polygon points="${x + 4},${mid} ${x + 20},${mid - 8} ${x + 20},${mid + 8}" fill="#be123c"/></g><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="12" fill="none" stroke="#475569" stroke-width="2.5"/>`;
+  }
+
+  function popBench(o) {
+    const up = o.cm !== null && o.cm !== undefined, y = up ? yOf(o.cm) : DESK - TOY;
+    const defs = drawJumpee.defs();
+    const load = head => topper(o.item, X, head);
+    const tall = up ? Math.min(TOY, DESK - 2 - y) : REST;
+    const toy = `<g id="popToy" data-from="${DESK - REST - y}">${drawJumpee(X, y + tall, tall, o.item ? 0 : o.washers || 0, false)}${load(y)}</g>`;
+    const wait = `${drawJumpee(X, DESK, REST, o.item ? 0 : o.washers || 0, true)}${load(DESK - REST)}`;
+    return `<svg viewBox="0 0 600 360" class="scene-svg" role="img" aria-label="${up ? 'The toy frozen at the top of its jump, with a close-up of the meter stick' : 'The toy pressed down on the desk beside two stacked meter sticks'}">${defs}
+      <rect width="600" height="360" rx="14" class="svg-bg"/>${T(300, 34, o.title, 'svg-title')}
+      <line x1="68" y1="${DESK}" x2="380" y2="${DESK}" stroke="#475569" stroke-width="3"/>${sticks()}
+      ${up ? `<g class="pop-after"><line x1="92" y1="${y}" x2="408" y2="${y}" stroke="#be123c" stroke-width="2" stroke-dasharray="6 4"/>${lens(o.cm)}</g>${toy}` : `${wait}${T(490, 184, 'Press a Pop button', 'svg-sub')}${T(490, 204, 'to launch the toy.', 'svg-sub')}`}
+      ${T(300, 338, o.note || '', 'svg-sub')}</svg>`;
+  }
+
+  function playPop(svg, cm) {
+    const toy = svg && svg.querySelector('#popToy'), after = svg && svg.querySelector('.pop-after');
+    const still = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (!toy || still) return;
+    const from = Number(toy.dataset.from), rise = Math.sqrt((2 * cm) / 100 / JL.G) * 1000, t0 = performance.now();
+    after.style.visibility = 'hidden';
+    const frame = now => {
+      const u = Math.min(1, Math.max(0, (now - t0) / rise));
+      toy.setAttribute('transform', `translate(0 ${(from * (1 - u) * (1 - u)).toFixed(1)})`);
+      if (u < 1) requestAnimationFrame(frame); else after.style.visibility = '';
+    };
+    frame(t0);
+  }
+
+  function scales(list) {
+    const one = (m, i) => {
+      const x = 110 + i * 190;
+      const pic = [drawJumpee(x, 200, 90, -1, false), `<rect x="${x - 5}" y="150" width="10" height="50" rx="3" fill="#94a3b8" stroke="#1e293b" stroke-width="2"/><rect x="${x - 13}" y="192" width="26" height="8" rx="3" fill="#94a3b8" stroke="#1e293b" stroke-width="2"/>`, `<ellipse cx="${x}" cy="188" rx="34" ry="12" fill="#64748b" stroke="#0f172a" stroke-width="2"/><ellipse cx="${x}" cy="186" rx="12" ry="4" class="svg-bg" stroke="#0f172a" stroke-width="2"/>`][i];
+      return `${pic}<rect x="${x - 62}" y="201" width="124" height="10" rx="4" fill="#cbd5e1" stroke="#1e293b" stroke-width="2"/><path d="M${x - 50} 211H${x + 50}L${x + 66} 272H${x - 66}Z" fill="#475569" stroke="#1e293b" stroke-width="2"/><rect x="${x - 42}" y="224" width="84" height="36" rx="5" fill="#052e16"/><text x="${x}" y="250" text-anchor="middle" font-family="Outfit, sans-serif" font-size="22" font-weight="800" fill="#4ade80">${m.g.toFixed(1)} g</text>${T(x, 302, m.name, 'svg-sub')}`;
+    };
+    return `<svg viewBox="0 0 600 360" class="scene-svg" role="img" aria-label="Three scales: ${list.map(m => `${m.name} ${m.g} grams`).join(', ')}">${drawJumpee.defs()}<rect width="600" height="360" rx="14" class="svg-bg"/>${T(300, 40, 'Read each scale', 'svg-title')}${list.map(one).join('')}</svg>`;
+  }
+
+  Object.assign(window.Scene, { popBench, playPop, scales });
+})();
+
+// === Unit_3/jumpeez_lab/js/app-bench.js ===
+(function () {
+  const A = window.JLApp, JL = window.JL, Scene = window.Scene, { $ } = A;
+  const TOYS = { conceptual: { jumpee: 8, rivet: 2, washer: 5, E: 0.12 }, cp: { jumpee: 9, rivet: 3, washer: 4, E: 0.15 } };
+  const BASKET = [
+    { id: 'star', name: 'Star', g: 3 }, { id: 'crown', name: 'Crown', g: 9 }, { id: 'hat', name: 'Top Hat', g: 11 },
+    { id: 'diamond', name: 'Diamond', g: 15 }, { id: 'rook', name: 'Castle Rook', g: 17 }, { id: 'pyramid', name: 'Pyramid', g: 20 }
+  ];
+  const SPREAD = [-0.015, 0.005, 0.01];
+  const toy = () => TOYS[A.tier] || TOYS.cp;
+  const baseOf = t => t.jumpee + t.rivet;
+  const heightCm = (E, g) => (100 * E) / ((g / 1000) * JL.G);
+  const pops = (E, g) => { const h = heightCm(E, g), turn = Math.round(g) % 3; return SPREAD.map((_, i) => Math.round(h * (1 + SPREAD[(i + turn) % 3]))); };
+
+  const now = { shown: 0, seen: [false, false, false] };
+  const fresh = done => { now.shown = 0; now.seen = [done, done, done]; };
+  const itemOf = pg => BASKET.find(b => b.id === ((A.state.mysteries || {})[pg.key] || {}).popperId);
+  const heights = pg => {
+    const t = toy(), item = pg.kind === 'mystery' ? itemOf(pg) : null;
+    if (pg.kind === 'mystery' && !item) return null;
+    return pops(t.E, baseOf(t) + (item ? item.g : pg.washers * t.washer));
+  };
+
+  function check(raw) {
+    const want = heights(A.page());
+    if (!want) return null;
+    for (let i = 0; i < 3; i++) {
+      const h = JL.parseNum(raw[`h${i + 1}_cm`]);
+      if (!now.seen[i]) return { ok: false, mistake: 'bench_pop', msg: `Press Pop ${i + 1} and read the height first.` };
+      if (Math.abs(h - want[i]) > 1) return { ok: false, mistake: 'bench_read', msg: `Read Pop ${i + 1} again. Press its button to see it. Each small mark on the close-up is 1 cm.` };
+    }
+    return null;
+  }
+  ['auditTrial', 'auditMysteryHeight'].forEach(name => {
+    const classCheck = JL[name];
+    JL[name] = (raw, ...rest) => { const res = classCheck(raw, ...rest); return res.mistake === 'blank' ? res : check(raw) || res; };
+  });
+  const classSetup = JL.auditSetup;
+  JL.auditSetup = raw => {
+    const res = classSetup(raw), t = toy();
+    if (res.mistake === 'blank') return res;
+    const off = [['m_jumpee_g', t.jumpee, 'Jumpee'], ['m_screw_g', t.rivet, 'rivet'], ['m_washer_g', t.washer, 'washer']].find(([k, g]) => Math.abs(JL.parseNum(raw[k]) - g) > 0.05);
+    return off ? { ok: false, mistake: 'bench_read', msg: `Read the ${off[2]}'s scale again.` } : res;
+  };
+
+  JL.sampleData = () => {
+    const t = toy();
+    return {
+      setup: { m_jumpee_g: t.jumpee, m_screw_g: t.rivet, m_washer_g: t.washer, m_base_g: baseOf(t) },
+      trials: JL.HW.TRIALS.map(({ washers }) => {
+        const m_g = baseOf(t) + washers * t.washer, p = pops(t.E, m_g), avg = JL.parseNum(((p[0] + p[1] + p[2]) / 3).toFixed(1));
+        return { washers, m_g, m_kg: m_g / 1000, pops: p, h_avg_cm: avg, h_m: JL.parseNum((avg / 100).toFixed(3)), pe_J: JL.parseNum(((m_g / 1000) * JL.G * avg / 100).toFixed(4)) };
+      })
+    };
+  };
+
+  A.basket = {
+    items: () => BASKET.map(b => ({ id: b.id, name: b.name, desc: '' })),
+    reveal(m) {
+      const b = BASKET.find(x => x.id === m.popperId);
+      return b ? `On a scale, the ${b.name} reads <strong>${b.g} g</strong>. ${Math.abs(m.m_obj_g - b.g) <= 1 ? 'You found it with nothing but a jump!' : `You were ${JL.fmt(Math.abs(m.m_obj_g - b.g), 1)} g off. Reading the trendline more closely gets you nearer.`}` : '';
+    }
+  };
+
+  const popCtl = off => [1, 2, 3].map(n => `<button type="button" class="btn-test ${now.shown === n ? 'on' : ''}" data-pop="${n}" ${off ? 'disabled' : ''}>${now.seen[n - 1] ? '✓ ' : ''}Pop ${n}</button>`).join('');
+  const scene = (title, pg, extra) => {
+    const h = heights(pg);
+    return Scene.popBench(Object.assign({ title, cm: now.shown && h ? h[now.shown - 1] : null, note: now.shown ? `Pop ${now.shown}, frozen at the top of the jump. The arrow points to the top of the head.` : '' }, extra));
+  };
+  function bindPops() {
+    document.querySelectorAll('#stageCtl [data-pop]').forEach(b => b.addEventListener('click', () => {
+      now.shown = Number(b.dataset.pop); now.seen[now.shown - 1] = true;
+      A.renderStage();
+      if (!A.fast) Scene.playPop($('stage').querySelector('svg'), heights(A.page())[now.shown - 1]);
+    }));
+  }
+
+  const T = A.kinds.trial, enterTrial = T.enter;
+  Object.assign(T, {
+    enter(pg, d) { enterTrial(pg, d); fresh(!!A.state.trials[pg.n - 1]); },
+    scene(pg) {
+      const t = toy();
+      return scene(`${pg.washers} washer${pg.washers === 1 ? '' : 's'}`, pg, Object.assign({ washers: pg.washers }, now.shown ? {} : { note: `Jumpee + rivet: ${baseOf(t)} g. Each washer: ${t.washer} g.` }));
+    },
+    ctl: () => popCtl(false),
+    bindStage: bindPops
+  });
+
+  const M = A.kinds.mystery, enterMystery = M.enter, graph = M.scene;
+  const entry = pg => (A.state.mysteries || {})[pg.key] || {};
+  Object.assign(M, {
+    enter(pg, d) { enterMystery(pg, d); fresh(!!entry(pg).h_m); },
+    scene(pg, d) {
+      if (entry(pg).h_m) return graph(pg, d);
+      const item = itemOf(pg);
+      return item ? scene(`${item.name} on the same toy`, pg, { item: item.id }) : Scene.popBench({ title: 'Choose a mystery mass', cm: null, note: 'Pick one from the list first.' });
+    },
+    ctl: pg => (entry(pg).h_m ? '' : popCtl(!itemOf(pg))),
+    bindStage: bindPops
+  });
+  document.addEventListener('change', e => { if (e.target.id === 'selMysteryPopper') { fresh(false); A.renderStage(); } });
+
+  A.kinds.baseline.scene = () => { const t = toy(); return Scene.scales([{ name: 'Bare Jumpee', g: t.jumpee }, { name: 'Rivet', g: t.rivet }, { name: '1 washer', g: t.washer }]); };
+  A.kinds.pred0.scene = () => Scene.popBench({ title: 'What happens as you add washers?', washers: 2, cm: null, note: '' }).replace('Press a Pop button', 'Same spring,').replace('to launch the toy.', 'more mass.');
+
+  A.toy = { TOYS, BASKET, heightCm, pops };
+})();
+
+// === Unit_3/jumpeez_lab/js/app-open.js ===
+(function () {
+  const A = window.JLApp, JL = window.JL, Scene = window.Scene, Site = window.Site, { $ } = A;
+  const KEEP = 8, BASE = 10, WASHER = 5, MAX_W = 6;
+  const SPRINGS = { soft: { name: 'Soft', E: 0.08 }, medium: { name: 'Medium', E: 0.12 }, stiff: { name: 'Stiff', E: 0.18 } };
+  const PRESS = { full: { name: 'All the way', short: 'all', part: 1 }, most: { name: 'Three fourths', short: '3/4', part: 0.75 }, half: { name: 'Halfway', short: 'half', part: 0.5 } };
+  const O = () => A.state.open || (A.state.open = { spring: 'medium', press: 'full', w: 0, rows: [], n: 0, shown: null, idea: 0, math: false, fit: false });
+  const last = () => O().rows[O().rows.length - 1];
+  const energy = o => SPRINGS[o.spring].E * PRESS[o.press].part ** 2;
+  const pop = o => { const g = BASE + o.w * WASHER; return { spring: o.spring, press: o.press, w: o.w, g, cm: Math.round(A.toy.heightCm(energy(o), g)) }; };
+  const same = (a, b) => a.spring === b.spring && a.press === b.press;
+
+  function graphHTML() {
+    const o = O(), now = last(), fit = o.fit && !!now;
+    const trials = o.rows.map(r => ({ m_g: r.g, h_m: r.cm / 100, faint: !same(r, now), color: r === now ? '#b45309' : '#0f766e' }));
+    const graph = Scene.heightMassGraph({ trials, plotted: trials.length, title: 'Jump Height vs. Total Mass', showCurve: fit, eAvg: now ? energy(now) : 0 });
+    return `<div class="open-graph" id="openGraph">${graph}</div>
+      <div class="open-seg"><button type="button" class="btn-test ${o.fit ? 'on' : ''}" id="btnFit" aria-pressed="${o.fit}" ${now ? '' : 'disabled'}>Trendline</button><span class="task-count">${now ? `Solid dots: ${SPRINGS[now.spring].name.toLowerCase()} spring, pressed ${PRESS[now.press].name.toLowerCase()}.` : 'Your pops will show up here.'}</span></div>`;
+  }
+  const mathHTML = r => JL.stack([
+    `m = ${r.g} g ÷ 1,000 = ${JL.fmt(r.g / 1000)} kg`,
+    `h = ${r.cm} cm ÷ 100 = ${JL.fmt(r.cm / 100)} m`,
+    `PE_g = m × g × h = ${JL.fmt(r.g / 1000)} × 10 × ${JL.fmt(r.cm / 100)} = ${JL.fmt(r.g * r.cm / 10000)} J`
+  ]);
+
+  A.modes.open = {
+    enter() { O().shown = null; },
+    scene() {
+      const o = O();
+      return Scene.popBench({
+        title: `${SPRINGS[o.spring].name} spring, ${o.w} washer${o.w === 1 ? '' : 's'}`, washers: o.w, cm: o.shown,
+        note: o.shown === null ? `Total mass: ${BASE + o.w * WASHER} g` : `Total mass: ${BASE + o.w * WASHER} g. Frozen at the top of the jump: ${o.shown} cm.`
+      }).replace('Press a Pop button', 'Press Pop');
+    },
+    ctl() {
+      const o = O(), pick = (key, name, list) => `<label class="open-hill"><span>${name}</span><select data-set="${key}">${Object.keys(list).map(id => `<option value="${id}" ${o[key] === id ? 'selected' : ''}>${list[id].name}</option>`).join('')}</select></label>`;
+      return `<div class="open-rig">${pick('spring', 'Spring', SPRINGS)}${pick('press', 'Press down', PRESS)}</div>
+        <div class="open-rig"><strong>Washers: ${o.w}</strong><button type="button" class="btn-test" data-w="-1" aria-label="Take off a washer" ${o.w ? '' : 'disabled'}>−</button><button type="button" class="btn-test" data-w="1" aria-label="Add a washer" ${o.w < MAX_W ? '' : 'disabled'}>+</button></div>
+        <button type="button" class="btn-primary" id="btnPop">Pop!</button>`;
+    },
+    bindStage() {
+      const o = O(), change = fn => { fn(); o.shown = null; A.save(); A.renderStage(); };
+      document.querySelectorAll('#stageCtl [data-set]').forEach(el => el.addEventListener('change', () => change(() => { o[el.dataset.set] = el.value; })));
+      document.querySelectorAll('#stageCtl [data-w]').forEach(b => b.addEventListener('click', () => change(() => { o.w += Number(b.dataset.w); })));
+      A.on('btnPop', () => {
+        const r = pop(o);
+        o.rows.push(Object.assign({ n: ++o.n }, r));
+        if (o.rows.length > KEEP) o.rows.shift();
+        o.shown = r.cm;
+        A.save(); A.render();
+        if (!A.fast) Scene.playPop($('stage').querySelector('svg'), r.cm);
+      });
+    },
+    table() {
+      const rows = O().rows, cols = Array.from({ length: KEEP }, (_, i) => rows[i]);
+      const line = (label, cls, get) => `<tr><th scope="row" class="${cls}">${label}</th>${cols.map(r => `<td>${r ? get(r) : ''}</td>`).join('')}</tr>`;
+      return `<table class="data-table open-table" aria-label="Your pops"><thead><tr><th scope="col">Pop</th>${cols.map(r => `<th scope="col">${r ? r.n : ''}</th>`).join('')}</tr></thead><tbody>`
+        + line('spring', '', r => SPRINGS[r.spring].name) + line('pressed', '', r => PRESS[r.press].short)
+        + line('mass, m (g)', 'hl-x-text', r => r.g) + line('height, h (cm)', 'hl-F-text', r => r.cm) + '</tbody></table>';
+    },
+    task() {
+      const o = O(), r = last();
+      return A.top('Open lab')
+        + `<div class="idea" id="readable"><p><strong>Try this:</strong> ${Site.ideas[o.idea % Site.ideas.length]}</p><button type="button" class="btn-hint" id="btnIdea">Another idea</button></div>`
+        + (r && o.math ? `<div class="formula-box" id="openMath">${mathHTML(r)}</div>` : '') + graphHTML()
+        + `<div class="task-actions">${r ? `<button type="button" class="btn-secondary" id="btnMath">${o.math ? 'Hide the math' : 'Show the math'}</button><button type="button" class="btn-secondary" id="btnClear">Clear my pops</button>` : ''}</div>`;
+    },
+    bindTask() {
+      const o = O(), set = change => () => { change(); A.save(); A.renderTask(); };
+      A.on('btnIdea', set(() => { o.idea = (o.idea + 1) % Site.ideas.length; }));
+      A.on('btnMath', set(() => { o.math = !o.math; }));
+      A.on('btnFit', set(() => { o.fit = !o.fit; }));
+      A.on('btnClear', () => { o.rows = []; o.n = 0; o.shown = null; A.save(); A.render(); });
+      if (Scene.bindGraphHover) Scene.bindGraphHover($('openGraph').querySelector('svg'));
+    },
+    pop, SPRINGS, PRESS
+  };
+})();
+
+// === Unit_3/jumpeez_lab/js/app.js ===
+(function () {
+  const A = window.JLApp, { $ } = A, JL = window.JL;
+  let desmos = null;
+  let calcOpen = false;
+  let userDragged = false;
+
+  A.resetCalcPref = () => {};
+
+  function toggleCalc(open, dockLeft = false) {
+    const panel = $('calcPanel');
+    panel.hidden = !open;
+    document.body.classList.toggle('calc-open', open && !dockLeft);
+    const btn = $('btn-calc-toggle');
+    if (btn) btn.classList.toggle('btn-on', open);
+    if (!open || !window.Desmos) return;
+    if (!desmos) {
+      try {
+        desmos = window.Desmos.ScientificCalculator($('calcHost'), {
+          degreeMode: true,
+          invertedColors: document.documentElement.classList.contains('theme-dark'),
+          fontSize: window.Desmos.FontSizes ? window.Desmos.FontSizes.MEDIUM : undefined
+        });
+      } catch (e) { $('calcHost').innerHTML = '<p class="calc-missing">The calculator did not load.</p>'; }
+    }
+    if (desmos && desmos.resize) {
+      desmos.resize();
+      requestAnimationFrame(() => { if (desmos && desmos.resize) desmos.resize(); });
+    }
+  }
+  window.addEventListener('resize', () => {
+    if (desmos && desmos.resize && $('calcPanel') && !$('calcPanel').hidden) desmos.resize();
+  });
+  function sayCalc(msg) { if (!$('calcMsg')) return; $('calcMsg').hidden = !msg; $('calcMsg').innerHTML = msg ? window.subHTML(msg) : ''; }
+  A.clearCalc = () => { if (desmos && desmos.setBlank) desmos.setBlank(); sayCalc(''); };
+
+  function calcQuestion() {
+    if (A.state.current === 'quiz') return A.quizCalc();
+    const pg = A.page(), k = A.kind();
+    return pg && k && k.calc ? k.calc(pg, A.d()) : null;
+  }
+
+  function scratchpadStep() {
+    const pg = A.page();
+    if (!pg) return null;
+    if (pg.kind === 'baseline' || pg.kind === 'trial') return 'left';
+    if (pg.kind === 'mystery') {
+      const m = (A.state.mysteries && A.state.mysteries[pg.key]) || {};
+      return m.h_m ? 'right' : 'left';
+    }
+    return null;
+  }
+
+  A.syncCalc = () => {
+    if (!$('calcPanel')) return;
+    const q = calcQuestion();
+    const scratchDock = q ? 'right' : scratchpadStep();
+    const shouldOpen = !!(window.Desmos && calcOpen);
+    const panel = $('calcPanel');
+    const useLeft = !userDragged && scratchDock === 'left';
+    panel.classList.toggle('calc-left', useLeft);
+    if (!userDragged) {
+      panel.style.left = '';
+      panel.style.top = '';
+      panel.style.right = '';
+      panel.style.bottom = '';
+    }
+    const grabBtn = $('btnUseCalc');
+    if (grabBtn) grabBtn.hidden = !q;
+    const closeBtn = $('btnCloseCalc');
+    if (closeBtn) closeBtn.hidden = false;
+    toggleCalc(shouldOpen, useLeft || userDragged);
+  };
+
+  function grabAnswer() {
+    const q = calcQuestion();
+    if (!q || !desmos) return;
+    const work = window.Engine.readCalculator(desmos.getState());
+    if (work.empty) return sayCalc('Type your calculation into the calculator first.');
+    if (work.unreadable) return sayCalc('The calculator line is not finished. Check it, or press "clear all" and type it again.');
+    const problem = JL.workProblem(work, q.needs || {});
+    if (problem) return sayCalc(problem);
+    sayCalc('');
+    A.ui.draft = String(Number(work.value.toFixed(3)));
+    A.ui.work = work.latex;
+    if (A.ui.fb && A.ui.fb.retry) A.ui.fb = null;
+    if (A.quizDraft) A.quizDraft();
+    A.renderTask();
+  }
+
+  function bindCalcDrag() {
+    const panel = $('calcPanel'), head = $('calcHead');
+    let grab = null;
+    head.addEventListener('pointerdown', e => {
+      if (e.target.closest('button')) return;
+      const r = panel.getBoundingClientRect();
+      grab = { dx: e.clientX - r.left, dy: e.clientY - r.top };
+      head.setPointerCapture(e.pointerId);
+    });
+    head.addEventListener('pointermove', e => {
+      if (!grab) return;
+      userDragged = true;
+      document.body.classList.remove('calc-open');
+      panel.classList.remove('calc-left');
+      const r = panel.getBoundingClientRect();
+      panel.style.left = `${Math.max(8, Math.min(innerWidth - r.width - 8, e.clientX - grab.dx))}px`;
+      panel.style.top = `${Math.max(8, Math.min(innerHeight - r.height - 8, e.clientY - grab.dy))}px`;
+      panel.style.right = 'auto';
+      panel.style.bottom = 'auto';
+    });
+    head.addEventListener('pointerup', () => { grab = null; });
+  }
+
+  function applyThemeFromStorage() {
+    const root = document.documentElement, meta = document.querySelector('meta[name="color-scheme"]');
+    let theme = null, proj = false;
+    try { theme = localStorage.getItem('jl_theme'); proj = localStorage.getItem('jl_projector') === 'on'; } catch (e) { /* ignore */ }
+    root.classList.toggle('projector', proj);
+    root.classList.toggle('theme-dark', !proj && theme === 'dark');
+    if (meta) meta.content = proj ? 'light' : (theme === 'dark' ? 'dark' : theme === 'light' ? 'light' : 'light dark');
+    if (desmos && desmos.updateSettings) desmos.updateSettings({ invertedColors: root.classList.contains('theme-dark') });
+  }
+
+  function bindTools() {
+    const root = document.documentElement, meta = document.querySelector('meta[name="color-scheme"]');
+    const store = (k, v) => { try { if (v === null) localStorage.removeItem(k); else localStorage.setItem(k, v); } catch (e) { /* ignore */ } };
+    const show = () => {
+      if (window.flFit) window.flFit();
+      $('btn-theme-toggle').textContent = root.classList.contains('theme-dark') ? '☀️ Light' : '🌙 Dark';
+      $('btn-projector-mode').classList.toggle('btn-on', root.classList.contains('projector'));
+    };
+    $('btn-theme-toggle').addEventListener('click', () => {
+      root.classList.remove('projector');
+      const isDark = root.classList.toggle('theme-dark');
+      store('jl_projector', 'off');
+      store('jl_theme', isDark ? 'dark' : 'light');
+      if (meta) meta.content = isDark ? 'dark' : 'light';
+      if (desmos && desmos.updateSettings) desmos.updateSettings({ invertedColors: isDark });
+      show();
+    });
+    $('btn-projector-mode').addEventListener('click', () => {
+      const on = !root.classList.contains('projector');
+      root.classList.toggle('projector', on);
+      if (on) { root.classList.remove('theme-dark'); if (meta) meta.content = 'light'; }
+      else applyThemeFromStorage();
+      store('jl_projector', on ? 'on' : 'off');
+      if (desmos && desmos.updateSettings) desmos.updateSettings({ invertedColors: root.classList.contains('theme-dark') });
+      show();
+    });
+    window.addEventListener('storage', e => {
+      if (e.key === 'jl_theme' || e.key === 'jl_projector') { applyThemeFromStorage(); show(); }
+    });
+    show();
+  }
+
+  function start(s, c, prof) {
+    A.state = s; A.cloud = c; A.profile = prof;
+    if (!prof.rosterLoaded && s.tier) {
+      A.tier = s.tier;
+    } else {
+      A.tier = prof.tier;
+      if (s.tier !== A.tier) {
+        const keep = s.bestPoints || 0;
+        Object.keys(s).forEach(k => delete s[k]);
+        Object.assign(s, A.newState(), { tier: A.tier, bestPoints: keep });
+      }
+    }
+    if (prof.open) s.current = 'open';
+    if (s.current !== 'quiz' && !A.modes[s.current] && !s.parts[s.current]) s.current = 'setup';
+    A.on('btnUseCalc', grabAnswer);
+    const calcToggle = $('btn-calc-toggle');
+    if (calcToggle) {
+      calcToggle.addEventListener('click', () => {
+        calcOpen = $('calcPanel').hidden;
+        if (calcOpen) userDragged = false;
+        A.syncCalc();
+      });
+    }
+    const calcClose = $('btnCloseCalc');
+    if (calcClose) {
+      calcClose.addEventListener('click', () => {
+        calcOpen = false;
+        A.syncCalc();
+      });
+    }
+    A.on('btnCert', () => A.downloadCertificate($('btnCert')));
+    if ($('calcPanel')) bindCalcDrag();
+    bindTools();
+    if (prof.teacher || prof.preview) {
+      $('viewWrap').hidden = false;
+      $('viewSelect').value = prof.previewView || 'teacher';
+      $('viewSelect').addEventListener('change', e => { location.search = e.target.value === 'teacher' ? '' : `?preview&view=${e.target.value}`; });
+      const btnSample = $('btnSampleData');
+      if (btnSample) {
+        btnSample.hidden = false;
+        btnSample.addEventListener('click', () => {
+          A.fillSampleData({ force: true, markMeasureDone: true, plotAll: true });
+          A.state.current = 'graph';
+          A.state.parts.graph.i = 7;
+          A.state.parts.graph.far = Math.max(A.state.parts.graph.far || 0, 7);
+          A.enter(); A.save(); A.render();
+        });
+      }
+    }
+    if (prof.teacher) $('btnMonitor').hidden = false;
+    A.enter();
+    A.render();
+  }
+
+  window.JumpeezLab = { start, newState: A.newState, validState: A.validState, scoreState: A.scoreState, debug: () => ({ app: A, desmos }) };
+})();
+
+// === assets/public-lab/start.js ===
+(function () {
+  const Site = window.Site;
+  const esc = s => String(s).replace(/[&<>"]/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[m]));
+  const keyOf = id => `${Site.saveKey}_${id}`;
+
+  function boot(Lab) {
+    const host = document.getElementById('publicStart');
+    const read = id => {
+      try { const s = JSON.parse(localStorage.getItem(keyOf(id))); return Lab.validState(s) ? s : null; } catch (e) { return null; }
+    };
+    const doneOf = p => {
+      const s = read(p.id);
+      if (!s) return null;
+      const vals = Object.values(Lab.scoreState(s, p.tier).progress);
+      return Math.round(vals.reduce((a, b) => a + b, 0) / vals.length);
+    };
+
+    function begin(id, tier) {
+      const state = read(id) || Lab.newState();
+      const cloud = { queueSave() { state.savedAt = Date.now(); try { localStorage.setItem(keyOf(id), JSON.stringify(state)); } catch (e) { /* storage blocked */ } } };
+      host.hidden = true;
+      const q = new URLSearchParams(location.search);
+      q.delete('open'); q.delete('path'); q.set(id === 'open' ? 'open' : 'path', id === 'open' ? '1' : id);
+      try { history.replaceState(null, '', `?${q}`); } catch (e) { /* opened as a file */ }
+      Lab.start(state, cloud, { guest: true, name: '', period: null, tier, open: id === 'open' });
+      const where = document.getElementById('publicWhere');
+      if (where) where.textContent = id === 'open' ? 'Open lab' : Site.paths.find(p => p.id === id).label;
+    }
+
+    function draw() {
+      const paths = Site.paths.map(p => {
+        const pct = doneOf(p);
+        return `<div class="ps-row"><button type="button" class="ps-path" data-path="${p.id}"><strong>${esc(p.label)}</strong><span>${esc(p.about)}</span>${pct === null ? '' : `<em>Keep going: ${pct}% done</em>`}</button>${pct === null ? '' : `<button type="button" class="ps-over" data-over="${p.id}" aria-label="Start ${esc(p.label)} over">Start over</button>`}</div>`;
+      }).join('');
+      host.innerHTML = `<div class="ps-card">
+        <a class="ps-home" href="../">PhysicsHero</a>
+        <h1>${esc(Site.title)}</h1>
+        <p class="ps-about">${esc(Site.about)}</p>
+        ${Site.ideas ? `<button type="button" class="ps-open" id="btnOpenLab"><strong>Open lab</strong><span>${esc(Site.openAbout)}</span></button>` : ''}
+        <h2>Guided lab${Site.paths.length > 1 ? ': choose a path' : ''}</h2>
+        ${paths}
+        <p class="ps-small">Free to use. No account. Your work stays in this browser.<br>For teachers: supports NGSS ${esc(Site.ngss)}.</p>
+      </div>`;
+      const icon = Object.assign(new Image(56, 56), { src: document.querySelector('link[rel=icon]').href, alt: '' });
+      host.querySelector('h1').prepend(icon);
+      const open = document.getElementById('btnOpenLab');
+      if (open) open.addEventListener('click', () => begin('open', 'cp'));
+      host.querySelectorAll('[data-path]').forEach(b => b.addEventListener('click', () => begin(b.dataset.path, Site.paths.find(p => p.id === b.dataset.path).tier)));
+      host.querySelectorAll('[data-over]').forEach(b => b.addEventListener('click', () => {
+        if (!b.dataset.sure) { b.dataset.sure = '1'; b.textContent = 'Erase it?'; return; }
+        try { localStorage.removeItem(keyOf(b.dataset.over)); } catch (e) { /* storage blocked */ }
+        draw();
+      }));
+    }
+
+    document.getElementById('btnStartMenu').addEventListener('click', () => { location.href = location.pathname; });
+    const q = new URLSearchParams(location.search), path = Site.paths.find(p => p.id === q.get('path'));
+    draw();
+    if (path) begin(path.id, path.tier);
+    else if (q.has('open') && Site.ideas) begin('open', 'cp');
+    else host.hidden = false;
+  }
+
+  window.PublicLab = { boot };
+})();
+
+</script>
+<script>window.PublicLab.boot(window.JumpeezLab);</script>
+</body>
+</html>

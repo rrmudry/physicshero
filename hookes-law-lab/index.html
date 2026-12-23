@@ -487,6 +487,7 @@ html.short .opt { padding: 0.36rem 0.75rem; }
 .open-pull .btn-test { min-width: 2.2rem; }
 .open-rig { display: flex; align-items: center; gap: 0.4rem; }
 .open-rig .open-hill { display: flex; align-items: center; gap: 0.3rem; }
+@media (max-width: 600px) { .step-pill-btn { flex-direction: column; text-align: center; } }
 </style>
 </head>
 <body>
@@ -3667,7 +3668,7 @@ window.Site = {
       const q = new URLSearchParams(location.search);
       q.delete('open'); q.delete('path'); q.set(id === 'open' ? 'open' : 'path', id === 'open' ? '1' : id);
       try { history.replaceState(null, '', `?${q}`); } catch (e) { /* opened as a file */ }
-      Lab.start(state, cloud, { guest: true, name: '', period: null, tier, open: id === 'open' });
+      Lab.start(state, cloud, { guest: true, name: '', period: null, tier, open: id === 'open', path: id });
       const where = document.getElementById('publicWhere');
       if (where) where.textContent = id === 'open' ? 'Open lab' : Site.paths.find(p => p.id === id).label;
     }

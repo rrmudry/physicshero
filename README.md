@@ -23,6 +23,7 @@ All student records, course-specific grading materials, and internal resources h
 - `rocket-cart-lab/` - Rocket Cart Lab (impulse and momentum, open lab and guided lab), served at physicshero.net/rocket-cart-lab/. This page is built from `rrmudry/rrmudry.github.io`, so don't edit it here. In that repository, run `node scripts/inline-studio.js rocket-cart-lab --public ../physicshero`
 - `castle-crash-lab/` - Castle Crash Lab (impulse and crash forces, open lab and guided lab), served at physicshero.net/castle-crash-lab/. This page is built from `rrmudry/rrmudry.github.io`, so don't edit it here. In that repository, run `node scripts/inline-studio.js castle-crash-lab --public ../physicshero`
 - `ke-crash-lab/` - Kinetic Energy Crash Lab (kinetic energy, open lab and guided lab), served at physicshero.net/ke-crash-lab/. This page is built from `rrmudry/rrmudry.github.io`, so don't edit it here. In that repository, run `node scripts/inline-studio.js Unit_3/ke_crash_lab --public ../physicshero`
+- `coaster-energy-studio/` - Roller Coaster Energy Lab (conservation of energy and friction, open lab and guided lab), served at physicshero.net/coaster-energy-studio/. This page is built from `rrmudry/rrmudry.github.io`, so don't edit it here. In that repository, run `node scripts/inline-studio.js Unit_3/coaster_energy_studio --public ../physicshero`
 
 ## 🛠️ Local Development
 

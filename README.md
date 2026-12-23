@@ -19,6 +19,7 @@ All student records, course-specific grading materials, and internal resources h
 - `.nojekyll` - Ensures direct static asset serving without Jekyll interference
 - `css/` - Global styling and design system
 - `js/` - Interactive scripts and canvas simulations
+- `worksheets/` - Printable worksheet PDFs, served at physicshero.net/worksheets/. To add one, put the PDF and a `.webp` picture of page 1 in the folder, then copy a card in its `index.html`. Never post answer keys
 - `sound-wave-lab/` - Sound Wave Studio (tuning fork sinusoidal modeling lab), served at physicshero.net/sound-wave-lab/
 - `rocket-cart-lab/` - Rocket Cart Lab (impulse and momentum, open lab and guided lab), served at physicshero.net/rocket-cart-lab/. This page is built from `rrmudry/rrmudry.github.io`, so don't edit it here. In that repository, run `node scripts/inline-studio.js rocket-cart-lab --public ../physicshero`
 - `castle-crash-lab/` - Castle Crash Lab (impulse and crash forces, open lab and guided lab), served at physicshero.net/castle-crash-lab/. This page is built from `rrmudry/rrmudry.github.io`, so don't edit it here. In that repository, run `node scripts/inline-studio.js castle-crash-lab --public ../physicshero`

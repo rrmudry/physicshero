@@ -26,6 +26,7 @@ All student records, course-specific grading materials, and internal resources h
 - `coaster-energy-studio/` - Roller Coaster Energy Lab (conservation of energy and friction, open lab and guided lab), served at physicshero.net/coaster-energy-studio/. This page is built from `rrmudry/rrmudry.github.io`, so don't edit it here. In that repository, run `node scripts/inline-studio.js Unit_3/coaster_energy_studio --public ../physicshero`
 - `coaster-maker/` - Coaster Forge 3D (roller coaster design game: six contracts and free build), served at physicshero.net/coaster-maker/. This page is built from `rrmudry/rrmudry.github.io`, so don't edit it here. In that repository, run `node scripts/inline-studio.js coaster-maker --public ../physicshero`
 - `tradeoff-lab/` - Pulleys and Ramps Lab (open lab and guided lab), served at physicshero.net/tradeoff-lab/. This page is built from `rrmudry/rrmudry.github.io`, so don't edit it here. In that repository, run `node scripts/inline-studio.js Unit_3/tradeoff_lab --public ../physicshero`
+- `work-studio/` - Mechanical Work Studio (open lab and guided lab), served at physicshero.net/work-studio/. This page is built from `rrmudry/rrmudry.github.io`, so don't edit it here. In that repository, run `node scripts/inline-studio.js Unit_3/work_studio --public ../physicshero`
 
 ## 🛠️ Local Development
 

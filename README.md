@@ -31,6 +31,9 @@ All student records, course-specific grading materials, and internal resources h
 - `car-horsepower-lab/` - Cars & Horsepower (open lab and guided lab), served at physicshero.net/car-horsepower-lab/. This page is built from `rrmudry/rrmudry.github.io`, so don't edit it here. In that repository, run `node scripts/inline-studio.js Unit_3/car_horsepower_lab --public ../physicshero`
 - `pe-practice/` - Potential Energy Practice (guided practice), served at physicshero.net/pe-practice/. This page is built from `rrmudry/rrmudry.github.io`, so don't edit it here. In that repository, run `node scripts/inline-studio.js Unit_3/pe_practice --public ../physicshero`
 - `machines-practice/` - Work & Simple Machines Practice (guided practice), served at physicshero.net/machines-practice/. This page is built from `rrmudry/rrmudry.github.io`, so don't edit it here. In that repository, run `node scripts/inline-studio.js Unit_3/machines_practice --public ../physicshero`
+- `hookes-law-lab/` - Rubber Band Stretch Lab (open and guided lab), served at physicshero.net/hookes-law-lab/. This page is built from `rrmudry/rrmudry.github.io`, so don't edit it here. In that repository, run `node scripts/inline-studio.js Unit_3/hookes_law_lab --public ../physicshero`
+- `jumpeez-lab/` - Jumpeez Pop-Up Energy Challenge (open and guided lab), served at physicshero.net/jumpeez-lab/. This page is built from `rrmudry/rrmudry.github.io`, so don't edit it here. In that repository, run `node scripts/inline-studio.js Unit_3/jumpeez_lab --public ../physicshero`
+- `staircase-power-lab/` - Staircase Power Lab (open and guided lab), served at physicshero.net/staircase-power-lab/. This page is built from `rrmudry/rrmudry.github.io`, so don't edit it here. In that repository, run `node scripts/inline-studio.js Unit_3/staircase_power_lab --public ../physicshero`
 
 ## 🛠️ Local Development
 

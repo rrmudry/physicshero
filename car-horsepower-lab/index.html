@@ -1,0 +1,1695 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
+  <title>Cars &amp; Horsepower — Mechanical Power Lab</title>
+  <meta name="description" content="Uncluttered high-school Mechanical Power lab exploring Work, Power (P = W ÷ t), and Horsepower (1 hp = 746 W) with interactive hill-climb tests.">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2214%22%20fill%3D%22%23f59e0b%22%2F%3E%3Cpath%20d%3D%22M0%2060L64%2042V50A14%2014%200%200%201%2050%2064H14A14%2014%200%200%201%200%2050Z%22%20fill%3D%22%231e293b%22%2F%3E%3Cg%20transform%3D%22rotate(-15.7%2032%2050)%22%3E%3Cpath%20d%3D%22M4%2045V31L15%2028L23%2015H42L51%2028L60%2031V45Z%22%20fill%3D%22%23dc2626%22%20stroke%3D%22%23450a0a%22%20stroke-width%3D%223.5%22%20stroke-linejoin%3D%22round%22%2F%3E%3Cpath%20d%3D%22M21%2028L26.500%2019H39L45%2028Z%22%20fill%3D%22%23e0f2fe%22%2F%3E%3Ccircle%20cx%3D%2217%22%20cy%3D%2245%22%20r%3D%228%22%20fill%3D%22%230f172a%22%20stroke%3D%22%23fff%22%20stroke-width%3D%223%22%2F%3E%3Ccircle%20cx%3D%2247%22%20cy%3D%2245%22%20r%3D%228%22%20fill%3D%22%230f172a%22%20stroke%3D%22%23fff%22%20stroke-width%3D%223%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E%0A">
+  <link rel="canonical" href="https://physicshero.net/car-horsepower-lab/">
+  <meta property="og:title" content="Cars &amp; Horsepower">
+  <meta property="og:description" content="A free lab about power. Drive a car up a hill, change its mass, the hill and the time, and find the horsepower it takes.">
+  <!-- Built from src.html by scripts/inline-studio.js. Edit the source files, not this page. -->
+  <script>
+    try {
+      var m = document.querySelector('meta[name="color-scheme"]');
+      var saved = localStorage.getItem('chl_theme');
+      var fs = localStorage.getItem('chl_font');
+      if (fs === 'projector') {
+        document.documentElement.classList.add('projector');
+        if (m) m.content = 'light';
+      } else {
+        if (fs === 'large') document.documentElement.classList.add('fs-large');
+        if (saved === 'dark') {
+          document.documentElement.classList.add('theme-dark');
+          if (m) m.content = 'dark';
+        } else if (m) {
+          m.content = 'light';
+        }
+      }
+    } catch (e) { /* storage blocked */ }
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+/* === Unit_3/car_horsepower_lab/css/style.css === */
+
+:root {
+  color-scheme: light dark;
+  --bg-page: #f1f5f9;
+  --bg-header: rgba(255, 255, 255, 0.97);
+  --bg-card: #ffffff;
+  --bg-subcard: #f8fafc;
+  --border-color: #cbd5e1;
+  --border-subtle: #e2e8f0;
+  --text-main: #0f172a;
+  --text-muted: #334155;
+  --text-dim: #475569;
+  --accent: #0284c7;
+  --accent-soft: #e0f2fe;
+  --warm: #d97706;
+  --warm-soft: #fef3c7;
+  --good: #15803d;
+  --good-bg: #dcfce7;
+  --bad: #be123c;
+  --bad-bg: #ffe4e6;
+  --radius: 0.95rem;
+  --font-sans: 'Outfit', system-ui, -apple-system, sans-serif;
+  font-size: 16.5px;
+}
+
+:root:has(> head > meta[name="color-scheme"][content="light"]) { color-scheme: light; }
+:root:has(> head > meta[name="color-scheme"][content="dark"]),
+html.theme-dark {
+  color-scheme: dark;
+  --bg-page: #070d19;
+  --bg-header: rgba(7, 13, 25, 0.96);
+  --bg-card: #0f172a;
+  --bg-subcard: #1e293b;
+  --border-color: rgba(56, 189, 248, 0.35);
+  --border-subtle: rgba(255, 255, 255, 0.14);
+  --text-main: #f8fafc;
+  --text-muted: #cbd5e1;
+  --text-dim: #94a3b8;
+  --accent: #38bdf8;
+  --accent-soft: rgba(56, 189, 248, 0.16);
+  --warm: #fbbf24;
+  --warm-soft: rgba(245, 158, 11, 0.18);
+  --good: #34d399;
+  --good-bg: rgba(16, 185, 129, 0.18);
+  --bad: #fb7185;
+  --bad-bg: rgba(244, 63, 94, 0.18);
+}
+
+html.fs-large { font-size: 20px; }
+html.projector {
+  font-size: 24px;
+  --bg-page: #ffffff;
+  --bg-subcard: #ffffff;
+  --border-color: #000000;
+  --text-muted: #0f172a;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: var(--bg-page);
+  color: var(--text-main);
+  font-family: var(--font-sans);
+  font-size: 1rem;
+  line-height: 1.48;
+}
+[hidden] { display: none !important; }
+button { font: inherit; cursor: pointer; }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+sub, sup { font-size: 0.72em; line-height: 0; }
+
+.login-gate {
+  position: fixed; inset: 0; z-index: 200;
+  background: rgba(15, 23, 42, 0.75);
+  backdrop-filter: blur(6px);
+  display: grid; place-items: center; padding: 1rem;
+}
+.gate-card {
+  width: min(30rem, 100%);
+  background: var(--bg-card); color: var(--text-main);
+  border: 2px solid var(--border-color); border-radius: 1.1rem;
+  padding: 1.6rem; text-align: center;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
+}
+.gate-icon { font-size: 2.4rem; line-height: 1; }
+.gate-title { margin: 0.45rem 0 0.2rem; font-size: 1.5rem; font-weight: 800; }
+.gate-sub { margin: 0 0 0.85rem; color: var(--accent); font-weight: 700; font-size: 0.92rem; }
+.gate-text { margin: 0 0 1.1rem; color: var(--text-muted); font-size: 0.96rem; }
+.btn-google {
+  display: inline-flex; align-items: center; justify-content: center; gap: 0.65rem;
+  width: 100%; padding: 0.75rem 1rem; border-radius: 0.7rem;
+  background: #ffffff; color: #0f172a; border: 2px solid #cbd5e1;
+  font-weight: 800; font-size: 1rem;
+}
+.btn-google:hover { border-color: var(--accent); }
+.gate-guest { margin-top: 0.85rem; }
+.btn-guest {
+  background: transparent; color: var(--text-muted);
+  border: 1.5px solid var(--border-color); border-radius: 0.65rem;
+  padding: 0.42rem 0.95rem; font-weight: 700; font-size: 0.88rem;
+}
+.gate-guest-note { margin: 0.35rem 0 0; font-size: 0.8rem; color: var(--text-dim); }
+.gate-status { margin: 0.6rem 0 0; font-size: 0.88rem; color: var(--accent); font-weight: 700; }
+.gate-error { margin: 0.5rem 0 0; font-size: 0.88rem; color: var(--bad); font-weight: 700; }
+.gate-ngss { margin-top: 0.8rem; display: flex; justify-content: center; }
+
+.app-header {
+  position: sticky; top: 0; z-index: 100;
+  background: var(--bg-header);
+  border-bottom: 2px solid var(--border-color);
+  backdrop-filter: blur(8px);
+}
+.header-row {
+  max-width: 54rem; margin: 0 auto;
+  padding: 0.5rem 1rem;
+  display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; flex-wrap: wrap;
+}
+.header-left { display: flex; align-items: center; gap: 0.45rem; }
+.app-icon { font-size: 1.35rem; }
+.app-title { margin: 0; font-size: 1.1rem; font-weight: 800; }
+.header-right { display: flex; align-items: center; gap: 0.4rem; flex-wrap: wrap; }
+.btn-tool {
+  display: inline-flex; align-items: center; gap: 0.25rem;
+  padding: 0.32rem 0.62rem; border-radius: 0.5rem;
+  background: var(--bg-subcard); color: var(--text-main);
+  border: 1.5px solid var(--border-color); font-weight: 700; font-size: 0.82rem;
+  text-decoration: none;
+}
+.btn-tool:hover { border-color: var(--accent); background: var(--accent-soft); }
+.user-chip {
+  display: inline-flex; align-items: center; gap: 0.4rem;
+  padding: 0.22rem 0.55rem; border-radius: 999px;
+  background: var(--bg-subcard); border: 1.5px solid var(--border-color);
+  font-size: 0.8rem; font-weight: 700;
+}
+.score-chip {
+  background: var(--accent); color: #ffffff;
+  padding: 0.12rem 0.48rem; border-radius: 999px; font-weight: 800;
+}
+.save-indicator { font-size: 0.75rem; color: var(--text-dim); }
+.save-ok { color: var(--good); }
+.save-err { color: var(--bad); }
+.btn-signout {
+  background: transparent; border: none; color: var(--accent);
+  font-weight: 800; font-size: 0.78rem; padding: 0.1rem 0.2rem;
+}
+
+.book-wrap {
+  max-width: 52rem; margin: 0 auto;
+  padding: 0.9rem 1rem 2.2rem;
+}
+.book-progress {
+  display: flex; align-items: center; justify-content: space-between;
+  gap: 0.6rem; margin-bottom: 0.75rem; flex-wrap: wrap;
+}
+.page-dots { display: flex; gap: 0.38rem; align-items: center; }
+.page-dot {
+  width: 1.95rem; height: 1.95rem; border-radius: 0.5rem;
+  border: 1.5px solid var(--border-color); background: var(--bg-card);
+  color: var(--text-muted); font-weight: 800; font-size: 0.84rem;
+  display: grid; place-items: center;
+}
+.page-dot.current { border-color: var(--accent); background: var(--accent); color: #ffffff; }
+.page-dot.done { border-color: var(--good); background: var(--good-bg); color: var(--good); }
+.page-counter { font-weight: 800; color: var(--text-muted); font-size: 0.88rem; }
+
+.book-page {
+  background: var(--bg-card);
+  border: 1.5px solid var(--border-color);
+  border-radius: var(--radius);
+  box-shadow: 0 8px 24px rgba(15, 23, 42, 0.07);
+  overflow: hidden;
+}
+.canvas-stage {
+  width: 100%; background: var(--bg-subcard);
+  border-bottom: 1.5px solid var(--border-subtle);
+}
+#storyCanvas { display: block; width: 100%; height: auto; }
+
+.story-body { padding: 1.1rem 1.3rem 1.25rem; }
+.story-top {
+  display: flex; align-items: center; justify-content: space-between;
+  gap: 0.75rem; flex-wrap: wrap; margin-bottom: 0.5rem;
+}
+.story-heading { margin: 0; font-size: 1.32rem; font-weight: 800; color: var(--text-main); }
+.btn-read {
+  display: inline-flex; align-items: center; gap: 0.32rem;
+  padding: 0.35rem 0.75rem; border-radius: 0.55rem;
+  background: var(--bg-subcard); color: var(--text-main);
+  border: 1.5px solid var(--border-color); font-weight: 700; font-size: 0.84rem;
+}
+.btn-read:hover { border-color: var(--accent); background: var(--accent-soft); }
+.story-text {
+  margin: 0 0 0.95rem; font-size: 1.06rem; font-weight: 500;
+  color: var(--text-main); line-height: 1.5;
+}
+
+.action-zone { display: grid; gap: 0.7rem; }
+.big-btn-row { display: flex; gap: 0.6rem; flex-wrap: wrap; }
+.btn-big {
+  flex: 1 1 11rem;
+  padding: 0.72rem 1rem; border-radius: 0.65rem;
+  background: var(--accent); color: #ffffff;
+  border: 1.5px solid transparent; font-weight: 800; font-size: 0.98rem;
+}
+.btn-big:hover { filter: brightness(1.06); }
+.btn-big.warm { background: #b45309; }
+.btn-big.green { background: var(--good); }
+.btn-big.done { background: var(--good-bg); color: var(--good); border-color: var(--good); }
+
+.choice-grid { display: grid; gap: 0.55rem; }
+.choice-card {
+  width: 100%; text-align: left;
+  padding: 0.75rem 0.95rem; border-radius: 0.65rem;
+  background: var(--bg-subcard); color: var(--text-main);
+  border: 1.5px solid var(--border-color);
+  font-weight: 700; font-size: 0.98rem;
+  display: flex; align-items: center; gap: 0.65rem;
+}
+.choice-card:hover { border-color: var(--accent); background: var(--accent-soft); }
+.choice-card.ok { border-color: var(--good); background: var(--good-bg); }
+.choice-card.err { border-color: var(--bad); background: var(--bad-bg); }
+.choice-tag {
+  font-size: 0.82rem; font-weight: 800; padding: 0.16rem 0.48rem;
+  border-radius: 0.4rem; background: var(--border-subtle); color: var(--text-main);
+  flex-shrink: 0;
+}
+
+.rides-grid {
+  display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0.5rem;
+}
+@media (max-width: 640px) { .rides-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.ride-btn {
+  padding: 0.65rem 0.5rem; border-radius: 0.65rem;
+  background: var(--bg-subcard); color: var(--text-main);
+  border: 1.5px solid var(--border-color); font-weight: 700;
+  display: flex; flex-direction: column; align-items: center; gap: 0.15rem;
+}
+.ride-btn .r-hp { font-size: 0.96rem; color: var(--accent); font-weight: 800; }
+.ride-btn.active { border-color: var(--accent); background: var(--accent-soft); }
+
+.bubble {
+  padding: 0.7rem 0.95rem; border-radius: 0.65rem;
+  font-weight: 700; font-size: 0.95rem; border: 1.5px solid transparent;
+}
+.bubble.ok { background: var(--good-bg); border-color: var(--good); color: var(--text-main); }
+.bubble.err { background: var(--bad-bg); border-color: var(--bad); color: var(--text-main); }
+.bubble.info { background: var(--accent-soft); border-color: var(--accent); color: var(--text-main); }
+
+.book-nav {
+  display: flex; align-items: center; justify-content: space-between; gap: 0.75rem;
+  padding: 0.8rem 1.3rem;
+  background: var(--bg-subcard); border-top: 1.5px solid var(--border-subtle);
+}
+.btn-nav {
+  padding: 0.58rem 1.15rem; border-radius: 0.65rem;
+  font-weight: 800; font-size: 0.94rem;
+  border: 1.5px solid var(--border-color); background: var(--bg-card); color: var(--text-main);
+}
+.btn-nav.next {
+  background: var(--accent); color: #ffffff; border-color: transparent;
+}
+.btn-nav:disabled { opacity: 0.45; cursor: not-allowed; }
+
+.trophy-box {
+  text-align: center; padding: 1.15rem;
+  background: var(--bg-subcard); border: 2px solid var(--good);
+  border-radius: 0.85rem;
+}
+.trophy-rules {
+  display: grid; gap: 0.4rem; margin: 0.85rem auto; max-width: 30rem;
+  text-align: left; font-size: 0.95rem; font-weight: 700;
+}
+</style>
+
+  <style>
+/* === assets/public-lab/start.css === */
+.public-start { position: fixed; inset: 0; z-index: 200; overflow-y: auto; display: flex; padding: 1rem; background: var(--bg-page); }
+.ps-card { margin: auto; width: min(34rem, 100%); display: grid; gap: 0.6rem; }
+.ps-home { justify-self: start; font-weight: 800; color: var(--accent); }
+.ps-card h1 { margin: 0; font-size: 2.1rem; line-height: 1.1; font-weight: 800; display: flex; align-items: center; gap: 0.7rem; }
+.ps-card h2 { margin: 0.6rem 0 0; font-size: 1.1rem; }
+.ps-about { margin: 0; font-size: 1.1rem; }
+.ps-open, .ps-path { display: grid; gap: 0.1rem; text-align: left; border-radius: 0.7rem; padding: 0.7rem 1rem; }
+.ps-open { background: #0369a1; color: #fff; border: 0; padding: 0.9rem 1rem; }
+.ps-open:hover { background: #075985; }
+.ps-open strong { font-size: 1.35rem; }
+.ps-row { display: flex; gap: 0.4rem; }
+.ps-path { flex: 1; min-width: 0; background: var(--bg-card); color: var(--text-main); border: 2px solid var(--border-color); }
+.ps-path:hover { border-color: var(--accent); }
+.ps-path strong { font-size: 1.1rem; }
+.ps-path em { font-style: normal; font-weight: 700; color: var(--good); }
+.ps-over { background: transparent; color: var(--text-main); border: 1px solid var(--border-color); border-radius: 0.7rem; padding: 0 0.7rem; font-weight: 600; font-size: 0.9rem; }
+.ps-over[data-sure] { border-color: var(--bad); color: var(--bad); }
+.ps-small { margin: 0.4rem 0 0; font-size: 0.92rem; color: var(--text-dim); }
+.public-where { font-weight: 700; font-size: 0.88rem; color: var(--text-dim); }
+
+.part-strip { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+.foot-row { gap: 0.35rem 0.3rem; }
+#setLabel { min-width: 6.6rem; }
+.idea { padding: 0.55rem 0.75rem; border-radius: 0.6rem; background: var(--bg-subcard); border: 1px solid var(--border-subtle); display: grid; gap: 0.25rem; justify-items: start; }
+.idea p { margin: 0; font-size: 1.05rem; }
+.open-graph svg { display: block; width: 100%; height: auto; }
+.open-seg { display: flex; flex-wrap: wrap; align-items: center; gap: 0.35rem; font-weight: 700; }
+.fl-pt-other { opacity: 0.3; }
+
+@media (max-width: 600px) {
+  #setLabel { flex: 1 0 100%; }
+  .cam-bar { gap: 0.15rem; }
+  .cam-btn { font-size: 0.62rem; padding: 0.1rem 0.25rem; }
+  .part-tab { padding: 0.2rem 0.25rem; }
+  .part-name { white-space: normal; font-size: 0.74rem; line-height: 1.15; text-align: center; min-height: 2.6em; }
+  #dataTable { overflow-x: auto; }
+  .data-table { min-width: 30rem; }
+}
+
+.open-hills { flex: 1 0 100%; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.3rem 0.9rem; }
+.open-hills.open-set { flex: 1 1 0; min-width: 0; }   .open-hills.open-four { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.open-hill select { font: inherit; font-size: 0.85rem; padding: 0 0.3rem; line-height: 1.1; border-radius: 0.4rem; min-width: 0; }
+.open-hill { display: grid; font-size: 0.92rem; font-weight: 700; }
+.open-hill input { width: 100%; accent-color: var(--pe); }
+.open-hill strong { font-variant-numeric: tabular-nums; }
+.open-key { display: flex; flex-wrap: wrap; gap: 0.2rem 1rem; font-weight: 700; font-size: 0.95rem; }
+.open-key span::before { content: ''; display: inline-block; width: 0.8rem; height: 0.8rem; border-radius: 0.2rem; background: var(--c); margin-right: 0.35rem; vertical-align: -0.05rem; }
+.open-scrub { width: calc(500 / 580 * 100% + 16px); margin: 0 0 0 calc(62 / 580 * 100% - 8px); accent-color: var(--accent); }
+@media (max-width: 600px) {
+  .open-hills { grid-template-columns: 1fr; }
+  .open-hills.open-four { grid-template-columns: 1fr 1fr; }
+  .open-hills.open-set { flex: 1 0 100%; }
+  .open-table { min-width: 42rem; }
+  .ctl-note { white-space: normal; }
+}
+#openMath { text-align: left; font-size: 1.05rem; }
+</style>
+  <style>
+/* === Unit_3/car_horsepower_lab/css/open.css === */
+.is-open .book-progress, .is-open .book-nav, .is-open .story-top, .is-open .story-text { display: none; }
+.is-open .book-wrap, .is-open .header-row { max-width: 84rem; }
+.is-open .story-body, .is-open .action-zone { display: contents; }
+.is-open .book-page { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); grid-template-rows: auto auto 1fr; }
+.is-open .canvas-stage { grid-column: 1; }
+#openCtl { grid-column: 1; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)) auto; gap: 0.3rem 0.9rem; align-items: center; padding: 0.7rem 0.9rem; }
+#openCtl .btn-big { flex: none; }
+#openCtl .btn-big:disabled { opacity: 0.5; }
+#openTable { grid-column: 1; padding: 0 0.9rem 0.9rem; overflow-x: auto; }
+#openTable table { width: 100%; border-collapse: collapse; table-layout: fixed; font-variant-numeric: tabular-nums; }
+#openTable th, #openTable td { border: 1px solid var(--border-color); padding: 0.2rem 0.3rem; text-align: center; font-weight: 700; }
+#openTable th { background: var(--bg-subcard); }
+#openTable tr > :first-child { width: 7rem; text-align: left; white-space: nowrap; }
+#openTask { grid-column: 2; grid-row: 1 / span 3; display: grid; gap: 0.6rem; align-content: start; padding: 0.9rem; border-left: 1.5px solid var(--border-subtle); }
+#openTask .btn-tool.on { border-color: var(--accent); background: var(--accent-soft); }
+.open-note { margin: 0; color: var(--text-dim); font-weight: 700; font-size: 0.92rem; }
+.open-math { margin-top: 0.7rem; display: grid; grid-template-columns: auto auto 1fr; gap: 0.1rem 0.5rem; padding: 0.55rem 0.75rem; border-radius: 0.6rem; background: var(--accent-soft); font-weight: 700; }
+.open-graph text { fill: var(--text-muted); font: 700 14px var(--font-sans); }
+.open-graph .og-label { fill: var(--text-main); font-size: 15px; }
+.og-grid { stroke: var(--border-subtle); }
+.og-axis { stroke: var(--text-main); stroke-width: 2; fill: none; }
+.og-fit { stroke: var(--accent); stroke-width: 3; fill: none; }
+.og-pt { fill: var(--warm); stroke: var(--bg-card); stroke-width: 2; }
+.og-now { fill: var(--accent); }
+.og-other { opacity: 0.35; }
+@media (max-width: 900px) {
+  .is-open .book-page { grid-template-columns: minmax(0, 1fr); grid-template-rows: none; }
+  #openTask { grid-column: 1; grid-row: auto; border-left: 0; border-top: 1.5px solid var(--border-subtle); }
+}
+@media (max-width: 600px) {
+  #openCtl { grid-template-columns: 1fr; }
+  #openTable table { min-width: 36rem; }
+}
+</style>
+</head>
+<body>
+
+  <div id="publicStart" class="public-start" hidden></div>
+
+  <!-- Sticky Header -->
+  <header class="app-header">
+    <div class="header-row">
+      <div class="header-left">
+        <span class="app-icon" aria-hidden="true">🚗</span>
+        <h1 class="app-title">Cars &amp; Horsepower</h1>
+      </div>
+      <div class="header-right">
+        <span id="publicWhere" class="public-where"></span>
+        <button type="button" id="btnStartMenu" class="btn-tool">☰ Menu</button>
+        <button type="button" id="btn-font-size" class="btn-tool" title="Change text size">🔤 Normal</button>
+        <button type="button" id="btn-theme-toggle" class="btn-tool" title="Light / Dark mode">🌙 Dark</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Single Picture-Book Page -->
+  <main class="book-wrap">
+    <div class="book-progress">
+      <div class="page-dots" id="pageDots" aria-label="Lab steps"></div>
+      <div class="page-counter" id="pageCounter">Step 1 of 8</div>
+    </div>
+
+    <article class="book-page">
+      <div class="canvas-stage">
+        <canvas id="storyCanvas" width="760" height="270" aria-label="Interactive automotive hill-climb proving ground"></canvas>
+      </div>
+
+      <div class="story-body">
+        <div class="story-top">
+          <h2 class="story-heading" id="storyHeading">1. Lifting Work on a Hill</h2>
+          <button type="button" class="btn-read" id="btnReadPage">🔊 Read Aloud</button>
+        </div>
+        <p class="story-text" id="storyText"></p>
+        <div class="action-zone" id="actionZone"></div>
+      </div>
+
+      <nav class="book-nav" aria-label="Step navigation">
+        <button type="button" class="btn-nav" id="btnPrev">← Back</button>
+        <button type="button" class="btn-nav next" id="btnNext" disabled>Next Step →</button>
+      </nav>
+    </article>
+  </main>
+
+  <script>
+// === Unit_3/car_horsepower_lab/js/physics.js ===
+
+(function (root, factory) {
+  if (typeof module === 'object' && module.exports) {
+    module.exports = factory();
+  } else {
+    root.CarBookPhysics = factory();
+  }
+})(typeof self !== 'undefined' ? self : this, function () {
+  const TOTAL_PAGES = 8;
+  const WATTS_PER_HP = 746;
+
+  const REAL_RIDES = [
+    { id: 'horse', name: 'Draft Horse', hp: 1, blurb: '1 horsepower = 746 Watts — originally defined from the sustained output of a working draft horse.' },
+    { id: 'kart', name: 'Go-Kart', hp: 10, blurb: 'A typical track go-kart produces around 10 hp (~7,460 W).' },
+    { id: 'sedan', name: 'Everyday Sedan', hp: 150, blurb: 'A standard commuter sedan produces about 150 hp (~112,000 W).' },
+    { id: 'racecar', name: 'Sports Car', hp: 400, blurb: 'A high-performance sports car produces 400 hp (~298,400 W).' }
+  ];
+
+  const STEP_CHECKS = {
+    p3: [
+      {
+        prompt: 'Which quantity increased when the sedan climbed the same 10 m hill faster?',
+        options: [
+          { id: 'ok', text: 'Power / Horsepower (increased from 10 hp to 20 hp)' },
+          { id: 'w1', text: 'Vertical Work (total Joules to reach the summit)' },
+          { id: 'w2', text: 'Both Work and Horsepower stayed unchanged' }
+        ],
+        explain: 'Same car and same height means constant Work (75,000 J). Climbing faster increases Power (P = W ÷ t).'
+      },
+      {
+        prompt: 'An electric coupe drives up the same parking garage ramp in 8 s instead of 16 s. What changed?',
+        options: [
+          { id: 'w1', text: 'It did twice as much vertical Work against gravity.' },
+          { id: 'ok', text: 'Its vertical Work stayed the same, and its Power doubled.' },
+          { id: 'w2', text: 'Its Power dropped by half because it finished sooner.' }
+        ],
+        explain: 'Same car and same ramp height = same Work. Cutting time in half doubles Power.'
+      },
+      {
+        prompt: 'Two identical pickup trucks climb the same steep driveway. Truck A takes 12 s; Truck B takes 6 s. What stayed the SAME?',
+        options: [
+          { id: 'w1', text: 'Their engine Power (hp)' },
+          { id: 'w2', text: 'Their climb time (s)' },
+          { id: 'ok', text: 'Their total vertical Work (J)' }
+        ],
+        explain: 'Because both trucks have the same mass and climb the same height, their vertical Work (W = m × g × h) is identical.'
+      }
+    ],
+    p4: [
+      {
+        prompt: 'If a car climbs the exact same hill in HALF the time, what happens to its required Horsepower?',
+        options: [
+          { id: 'ok', text: 'It doubles (2× as much Horsepower).' },
+          { id: 'w1', text: 'It stays the exact same.' },
+          { id: 'w2', text: 'It drops by half (½ as much Horsepower).' }
+        ],
+        explain: 'Because P = W ÷ t, cutting time in half doubles the Power and Horsepower.'
+      },
+      {
+        prompt: 'A rally car climbs a hill in 20 s using 15 hp. On the next run it climbs the same hill in 10 s (half the time). How much Horsepower does it use?',
+        options: [
+          { id: 'w1', text: '7.5 hp (half as much)' },
+          { id: 'ok', text: '30 hp (twice as much)' },
+          { id: 'w2', text: '15 hp (the exact same)' }
+        ],
+        explain: 'Half the climb time (20 s → 10 s) doubles the required Power (15 hp → 30 hp).'
+      },
+      {
+        prompt: 'A hybrid sedan takes TWICE as long (20 s instead of 10 s) to climb the same hill. What happens to its Power output?',
+        options: [
+          { id: 'w1', text: 'Its Power doubles.' },
+          { id: 'w2', text: 'Its Power stays the same.' },
+          { id: 'ok', text: 'Its Power is cut in half (½×).' }
+        ],
+        explain: 'Taking twice as long to do the same Work cuts the Power rate in half (P = W ÷ t).'
+      }
+    ],
+    p5: [
+      {
+        prompt: 'Why did the 2×-mass truck require 20 hp while the 1×-mass sedan needed only 10 hp for the same 10 s climb?',
+        options: [
+          { id: 'ok', text: 'Twice the mass requires twice the lifting Work, so climbing in the same time takes twice the Power.' },
+          { id: 'w1', text: 'The truck climbed a shorter hill than the sedan.' },
+          { id: 'w2', text: 'The truck finished the climb in half the time.' }
+        ],
+        explain: 'W = m × g × h: doubling mass doubles Work, so doing that Work in the same 10 s takes 2× Horsepower.'
+      },
+      {
+        prompt: 'A camper van is loaded with gear until its total mass doubles (2×). To climb a highway pass in the same time as before, how does its needed Power change?',
+        options: [
+          { id: 'w1', text: 'It needs the exact same Power because the hill height did not change.' },
+          { id: 'ok', text: 'It needs twice the Power (2×) because lifting 2× mass takes 2× Work.' },
+          { id: 'w2', text: 'It needs half the Power (½×) because heavier cars roll faster.' }
+        ],
+        explain: 'Doubling mass doubles the Work needed to lift the van up the pass, which doubles the Power required for the same time.'
+      },
+      {
+        prompt: 'An empty cargo van needs 40 hp to climb a hill in 15 s. A loaded van with TWICE the mass climbs the same hill in 15 s. How much Horsepower does the loaded van need?',
+        options: [
+          { id: 'w1', text: '20 hp' },
+          { id: 'w2', text: '40 hp' },
+          { id: 'ok', text: '80 hp' }
+        ],
+        explain: 'Twice the mass in the same time requires twice the Horsepower: 2 × 40 hp = 80 hp.'
+      }
+    ],
+    p6: [
+      {
+        prompt: 'Which benchmark outputs the highest mechanical power (Watts & hp)?',
+        options: [
+          { id: 'w1', text: 'Draft Horse (1 hp)' },
+          { id: 'w2', text: 'Go-Kart (10 hp)' },
+          { id: 'w3', text: 'Everyday Sedan (150 hp)' },
+          { id: 'ok', text: 'Sports Car (400 hp)' }
+        ],
+        explain: 'The Sports Car outputs 400 hp (~298,400 W), the tallest bar on the chart.'
+      },
+      {
+        prompt: 'How many Go-Karts (10 hp each) equal the power of one Everyday Sedan (150 hp)?',
+        options: [
+          { id: 'w1', text: '1 Go-Kart' },
+          { id: 'ok', text: '15 Go-Karts' },
+          { id: 'w2', text: '40 Go-Karts' }
+        ],
+        explain: '150 hp ÷ 10 hp = 15 Go-Karts to match one Everyday Sedan.'
+      },
+      {
+        prompt: 'About how many Watts equal 1 Horsepower (Draft Horse)?',
+        options: [
+          { id: 'w1', text: '10 Watts' },
+          { id: 'w2', text: '100 Watts' },
+          { id: 'ok', text: '746 Watts' }
+        ],
+        explain: 'By definition, 1 horsepower (hp) = 746 Watts.'
+      }
+    ]
+  };
+
+  const QUIZ = [
+    [
+      {
+        prompt: 'Two identical sedans climb the same highway grade. Car A takes 20 s and Car B takes 10 s. Which car produced more mechanical Power?',
+        options: [
+          { id: 'ok', text: 'Car B — finishing the same climb in half the time requires twice the Power.' },
+          { id: 'w1', text: 'Car A — taking longer requires more Power.' },
+          { id: 'w2', text: 'Both cars produced the exact same Power.' }
+        ],
+        explain: 'Power is the rate of doing Work (P = W ÷ t). Doing the same Work in less time requires more Power.'
+      },
+      {
+        prompt: 'Two identical motorcycles race up the same canyon road. Bike 1 reaches the top in 15 s; Bike 2 reaches the top in 30 s. Which bike had greater Power output?',
+        options: [
+          { id: 'w1', text: 'Bike 2 — it ran its engine for twice as long.' },
+          { id: 'ok', text: 'Bike 1 — it did the same lifting Work in half the time.' },
+          { id: 'w2', text: 'Both bikes had identical Power output.' }
+        ],
+        explain: 'Bike 1 climbed the same height in half the time, so it produced twice the Power.'
+      },
+      {
+        prompt: 'Two identical cranes lift identical 1,000 kg engines to the same 5 m deck. Crane X takes 5 s; Crane Y takes 10 s. Which crane used more Power?',
+        options: [
+          { id: 'w1', text: 'Crane Y (10 s)' },
+          { id: 'w2', text: 'Both cranes used the same Power' },
+          { id: 'ok', text: 'Crane X (5 s)' }
+        ],
+        explain: 'Same load and same height = same Work. Crane X did it in half the time, so Crane X used twice the Power.'
+      }
+    ],
+    [
+      {
+        prompt: 'Two identical sedans climb the exact same hill: Car A takes 20 s and Car B takes 10 s. How does their vertical lifting Work compare?',
+        options: [
+          { id: 'ok', text: 'Both cars did the exact same Work (same mass and same hill height).' },
+          { id: 'w1', text: 'Car B did twice as much Work because it climbed faster.' },
+          { id: 'w2', text: 'Car B did half as much Work because it took less time.' }
+        ],
+        explain: 'Vertical lifting Work (W = m × g × h) depends only on mass, gravity, and height — not time.'
+      },
+      {
+        prompt: 'A forklift lifts a crate 3 m straight up in 4 s. Later it lifts an identical crate 3 m up in 8 s. Which lift did MORE vertical Work?',
+        options: [
+          { id: 'w1', text: 'The fast 4 s lift did more Work.' },
+          { id: 'ok', text: 'Both lifts did the exact same Work.' },
+          { id: 'w2', text: 'The slow 8 s lift did more Work.' }
+        ],
+        explain: 'Same crate weight and same 3 m height means the exact same Work (W = F_g × h) both times.'
+      },
+      {
+        prompt: 'An SUV drives slowly up a 20 m parking ramp on Monday and drives briskly up the same 20 m ramp on Tuesday. How does Monday\'s Work compare to Tuesday\'s Work?',
+        options: [
+          { id: 'w1', text: 'Tuesday did more Work because the SUV was faster.' },
+          { id: 'w2', text: 'Monday did more Work because it took longer.' },
+          { id: 'ok', text: 'Monday and Tuesday did the exact same vertical Work.' }
+        ],
+        explain: 'Speed changes Power, not the vertical lifting Work needed to reach the same 20 m elevation.'
+      }
+    ],
+    [
+      {
+        prompt: 'A loaded delivery truck has twice the mass of a compact car. If both climb the same hill in 10 s, how does the truck\'s required Horsepower compare?',
+        options: [
+          { id: 'ok', text: 'The truck needs twice as much Horsepower (2× mass → 2× Work → 2× Power).' },
+          { id: 'w1', text: 'The compact car needs more Horsepower.' },
+          { id: 'w2', text: 'Both vehicles need the exact same Horsepower.' }
+        ],
+        explain: 'Doubling mass doubles the lifting Work, so climbing in the same time requires twice the Horsepower.'
+      },
+      {
+        prompt: 'An empty pickup truck uses 60 hp to climb a mountain grade in 12 s. When loaded to TWICE its mass, how much Horsepower does it need to climb the same grade in 12 s?',
+        options: [
+          { id: 'w1', text: '30 hp' },
+          { id: 'ok', text: '120 hp' },
+          { id: 'w2', text: '60 hp' }
+        ],
+        explain: 'Twice the mass in the same time requires twice the Horsepower: 2 × 60 hp = 120 hp.'
+      },
+      {
+        prompt: 'A heavy school bus and a light sedan both climb a freeway overpass in 15 s. Which vehicle requires MORE mechanical Power?',
+        options: [
+          { id: 'w1', text: 'The light sedan' },
+          { id: 'w2', text: 'Both require the exact same Power' },
+          { id: 'ok', text: 'The heavy school bus' }
+        ],
+        explain: 'The heavier bus requires more lifting Work to climb the overpass, so it needs more Power to finish in 15 s.'
+      }
+    ]
+  ];
+
+  function calcHorsepower(massKg, hillM, timeS) {
+    const workJ = massKg * 10 * hillM;
+    const watts = workJ / timeS;
+    const hp = Math.round(watts / WATTS_PER_HP);
+    return { workJ, watts, hp };
+  }
+
+  function scoreState(st) {
+    let pts = 0;
+    if (st.p1Done) pts += 1.0;
+    if (st.p2Done) pts += 1.0;
+    if (st.p3Done) pts += 1.5;
+    if (st.p4Done) pts += 1.5;
+    if (st.p5Done) pts += 1.5;
+    if (st.p6Done) pts += 1.0;
+    const qRight = (st.quizDone || []).filter(Boolean).length;
+    pts += (qRight / QUIZ.length) * 2.5;
+    pts = Math.min(10, Number(pts.toFixed(2)));
+    const pct = Math.round((pts / 10) * 100);
+    const complete = !!(st.p1Done && st.p2Done && st.p3Done && st.p4Done && st.p5Done && st.p6Done && qRight === QUIZ.length);
+    return { points: pts, score: pct, complete, qRight };
+  }
+
+  return {
+    TOTAL_PAGES,
+    WATTS_PER_HP,
+    REAL_RIDES,
+    STEP_CHECKS,
+    QUIZ,
+    calcHorsepower,
+    scoreState
+  };
+});
+
+// === Unit_3/car_horsepower_lab/js/site.public.js ===
+window.Site = {
+  id: 'public',
+  graded: false,
+  anyPart: true,
+  readTime: false,
+  saveKey: 'chl_public_v1',
+  title: 'Cars & Horsepower',
+  about: 'Drive a car up a hill and find out how much power the climb takes.',
+  ngss: 'HS-PS3-1',
+  openAbout: 'Set the mass, the hill height and the climb time. Then drive.',
+  paths: [
+    { id: 'guided', label: 'Work, power and horsepower', about: 'Eight short steps with no long calculations.', tier: 'conceptual' }
+  ],
+  ideas: [
+    'Climb the hill in 10 s, then in 5 s. What happens to the work? What happens to the power?',
+    'Keep the hill and the time the same. Double the mass. What happens to the power?',
+    'Find two different climbs that both need 15,000 W.',
+    'Can a 500 kg car need more power than a 3,000 kg truck? Find two climbs that show it.',
+    'Keep the car and the hill the same and try five different times. Graph power against time. Is it a straight line?',
+    'What is the most power a climb can need here? How does it compare with a 400 hp sports car?',
+    'Imagine an engine with only 1 hp (746 W). About how long would it take to lift a 750 kg car up a 10 m hill?'
+  ]
+};
+
+// === Unit_3/car_horsepower_lab/js/app-open.js ===
+window.OpenLab = function (lab) {
+  const { B, $, state, saveState, drawScene, animateClimb, speak } = lab, Site = window.Site;
+  const KEEP = 8;
+  const O = state.open || (state.open = { set: { m: 750, h: 10, t: 10 }, rows: [], n: 0, axis: 't', idea: 0, math: false, fit: false });
+  let running = null;
+  const CTL = {
+    m: { name: 'Mass', unit: 'kg', min: 500, max: 3000, step: 250 },
+    h: { name: 'Hill height', unit: 'm', min: 5, max: 20, step: 5 },
+    t: { name: 'Climb time', unit: 's', min: 2, max: 20, step: 1 }
+  };
+  const AXES = {
+    t: { btn: 'time', label: 'climb time, t (s)', max: 20, step: 2 },
+    m: { btn: 'mass', label: 'mass, m (kg)', max: 3000, step: 500 },
+    h: { btn: 'height', label: 'hill height, h (m)', max: 20, step: 5 }
+  };
+  const num = v => (Number.isInteger(v) ? v.toLocaleString('en-US') : v.toLocaleString('en-US', { maximumFractionDigits: 1 }));
+  const say = (k, r) => `${num(r[k])} ${CTL[k].unit}`;
+  const powerOf = r => { const c = B.calcHorsepower(r.m, r.h, r.t); return { W: c.workJ, P: c.watts, hp: c.watts / B.WATTS_PER_HP }; };
+  const last = () => O.rows[O.rows.length - 1];
+  const isLast = () => last() && ['m', 'h', 't'].every(k => last()[k] === O.set[k]);
+
+  const G = { w: 560, h: 330, x0: 66, x1: 540, y0: 272, y1: 22 };
+  function graphSVG() {
+    const ax = AXES[O.axis], now = last(), others = ['m', 'h', 't'].filter(k => k !== O.axis);
+    const top = Math.max(20, ...O.rows.map(r => powerOf(r).hp));
+    const step = [5, 10, 20, 25, 50, 100].find(s => top / s <= 6) || 100, max = Math.ceil(top / step) * step;
+    const X = v => G.x0 + (v / ax.max) * (G.x1 - G.x0), Y = v => G.y0 - (v / max) * (G.y0 - G.y1);
+    const same = r => now && others.every(k => r[k] === now[k]);
+    let s = '';
+    for (let v = 0; v <= max; v += step) s += `<line x1="${G.x0}" x2="${G.x1}" y1="${Y(v)}" y2="${Y(v)}" class="og-grid"/><text x="${G.x0 - 9}" y="${Y(v) + 5}" text-anchor="end">${v}</text>`;
+    for (let v = 0; v <= ax.max; v += ax.step) s += `<line x1="${X(v)}" x2="${X(v)}" y1="${G.y0}" y2="${G.y1}" class="og-grid"/>${v ? `<text x="${X(v)}" y="${G.y0 + 21}" text-anchor="middle">${num(v)}</text>` : ''}`;
+    s += `<path d="M ${G.x0} ${G.y1} V ${G.y0} H ${G.x1}" class="og-axis"/><text x="${(G.x0 + G.x1) / 2}" y="${G.h - 12}" text-anchor="middle" class="og-label">${ax.label}</text><text transform="translate(18 ${(G.y0 + G.y1) / 2}) rotate(-90)" text-anchor="middle" class="og-label">power, P (hp)</text>`;
+    if (now && O.fit) {
+      const pts = Array.from({ length: 101 }, (_, i) => { const v = ax.max * i / 100; return { v, p: v || O.axis !== 't' ? powerOf(Object.assign({}, now, { [O.axis]: v })).hp : Infinity }; }).filter(q => q.p <= max * 1.001);
+      s += `<path d="M ${pts.map(q => `${X(q.v).toFixed(1)} ${Y(q.p).toFixed(1)}`).join(' L ')}" class="og-fit"/>`;
+    }
+    O.rows.forEach(r => { s += `<circle cx="${X(r[O.axis]).toFixed(1)}" cy="${Y(powerOf(r).hp).toFixed(1)}" r="${r === now ? 9 : 7}" class="og-pt ${r === now ? 'og-now' : same(r) ? '' : 'og-other'}"/>`; });
+    return `<svg viewBox="0 0 ${G.w} ${G.h}" role="img" aria-label="Graph of power against ${ax.btn}">${s}</svg>`;
+  }
+  function graphNote() {
+    const now = last(), others = ['m', 'h', 't'].filter(k => k !== O.axis);
+    if (!now) return 'Your climbs will show up here.';
+    const held = others.map(k => say(k, now)).join(' and '), fair = O.rows.filter(r => others.every(k => r[k] === now[k]));
+    return new Set(fair.map(r => r[O.axis])).size >= 2 ? `Solid dots: every climb with ${held}.` : `Climb again with ${held} to compare fairly.`;
+  }
+  const mathHTML = r => {
+    const p = powerOf(r), row = (sym, steps) => steps.map((x, i) => `<span>${i ? '' : sym}</span><span>=</span><span>${x}</span>`).join('');
+    return `<div class="open-math">${row('W', ['m × g × h', `${num(r.m)} kg × 10 m/s² × ${r.h} m`, `${num(p.W)} J`])}${row('P', ['W ÷ t', `${num(p.W)} J ÷ ${r.t} s`, `${num(p.P)} W`])}${row('hp', [`${num(p.P)} W ÷ 746`, `${num(p.hp)} hp`])}</div>`;
+  };
+
+  document.body.classList.add('is-open');
+  $('actionZone').innerHTML = '<div id="openCtl"></div><div id="openTable"></div><div id="openTask"></div>';
+
+  function paintCtl() {
+    const off = running ? 'disabled' : '';
+    $('openCtl').innerHTML = `${Object.keys(CTL).map(k => `<label class="open-hill"><span>${CTL[k].name} <strong id="val_${k}">${say(k, O.set)}</strong></span><input type="range" data-set="${k}" min="${CTL[k].min}" max="${CTL[k].max}" step="${CTL[k].step}" value="${O.set[k]}" ${off}></label>`).join('')}
+      <button type="button" class="btn-big green" id="btnClimb" ${off}>▶ Drive</button>`;
+    document.querySelectorAll('#openCtl [data-set]').forEach(el => {
+      el.addEventListener('input', () => { O.set[el.dataset.set] = Number(el.value); $(`val_${el.dataset.set}`).textContent = say(el.dataset.set, O.set); drawScene(); });
+      el.addEventListener('change', saveState);
+    });
+    $('btnClimb').addEventListener('click', () => {
+      running = Object.assign({}, O.set);
+      paintCtl();
+      animateClimb(running.t * 250, 0, '', () => {
+        O.rows.push(Object.assign({ n: ++O.n }, running));
+        if (O.rows.length > KEEP) O.rows.shift();
+        running = null;
+        saveState(); paint(); drawScene();
+        $('btnClimb').focus();
+      });
+    });
+  }
+  function paintTable() {
+    const cols = Array.from({ length: KEEP }, (_, i) => O.rows[i]);
+    const line = (label, get) => `<tr><th scope="row">${label}</th>${cols.map(r => `<td>${r ? num(get(r)) : ''}</td>`).join('')}</tr>`;
+    $('openTable').innerHTML = `<table aria-label="Your climbs"><thead><tr><th scope="col">Climb</th>${cols.map(r => `<th scope="col">${r ? r.n : ''}</th>`).join('')}</tr></thead><tbody>
+      ${line('mass (kg)', r => r.m)}${line('height (m)', r => r.h)}${line('time (s)', r => r.t)}${line('work (kJ)', r => powerOf(r).W / 1000)}${line('power (hp)', r => powerOf(r).hp)}</tbody></table>${last() && O.math ? mathHTML(last()) : ''}`;
+  }
+  function paintTask() {
+    const idea = Site.ideas[O.idea % Site.ideas.length], r = last();
+    $('openTask').innerHTML = `<div class="idea"><p><strong>Try this:</strong> ${idea}</p><div class="open-seg"><button type="button" class="btn-tool" id="btnIdea">Another idea</button><button type="button" class="btn-tool" id="btnIdeaRead">🔊 Read aloud</button></div></div>
+      <div class="open-seg" role="group" aria-label="Graph power against">Power against ${Object.keys(AXES).map(k => `<button type="button" class="btn-tool ${O.axis === k ? 'on' : ''}" aria-pressed="${O.axis === k}" data-axis="${k}">${AXES[k].btn}</button>`).join('')}</div>
+      <div class="open-graph">${graphSVG()}</div>
+      <p class="open-note">${graphNote()}</p>
+      ${r ? `<div class="open-seg"><button type="button" class="btn-tool ${O.fit ? 'on' : ''}" aria-pressed="${O.fit}" id="btnFit">Show the pattern</button><button type="button" class="btn-tool" id="btnMath">${O.math ? 'Hide the math' : 'Show the math'}</button><button type="button" class="btn-tool" id="btnClear">Clear my climbs</button></div>` : ''}`;
+    const on = (id, change) => { const b = $(id); if (b) b.addEventListener('click', () => { change(); saveState(); paintTable(); paintTask(); if ($(id)) $(id).focus(); }); };
+    on('btnIdea', () => { O.idea = (O.idea + 1) % Site.ideas.length; });
+    on('btnFit', () => { O.fit = !O.fit; });
+    on('btnMath', () => { O.math = !O.math; });
+    $('btnIdeaRead').addEventListener('click', () => speak(idea));
+    if (r) $('btnClear').addEventListener('click', () => { if (running) return; O.rows = []; O.n = 0; saveState(); paint(); drawScene(); });
+    document.querySelectorAll('#openTask [data-axis]').forEach(b => b.addEventListener('click', () => { O.axis = b.dataset.axis; saveState(); paintTask(); document.querySelector(`#openTask [data-axis="${O.axis}"]`).focus(); }));
+  }
+  const paint = () => { paintCtl(); paintTable(); paintTask(); };
+  paint();
+
+  const shown = () => running || O.set;
+  return {
+    topY: baseY => baseY - shown().h * 6.6,
+    hillLabel: () => `h = ${shown().h} m`,
+    draw(ctx, v) {
+      const r = shown(), p = powerOf(r), done = !running && isLast(), f = running ? v.prog : done ? 1 : 0;
+      v.drawGauge(ctx, 18, 14, 250, 50, 'WORK DONE', `${num(Math.round(p.W * f / 100) / 10)} kJ`, p.W * f / 600000, '#15803d', v.dark);
+      v.drawGauge(ctx, 280, 14, 250, 50, 'POWER (P = W ÷ t)', running || done ? `${num(p.hp)} hp` : '? hp', running || done ? p.hp / 400 : 0, '#d97706', v.dark);
+      ctx.fillStyle = v.dark ? '#f8fafc' : '#0f172a';
+      ctx.font = '800 14px Outfit, sans-serif';
+      ctx.textAlign = 'left';
+      ctx.fillText(`TIME: ${(r.t * f).toFixed(1)} s`, 20, 88);
+      const truck = r.m >= 2000, k = Math.cbrt(r.m / 1000), at = done ? { x: 624, y: this.topY(226) - 12, a: 0 } : { x: v.cx, y: v.cy, a: v.angle };
+      ctx.save();
+      ctx.translate(at.x, at.y + 12);
+      ctx.rotate(at.a);
+      ctx.scale(k, k);
+      v.drawVehicle(ctx, 0, -12, 0, truck ? '#0284c7' : '#dc2626', truck ? '#38bdf8' : '#f87171', truck, '');
+      ctx.restore();
+    }
+  };
+};
+
+// === Unit_3/car_horsepower_lab/js/app.js ===
+
+(function () {
+  const B = window.CarBookPhysics;
+  const Site = window.Site;
+  const $ = id => document.getElementById(id);
+
+  let state = null, cloud = null, profile = null;
+  let open = null;
+  let animId = null;
+  let cooldownTimer = null;
+  let anim = { prog: 0, running: false, hp: 10, timeLabel: '', rideId: 'horse' };
+
+  function newState() {
+    return {
+      v: 3,
+      page: 1,
+      p1Done: false,
+      p2Modes: [],
+      p2Done: false,
+      p3Slow: false,
+      p3Fast: false,
+      p3Done: false,
+      p4Done: false,
+      p5Ran: false,
+      p5Done: false,
+      p6Seen: [],
+      p6Done: false,
+      quizIdx: 0,
+      quizDone: [false, false, false],
+      checks: {},
+      bestPoints: 0,
+      startedAt: Date.now()
+    };
+  }
+
+  function validState(s) {
+    return !!(s && typeof s === 'object' && s.v >= 2 && Array.isArray(s.quizDone));
+  }
+
+  function getCheck(key) {
+    if (!state.checks) state.checks = {};
+    if (!state.checks[key]) state.checks[key] = { v: 0, streak: 0, need: 1, misses: 0 };
+    return state.checks[key];
+  }
+
+  function saveState() {
+    const sc = B.scoreState(state);
+    state.bestPoints = Math.max(Number(state.bestPoints || 0), sc.points);
+    updateHeaderAndDots();
+    if (cloud && cloud.save) cloud.save(state);
+  }
+
+  function speak(text) {
+    if (!('speechSynthesis' in window)) return;
+    try {
+      window.speechSynthesis.cancel();
+      const u = new SpeechSynthesisUtterance(text);
+      u.rate = 0.96;
+      window.speechSynthesis.speak(u);
+    } catch (e) { /* ignore */ }
+  }
+
+  function isDark() { return document.documentElement.classList.contains('theme-dark'); }
+
+  function applyTheme(dark) {
+    document.documentElement.classList.toggle('theme-dark', dark);
+    const meta = document.querySelector('meta[name="color-scheme"]');
+    if (meta) meta.content = dark ? 'dark' : 'light';
+    try { localStorage.setItem('chl_theme', dark ? 'dark' : 'light'); } catch (e) { /* ignore */ }
+    const btn = $('btn-theme-toggle');
+    if (btn) btn.textContent = dark ? '☀️ Light' : '🌙 Dark';
+    drawScene();
+  }
+
+  function cycleFont() {
+    const html = document.documentElement;
+    let next = 'normal';
+    if (html.classList.contains('projector')) {
+      html.classList.remove('projector', 'fs-large');
+      next = 'normal';
+    } else if (html.classList.contains('fs-large')) {
+      html.classList.remove('fs-large');
+      html.classList.add('projector');
+      applyTheme(false);
+      next = 'projector';
+    } else {
+      html.classList.add('fs-large');
+      next = 'large';
+    }
+    try { localStorage.setItem('chl_font', next); } catch (e) { /* ignore */ }
+    const btn = $('btn-font-size');
+    if (btn) btn.textContent = next === 'projector' ? '🖥️ Projector' : next === 'large' ? '🔤 Large' : '🔤 Normal';
+  }
+
+  /* ---------- Sleek Automotive Proving Ground Canvas ---------- */
+  function drawVehicle(ctx, x, y, angle, color, accent, isTruck, badge) {
+    ctx.save();
+    ctx.translate(x, y);
+    ctx.rotate(angle);
+
+    if (isTruck) {
+      ctx.fillStyle = '#475569';
+      ctx.strokeStyle = '#1e293b';
+      ctx.lineWidth = 1.5;
+      ctx.fillRect(-34, -30, 16, 13);
+      ctx.strokeRect(-34, -30, 16, 13);
+      ctx.fillRect(-16, -30, 16, 13);
+      ctx.strokeRect(-16, -30, 16, 13);
+      ctx.fillStyle = color;
+      ctx.beginPath();
+      ctx.roundRect(-36, -16, 74, 18, 4);
+      ctx.fill();
+      ctx.fillStyle = accent;
+      ctx.beginPath();
+      ctx.roundRect(6, -29, 26, 14, 4);
+      ctx.fill();
+      ctx.fillStyle = '#e0f2fe';
+      ctx.fillRect(14, -26, 13, 9);
+    } else {
+      ctx.fillStyle = color;
+      ctx.beginPath();
+      ctx.roundRect(-34, -14, 68, 16, 5);
+      ctx.fill();
+      ctx.fillStyle = accent;
+      ctx.beginPath();
+      ctx.moveTo(-20, -14);
+      ctx.lineTo(-10, -26);
+      ctx.lineTo(12, -26);
+      ctx.lineTo(24, -14);
+      ctx.closePath();
+      ctx.fill();
+      ctx.fillStyle = '#e0f2fe';
+      ctx.beginPath();
+      ctx.moveTo(-2, -23);
+      ctx.lineTo(10, -23);
+      ctx.lineTo(19, -14);
+      ctx.lineTo(-2, -14);
+      ctx.closePath();
+      ctx.fill();
+    }
+
+    ctx.fillStyle = '#0f172a';
+    ctx.beginPath();
+    ctx.arc(-20, 4, 8, 0, Math.PI * 2);
+    ctx.arc(20, 4, 8, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.fillStyle = '#94a3b8';
+    ctx.beginPath();
+    ctx.arc(-20, 4, 3.5, 0, Math.PI * 2);
+    ctx.arc(20, 4, 3.5, 0, Math.PI * 2);
+    ctx.fill();
+
+    if (badge) {
+      ctx.fillStyle = '#ffffff';
+      ctx.font = '800 10px Outfit, sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillText(badge, -4, -3);
+    }
+    ctx.restore();
+  }
+
+  function drawGauge(ctx, x, y, w, h, title, valText, frac, barColor, dark) {
+    ctx.fillStyle = dark ? '#0f172a' : '#ffffff';
+    ctx.strokeStyle = dark ? '#334155' : '#cbd5e1';
+    ctx.lineWidth = 1.5;
+    ctx.beginPath();
+    ctx.roundRect(x, y, w, h, 8);
+    ctx.fill();
+    ctx.stroke();
+
+    ctx.fillStyle = dark ? '#94a3b8' : '#475569';
+    ctx.font = '700 11px Outfit, sans-serif';
+    ctx.textAlign = 'left';
+    ctx.fillText(title, x + 12, y + 19);
+
+    ctx.fillStyle = dark ? '#f8fafc' : '#0f172a';
+    ctx.font = '800 15px Outfit, sans-serif';
+    ctx.textAlign = 'right';
+    ctx.fillText(valText, x + w - 12, y + 20);
+
+    ctx.fillStyle = dark ? '#1e293b' : '#e2e8f0';
+    ctx.beginPath();
+    ctx.roundRect(x + 12, y + 29, w - 24, 12, 6);
+    ctx.fill();
+
+    ctx.fillStyle = barColor;
+    ctx.beginPath();
+    ctx.roundRect(x + 12, y + 29, Math.max(8, (w - 24) * Math.min(1, frac)), 12, 6);
+    ctx.fill();
+  }
+
+  function drawScene() {
+    const canvas = $('storyCanvas');
+    if (!canvas) return;
+    const ctx = canvas.getContext('2d');
+    const W = 760, H = 270, k = Math.min(3, Math.max(1, (canvas.clientWidth / W) * (window.devicePixelRatio || 1)));
+    if (canvas.width !== Math.round(W * k)) { canvas.width = Math.round(W * k); canvas.height = Math.round(H * k); }
+    ctx.setTransform(canvas.width / W, 0, 0, canvas.height / H, 0, 0);
+    const dark = isDark();
+    const page = state.page;
+
+    ctx.fillStyle = dark ? '#0b1324' : '#f8fafc';
+    ctx.fillRect(0, 0, W, H);
+    ctx.strokeStyle = dark ? 'rgba(148,163,184,0.08)' : 'rgba(15,23,42,0.05)';
+    ctx.lineWidth = 1;
+    for (let x = 0; x <= W; x += 40) {
+      ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, H); ctx.stroke();
+    }
+    for (let y = 0; y <= H; y += 40) {
+      ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(W, y); ctx.stroke();
+    }
+
+    if (page === 6) {
+      const rides = B.REAL_RIDES;
+      const baseY = H - 44;
+      const topY = 34;
+      const maxH = baseY - topY;
+      const axisX = 64;
+
+      [0, 100, 200, 300, 400].forEach(val => {
+        const yy = baseY - (val / 400) * maxH;
+        ctx.strokeStyle = dark ? 'rgba(148,163,184,0.22)' : 'rgba(15,23,42,0.12)';
+        ctx.lineWidth = val === 0 ? 1.8 : 1;
+        ctx.beginPath(); ctx.moveTo(axisX, yy); ctx.lineTo(W - 36, yy); ctx.stroke();
+        ctx.fillStyle = dark ? '#94a3b8' : '#475569';
+        ctx.font = '700 11px Outfit, sans-serif';
+        ctx.textAlign = 'right';
+        ctx.fillText(`${val}`, axisX - 8, yy + 4);
+      });
+      ctx.strokeStyle = dark ? '#475569' : '#64748b';
+      ctx.lineWidth = 1.8;
+      ctx.beginPath(); ctx.moveTo(axisX, topY); ctx.lineTo(axisX, baseY); ctx.stroke();
+
+      rides.forEach((r, i) => {
+        const bx = 94 + i * 160;
+        const rawH = (r.hp / 400) * maxH;
+        const bh = Math.max(1.5, rawH);
+        const rad = Math.min(5, bh / 2);
+        const active = anim.rideId === r.id;
+        ctx.fillStyle = active ? '#d97706' : (dark ? '#38bdf8' : '#0284c7');
+        ctx.beginPath();
+        ctx.roundRect(bx, baseY - bh, 94, bh, [rad, rad, 0, 0]);
+        ctx.fill();
+
+        ctx.fillStyle = dark ? '#f8fafc' : '#0f172a';
+        ctx.font = '800 14px Outfit, sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillText(`${r.hp} hp`, bx + 47, baseY - bh - 9);
+
+        ctx.font = '700 13px Outfit, sans-serif';
+        ctx.fillStyle = dark ? '#cbd5e1' : '#334155';
+        ctx.fillText(r.name, bx + 47, baseY + 22);
+      });
+      return;
+    }
+
+    if (page === 8) {
+      ctx.fillStyle = dark ? '#0f172a' : '#ffffff';
+      ctx.strokeStyle = dark ? '#34d399' : '#15803d';
+      ctx.lineWidth = 2.5;
+      ctx.beginPath();
+      ctx.roundRect(60, 46, W - 120, H - 92, 14);
+      ctx.fill();
+      ctx.stroke();
+
+      ctx.fillStyle = dark ? '#34d399' : '#15803d';
+      ctx.font = '800 14px Outfit, sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillText(`${Site.graded ? 'UNIT 3 · ' : ''}MECHANICAL POWER & HORSEPOWER`, W / 2, 92);
+
+      ctx.fillStyle = dark ? '#f8fafc' : '#0f172a';
+      ctx.font = '900 30px Outfit, sans-serif';
+      ctx.fillText('Lab Complete', W / 2, 134);
+
+      ctx.fillStyle = dark ? '#cbd5e1' : '#334155';
+      ctx.font = '700 16px Outfit, sans-serif';
+      ctx.fillText('P = W ÷ t   ·   1 hp = 746 W   ·   g = 10 m/s²', W / 2, 174);
+      return;
+    }
+
+    const baseY = H - 44;
+    const topY = open ? open.topY(baseY) : 98;
+    const startX = 128;
+    const topX = W - 156;
+
+    ctx.fillStyle = dark ? '#1e293b' : '#cbd5e1';
+    ctx.beginPath();
+    ctx.moveTo(0, baseY);
+    ctx.lineTo(startX, baseY);
+    ctx.lineTo(topX, topY);
+    ctx.lineTo(W, topY);
+    ctx.lineTo(W, H);
+    ctx.lineTo(0, H);
+    ctx.closePath();
+    ctx.fill();
+
+    ctx.strokeStyle = dark ? '#475569' : '#334155';
+    ctx.lineWidth = 14;
+    ctx.lineCap = 'round';
+    ctx.beginPath();
+    ctx.moveTo(16, baseY);
+    ctx.lineTo(startX, baseY);
+    ctx.lineTo(topX, topY);
+    ctx.lineTo(W - 16, topY);
+    ctx.stroke();
+
+    ctx.strokeStyle = '#fbbf24';
+    ctx.lineWidth = 2.5;
+    ctx.setLineDash([12, 10]);
+    ctx.beginPath();
+    ctx.moveTo(20, baseY);
+    ctx.lineTo(startX, baseY);
+    ctx.lineTo(topX, topY);
+    ctx.lineTo(W - 20, topY);
+    ctx.stroke();
+    ctx.setLineDash([]);
+
+    const gx = W - 62;
+    ctx.strokeStyle = dark ? '#38bdf8' : '#0284c7';
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    ctx.moveTo(gx, baseY); ctx.lineTo(gx, topY);
+    ctx.moveTo(gx - 8, baseY); ctx.lineTo(gx + 8, baseY);
+    ctx.moveTo(gx - 8, topY); ctx.lineTo(gx + 8, topY);
+    ctx.stroke();
+    ctx.fillStyle = dark ? '#f8fafc' : '#0f172a';
+    ctx.font = '800 13px Outfit, sans-serif';
+    ctx.textAlign = 'center';
+    ctx.fillText(open ? open.hillLabel() : 'h = 10 m', gx, (baseY + topY) / 2 - 6);
+
+    ctx.fillStyle = dark ? '#94a3b8' : '#475569';
+    ctx.font = '700 11px Outfit, sans-serif';
+    ctx.fillText('START', startX, baseY - 48);
+    ctx.fillText('SUMMIT', topX, topY - 48);
+
+    const p = anim.prog;
+    let cx, cy, angle;
+    if (p <= 0) {
+      cx = 76; cy = baseY - 12; angle = 0;
+    } else if (p < 1) {
+      cx = startX + (topX - startX) * p;
+      cy = baseY + (topY - baseY) * p - 12;
+      angle = Math.atan2(topY - baseY, topX - startX);
+    } else {
+      cx = topX + 20; cy = topY - 12; angle = 0;
+    }
+
+    if (open) {
+      open.draw(ctx, { cx, cy, angle, dark, drawGauge, drawVehicle, prog: p });
+      return;
+    }
+
+    if (page === 2) {
+      const watts = anim.hp * 746;
+      drawGauge(ctx, 18, 16, 320, 50, 'ENGINE OUTPUT', `${anim.hp} hp (${watts.toLocaleString()} W)`, anim.hp / 50, '#0284c7', dark);
+    }
+
+    if (page === 3 || page === 4) {
+      const showHp = page === 4 ? 20 : anim.hp;
+      drawGauge(ctx, 18, 16, 265, 50, 'WORK (W)', '75,000 J (Same)', 1.0, '#15803d', dark);
+      drawGauge(ctx, 295, 16, 265, 50, 'POWER (P = W ÷ t)', `${showHp} hp`, showHp / 25, '#d97706', dark);
+      if (anim.timeLabel) {
+        ctx.fillStyle = dark ? '#f8fafc' : '#0f172a';
+        ctx.font = '800 13px ui-monospace, Menlo, monospace';
+        ctx.textAlign = 'left';
+        ctx.fillText(`PHOTOGATE TIME: ${anim.timeLabel}`, 20, 88);
+      }
+    }
+
+    if (page === 5) {
+      drawGauge(ctx, 18, 16, 265, 50, 'SEDAN (1× MASS)', '10 hp (10 s)', 0.5, '#dc2626', dark);
+      drawGauge(ctx, 295, 16, 275, 50, 'TRUCK (2× MASS)', '20 hp (10 s)', 1.0, '#0284c7', dark);
+      const dx = 22 * Math.cos(angle), dy = 22 * Math.sin(angle);
+      drawVehicle(ctx, cx + dx, cy + dy - 4, angle, '#dc2626', '#f87171', false, '1×');
+      drawVehicle(ctx, cx - dx, cy - dy + 4, angle, '#0284c7', '#38bdf8', true, '2×');
+      return;
+    }
+
+    drawVehicle(ctx, cx, cy, angle, '#dc2626', '#f87171', false, '');
+  }
+
+  function animateClimb(durationMs, hp, timeLabel, onDone) {
+    if (animId) cancelAnimationFrame(animId);
+    anim.running = true;
+    anim.prog = 0;
+    anim.hp = hp;
+    anim.timeLabel = timeLabel || '';
+    const t0 = performance.now();
+    function tick(now) {
+      const f = Math.min(1, (now - t0) / durationMs);
+      anim.prog = f;
+      drawScene();
+      if (f < 1) {
+        animId = requestAnimationFrame(tick);
+      } else {
+        anim.running = false;
+        anim.prog = 1;
+        drawScene();
+        if (onDone) onDone();
+      }
+    }
+    animId = requestAnimationFrame(tick);
+  }
+
+  /* ---------- Guess-Proof Choice Renderer ---------- */
+  function renderGuessProofCheck(container, checkKey, variants, alreadyDone, onPass) {
+    const ck = getCheck(checkKey);
+    const q = variants[ck.v % variants.length];
+    const tags = ['A', 'B', 'C', 'D'];
+    const streakNote = !alreadyDone && ck.need > 1
+      ? `<div class="bubble info" style="padding:0.45rem 0.75rem;font-size:0.86rem;">New scenario · Streak needed: <strong>${ck.streak} / ${ck.need}</strong> right in a row to continue.</div>`
+      : '';
+
+    const wrap = document.createElement('div');
+    wrap.className = 'action-zone';
+    wrap.innerHTML = `
+      ${streakNote}
+      <p class="story-text" style="margin:0.25rem 0 0;"><strong>Check:</strong> ${q.prompt}</p>
+      <div class="choice-grid">
+        ${q.options.map((o, idx) => `
+          <button type="button" class="choice-card ${alreadyDone && o.id === 'ok' ? 'ok' : ''}" data-opt="${o.id}" ${alreadyDone ? 'disabled' : ''}>
+            <span class="choice-tag">${tags[idx]}</span>
+            <span>${o.text}</span>
+          </button>
+        `).join('')}
+      </div>
+      <div class="bubble ${alreadyDone ? 'ok' : ''}" data-fb ${alreadyDone ? '' : 'hidden'}>${alreadyDone ? '✓ ' + q.explain : ''}</div>
+    `;
+
+    const fb = wrap.querySelector('[data-fb]');
+    const btns = [...wrap.querySelectorAll('.choice-card')];
+
+    btns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        if (alreadyDone) return;
+        const picked = btn.dataset.opt;
+        btns.forEach(b => { b.disabled = true; });
+        fb.hidden = false;
+
+        if (picked === 'ok') {
+          btn.classList.add('ok');
+          ck.streak += 1;
+          if (ck.streak >= ck.need) {
+            fb.className = 'bubble ok';
+            fb.textContent = '✓ ' + q.explain;
+            onPass();
+            saveState();
+          } else {
+            fb.className = 'bubble ok';
+            fb.textContent = `✓ Correct! (${ck.streak} / ${ck.need} in a row) Loading one more scenario to confirm…`;
+            ck.v = (ck.v + 1) % variants.length;
+            saveState();
+            if (cooldownTimer) clearTimeout(cooldownTimer);
+            cooldownTimer = setTimeout(() => renderPage(), 1600);
+          }
+        } else {
+          btn.classList.add('err');
+          ck.misses += 1;
+          ck.streak = 0;
+          ck.need = 2;
+          ck.v = (ck.v + 1) % variants.length;
+          saveState();
+          if (!Site.readTime) {
+            fb.className = 'bubble err';
+            fb.textContent = `✗ Not quite. ${q.explain}`;
+            const again = document.createElement('button');
+            Object.assign(again, { type: 'button', className: 'btn-big', textContent: 'Try a new one →' });
+            again.addEventListener('click', renderPage);
+            wrap.appendChild(again);
+            again.focus();
+            return;
+          }
+
+          let secs = 3;
+          fb.className = 'bubble err';
+          const updateMsg = () => {
+            fb.textContent = `✗ Not quite — ${q.explain} (New scenario in ${secs} s…)`;
+          };
+          updateMsg();
+          if (cooldownTimer) clearInterval(cooldownTimer);
+          cooldownTimer = setInterval(() => {
+            secs -= 1;
+            if (secs > 0) {
+              updateMsg();
+            } else {
+              clearInterval(cooldownTimer);
+              cooldownTimer = null;
+              renderPage();
+            }
+          }, 1000);
+        }
+      });
+    });
+
+    container.appendChild(wrap);
+    return q.prompt;
+  }
+
+  function pageIsUnlocked(p) {
+    if (p === 1) return state.p1Done;
+    if (p === 2) return state.p2Done;
+    if (p === 3) return state.p3Done;
+    if (p === 4) return state.p4Done;
+    if (p === 5) return state.p5Done;
+    if (p === 6) return state.p6Done;
+    if (p === 7) return state.quizDone.every(Boolean);
+    return true;
+  }
+
+  function updateHeaderAndDots() {
+    const sc = B.scoreState(state);
+    const best = Math.max(Number(state.bestPoints || 0), sc.points);
+    if (Site.graded) $('scoreChip').textContent = `${best.toFixed(1)} / 10`;
+    $('pageCounter').textContent = `Step ${state.page} of ${B.TOTAL_PAGES}`;
+
+    const dots = $('pageDots');
+    dots.innerHTML = '';
+    for (let i = 1; i <= B.TOTAL_PAGES; i++) {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'page-dot' + (i === state.page ? ' current' : '') + (pageIsUnlocked(i) && i < 8 ? ' done' : '');
+      btn.textContent = i === 8 ? '✓' : String(i);
+      btn.setAttribute('aria-label', `Go to step ${i}`);
+      btn.addEventListener('click', () => goPage(i));
+      dots.appendChild(btn);
+    }
+
+    $('btnPrev').disabled = (state.page <= 1);
+    $('btnNext').hidden = (state.page >= B.TOTAL_PAGES);
+    $('btnNext').disabled = !Site.anyPart && !pageIsUnlocked(state.page);
+  }
+
+  function goPage(p) {
+    if (animId) cancelAnimationFrame(animId);
+    if (cooldownTimer) { clearInterval(cooldownTimer); clearTimeout(cooldownTimer); cooldownTimer = null; }
+    state.page = Math.max(1, Math.min(B.TOTAL_PAGES, p));
+    anim.prog = 0;
+    anim.running = false;
+    anim.timeLabel = '';
+    renderPage();
+    drawScene();
+    saveState();
+  }
+
+  function renderPage() {
+    const p = state.page;
+    const h = $('storyHeading');
+    const txt = $('storyText');
+    const zone = $('actionZone');
+    const readBtn = $('btnReadPage');
+    zone.innerHTML = '';
+
+    let speakText = '';
+
+    if (p === 1) {
+      h.textContent = '1. Lifting Work on a Hill';
+      txt.innerHTML = 'Climbing a hill lifts a car against gravity, which requires mechanical <strong>Work (W = m × g × h)</strong>. Run the Sport Sedan up the 10 m test grade.';
+      speakText = 'Step 1. Lifting Work on a Hill. Climbing a hill lifts a car against gravity, which requires mechanical Work. Click Run Test Climb to drive the sedan to the summit.';
+      zone.innerHTML = `
+        <div class="big-btn-row">
+          <button type="button" class="btn-big green" id="p1Drive">▶ Run Test Climb</button>
+        </div>
+        <div class="bubble ok" id="p1Msg" ${state.p1Done ? '' : 'hidden'}>✓ Summit reached! Lifting this 750 kg sedan 10 m takes <strong>75,000 J of Work</strong>. Continue to Step 2.</div>
+      `;
+      $('p1Drive').addEventListener('click', () => {
+        animateClimb(1500, 10, '', () => {
+          state.p1Done = true;
+          $('p1Msg').hidden = false;
+          saveState();
+        });
+      });
+    } else if (p === 2) {
+      h.textContent = '2. Engine Power & Horsepower (hp)';
+      txt.innerHTML = '<strong>Power (P = W ÷ t)</strong> measures how fast an engine does Work. Car engines are rated in <strong>Horsepower (1 hp = 746 W)</strong>. Test at least two power settings below.';
+      speakText = 'Step 2. Engine Power and Horsepower. Power measures how fast an engine does Work. Test at least two power settings below.';
+      zone.innerHTML = `
+        <div class="big-btn-row">
+          <button type="button" class="btn-big ${state.p2Modes.includes(10) ? 'done' : ''}" data-hp="10">10 hp · Eco</button>
+          <button type="button" class="btn-big warm ${state.p2Modes.includes(20) ? 'done' : ''}" data-hp="20">20 hp · Sport</button>
+          <button type="button" class="btn-big green ${state.p2Modes.includes(50) ? 'done' : ''}" data-hp="50">50 hp · Turbo</button>
+        </div>
+        <div class="bubble ok" id="p2Msg" ${state.p2Done ? '' : 'hidden'}>✓ Higher horsepower delivers the same lifting Work in much less time. Continue to Step 3.</div>
+      `;
+      zone.querySelectorAll('[data-hp]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const hp = Number(btn.dataset.hp);
+          const dur = hp === 50 ? 750 : hp === 20 ? 1400 : 2400;
+          if (!state.p2Modes.includes(hp)) state.p2Modes.push(hp);
+          if (state.p2Modes.length >= 2) state.p2Done = true;
+          animateClimb(dur, hp, '', () => {
+            renderPage();
+            saveState();
+          });
+        });
+      });
+    } else if (p === 3) {
+      h.textContent = '3. Slow Climb vs. Fast Climb';
+      txt.innerHTML = 'Run the same sedan up the same 10 m grade in <strong>Slow Mode (10 s)</strong> and <strong>Fast Mode (5 s)</strong>. Watch the Work and Power gauges at the top.';
+      zone.innerHTML = `
+        <div class="big-btn-row">
+          <button type="button" class="btn-big ${state.p3Slow ? 'done' : ''}" id="p3SlowBtn">▶ Slow Mode (10 s → 10 hp)</button>
+          <button type="button" class="btn-big warm ${state.p3Fast ? 'done' : ''}" id="p3FastBtn">▶ Fast Mode (5 s → 20 hp)</button>
+        </div>
+      `;
+      $('p3SlowBtn').addEventListener('click', () => {
+        animateClimb(2200, 10, '10.0 s', () => { state.p3Slow = true; renderPage(); saveState(); });
+      });
+      $('p3FastBtn').addEventListener('click', () => {
+        animateClimb(1100, 20, '5.0 s', () => { state.p3Fast = true; renderPage(); saveState(); });
+      });
+      let qPrompt = '';
+      if ((state.p3Slow && state.p3Fast) || state.p3Done) {
+        qPrompt = renderGuessProofCheck(zone, 'p3', B.STEP_CHECKS.p3, state.p3Done, () => { state.p3Done = true; });
+      }
+      speakText = `Step 3. Slow Climb versus Fast Climb. ${qPrompt || 'Run Slow Mode and Fast Mode to compare Work and Power.'}`;
+    } else if (p === 4) {
+      h.textContent = '4. Half the Time → Double the Power';
+      txt.innerHTML = 'From your two runs: <strong>10 s → 10 hp</strong>, and <strong>5 s → 20 hp</strong>. Because <strong>P = W ÷ t</strong>, time and power have an inverse relationship.';
+      const qPrompt = renderGuessProofCheck(zone, 'p4', B.STEP_CHECKS.p4, state.p4Done, () => { state.p4Done = true; });
+      speakText = `Step 4. ${qPrompt}`;
+    } else if (p === 5) {
+      h.textContent = '5. Mass & Cargo Load (1× vs. 2×)';
+      txt.innerHTML = 'Compare the Sport Sedan (1× mass) against a Loaded Utility Truck with <strong>twice the mass (2×)</strong> climbing the same grade in 10 s.';
+      zone.innerHTML = `
+        <div class="big-btn-row">
+          <button type="button" class="btn-big green ${state.p5Ran ? 'done' : ''}" id="p5Race">▶ Run Side-by-Side Test</button>
+        </div>
+      `;
+      $('p5Race').addEventListener('click', () => {
+        animateClimb(1800, 20, '', () => { state.p5Ran = true; renderPage(); saveState(); });
+      });
+      let qPrompt = '';
+      if (state.p5Ran || state.p5Done) {
+        qPrompt = renderGuessProofCheck(zone, 'p5', B.STEP_CHECKS.p5, state.p5Done, () => { state.p5Done = true; });
+      }
+      speakText = `Step 5. Mass and Cargo Load. ${qPrompt || 'Click Run Side-by-Side Test to compare the sedan and loaded truck.'}`;
+    } else if (p === 6) {
+      h.textContent = '6. Real-World Horsepower Benchmarks';
+      txt.innerHTML = 'Select each benchmark below to inspect its power rating in horsepower and Watts (<strong>1 hp = 746 W</strong>), then answer the check.';
+      const curRide = B.REAL_RIDES.find(r => r.id === anim.rideId) || B.REAL_RIDES[0];
+      const topDiv = document.createElement('div');
+      topDiv.className = 'action-zone';
+      topDiv.innerHTML = `
+        <div class="rides-grid">
+          ${B.REAL_RIDES.map(r => `
+            <button type="button" class="ride-btn ${anim.rideId === r.id ? 'active' : ''}" data-ride="${r.id}">
+              <span>${r.name}</span>
+              <span class="r-hp">${r.hp} hp</span>
+            </button>
+          `).join('')}
+        </div>
+        <div class="bubble info">${curRide.blurb}</div>
+      `;
+      zone.appendChild(topDiv);
+      topDiv.querySelectorAll('[data-ride]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          anim.rideId = btn.dataset.ride;
+          if (!state.p6Seen.includes(anim.rideId)) state.p6Seen.push(anim.rideId);
+          renderPage();
+          drawScene();
+        });
+      });
+      const qPrompt = renderGuessProofCheck(zone, 'p6', B.STEP_CHECKS.p6, state.p6Done, () => { state.p6Done = true; });
+      speakText = `Step 6. Real-World Horsepower Benchmarks. ${qPrompt}`;
+    } else if (p === 7) {
+      const qi = state.quizIdx || 0;
+      const allDone = state.quizDone.every(Boolean);
+      h.textContent = `7. Mastery Check (${qi + 1} of ${B.QUIZ.length})`;
+      txt.innerHTML = 'Answer each scenario carefully. If you miss one, read the explanation and pass 2 fresh scenarios in a row.';
+      const qPrompt = renderGuessProofCheck(zone, `q${qi}`, B.QUIZ[qi], state.quizDone[qi], () => {
+        state.quizDone[qi] = true;
+        renderPage();
+      });
+      if (state.quizDone[qi] && !allDone) {
+        const navDiv = document.createElement('div');
+        navDiv.className = 'big-btn-row';
+        navDiv.innerHTML = '<button type="button" class="btn-big green" id="btnNextQ">Next Question →</button>';
+        zone.appendChild(navDiv);
+        $('btnNextQ').addEventListener('click', () => {
+          state.quizIdx = Math.min(B.QUIZ.length - 1, qi + 1);
+          renderPage();
+        });
+      }
+      speakText = `Mastery Check, question ${qi + 1} of 3. ${qPrompt}`;
+    } else if (p === 8) {
+      const sc = B.scoreState(state);
+      h.textContent = Site.graded ? '8. Completion Certificate' : sc.complete ? '8. Lab Complete' : '8. The Two Big Ideas';
+      if (!Site.graded && !sc.complete) txt.textContent = 'You still have steps to finish. The numbers at the top turn green when a step is done.';
+      else txt.innerHTML = 'You have completed all steps of the <strong>Cars &amp; Horsepower</strong> Mechanical Power Lab.';
+      speakText = Site.graded || sc.complete ? 'Lab complete. You have finished the Cars and Horsepower Mechanical Power Lab.' : 'You still have steps to finish.';
+      zone.innerHTML = `
+        <div class="trophy-box">
+          ${!Site.graded ? '' : `<h3 style="margin:0 0 0.25rem;font-size:1.25rem;">Completion Certificate</h3>
+          <p style="margin:0.2rem 0;font-weight:800;">Student: ${profile ? (profile.name || profile.studentId) : 'Guest'} · Score: ${Math.max(state.bestPoints, sc.points).toFixed(1)} / 10</p>
+          <p style="margin:0.2rem 0;color:var(--text-muted);font-weight:700;">${Site.course} · Unit 3: Mechanical Power</p>`}
+          <div class="trophy-rules">
+            <div>✓ <strong>P = W ÷ t:</strong> Same hill = same Work. Half the time → 2× the Power (hp).</div>
+            <div>✓ <strong>W = m × g × h:</strong> Twice the mass → 2× Work and 2× Horsepower for the same climb time.</div>
+          </div>
+          ${Site.graded ? '<button type="button" class="btn-big green" id="btnPrintTrophy" style="max-width:16rem;margin:0 auto;">🖨️ Print Certificate</button>' : ''}
+        </div>
+      `;
+      if (Site.graded) $('btnPrintTrophy').addEventListener('click', () => window.print());
+    }
+
+    readBtn.onclick = () => speak(speakText);
+    updateHeaderAndDots();
+  }
+
+  function start(initialState, cloudAdapter, prof) {
+    state = initialState;
+    cloud = cloudAdapter;
+    profile = prof;
+
+    if (prof.teacher || prof.preview) {
+      $('btnMonitor').hidden = false;
+    }
+    if (Site.graded && (prof.teacher || prof.preview || prof.guest)) {
+      $('btnReset').hidden = false;
+      $('btnReset').addEventListener('click', () => {
+        if (animId) cancelAnimationFrame(animId);
+        if (cooldownTimer) { clearInterval(cooldownTimer); clearTimeout(cooldownTimer); cooldownTimer = null; }
+        state = newState();
+        anim = { prog: 0, running: false, hp: 10, timeLabel: '', rideId: 'horse' };
+        try { localStorage.removeItem('unit3_car_horsepower_lab_book_guest_v1'); } catch (e) { /* ignore */ }
+        saveState();
+        renderPage();
+        drawScene();
+      });
+    }
+
+    $('btn-theme-toggle').addEventListener('click', () => applyTheme(!isDark()));
+    $('btn-font-size').addEventListener('click', cycleFont);
+    window.addEventListener('resize', drawScene);
+    if (prof.open) {
+      open = window.OpenLab({ B, $, state, saveState: () => cloud.save(state), drawScene, animateClimb, speak });
+      drawScene();
+      return;
+    }
+    $('btnPrev').addEventListener('click', () => goPage(state.page - 1));
+    $('btnNext').addEventListener('click', () => goPage(state.page + 1));
+
+    renderPage();
+    drawScene();
+  }
+
+  const forPublic = () => ({
+    newState, validState,
+    scoreState: s => ({ progress: { lab: B.scoreState(s).score } }),
+    start: (s, c, prof) => start(s, { save: () => c.queueSave() }, prof)
+  });
+
+  window.CarBookApp = { newState, validState, start, forPublic, debug: () => ({ state, anim }) };
+})();
+
+// === assets/public-lab/start.js ===
+(function () {
+  const Site = window.Site;
+  const esc = s => String(s).replace(/[&<>"]/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[m]));
+  const keyOf = id => `${Site.saveKey}_${id}`;
+
+  function boot(Lab) {
+    const host = document.getElementById('publicStart');
+    const read = id => {
+      try { const s = JSON.parse(localStorage.getItem(keyOf(id))); return Lab.validState(s) ? s : null; } catch (e) { return null; }
+    };
+    const doneOf = p => {
+      const s = read(p.id);
+      if (!s) return null;
+      const vals = Object.values(Lab.scoreState(s, p.tier).progress);
+      return Math.round(vals.reduce((a, b) => a + b, 0) / vals.length);
+    };
+
+    function begin(id, tier) {
+      const state = read(id) || Lab.newState();
+      const cloud = { queueSave() { state.savedAt = Date.now(); try { localStorage.setItem(keyOf(id), JSON.stringify(state)); } catch (e) { /* storage blocked */ } } };
+      host.hidden = true;
+      const q = new URLSearchParams(location.search);
+      q.delete('open'); q.delete('path'); q.set(id === 'open' ? 'open' : 'path', id === 'open' ? '1' : id);
+      try { history.replaceState(null, '', `?${q}`); } catch (e) { /* opened as a file */ }
+      Lab.start(state, cloud, { guest: true, name: '', period: null, tier, open: id === 'open' });
+      const where = document.getElementById('publicWhere');
+      if (where) where.textContent = id === 'open' ? 'Open lab' : Site.paths.find(p => p.id === id).label;
+    }
+
+    function draw() {
+      const paths = Site.paths.map(p => {
+        const pct = doneOf(p);
+        return `<div class="ps-row"><button type="button" class="ps-path" data-path="${p.id}"><strong>${esc(p.label)}</strong><span>${esc(p.about)}</span>${pct === null ? '' : `<em>Keep going: ${pct}% done</em>`}</button>${pct === null ? '' : `<button type="button" class="ps-over" data-over="${p.id}" aria-label="Start ${esc(p.label)} over">Start over</button>`}</div>`;
+      }).join('');
+      host.innerHTML = `<div class="ps-card">
+        <a class="ps-home" href="../">PhysicsHero</a>
+        <h1>${esc(Site.title)}</h1>
+        <p class="ps-about">${esc(Site.about)}</p>
+        ${Site.ideas ? `<button type="button" class="ps-open" id="btnOpenLab"><strong>Open lab</strong><span>${esc(Site.openAbout)}</span></button>` : ''}
+        <h2>Guided lab${Site.paths.length > 1 ? ': choose a path' : ''}</h2>
+        ${paths}
+        <p class="ps-small">Free to use. No account. Your work stays in this browser.<br>For teachers: supports NGSS ${esc(Site.ngss)}.</p>
+      </div>`;
+      const icon = Object.assign(new Image(56, 56), { src: document.querySelector('link[rel=icon]').href, alt: '' });
+      host.querySelector('h1').prepend(icon);
+      const open = document.getElementById('btnOpenLab');
+      if (open) open.addEventListener('click', () => begin('open', 'cp'));
+      host.querySelectorAll('[data-path]').forEach(b => b.addEventListener('click', () => begin(b.dataset.path, Site.paths.find(p => p.id === b.dataset.path).tier)));
+      host.querySelectorAll('[data-over]').forEach(b => b.addEventListener('click', () => {
+        if (!b.dataset.sure) { b.dataset.sure = '1'; b.textContent = 'Erase it?'; return; }
+        try { localStorage.removeItem(keyOf(b.dataset.over)); } catch (e) { /* storage blocked */ }
+        draw();
+      }));
+    }
+
+    document.getElementById('btnStartMenu').addEventListener('click', () => { location.href = location.pathname; });
+    const q = new URLSearchParams(location.search), path = Site.paths.find(p => p.id === q.get('path'));
+    draw();
+    if (path) begin(path.id, path.tier);
+    else if (q.has('open') && Site.ideas) begin('open', 'cp');
+    else host.hidden = false;
+  }
+
+  window.PublicLab = { boot };
+})();
+
+</script>
+<script>window.PublicLab.boot(window.CarBookApp.forPublic());</script>
+</body>
+</html>

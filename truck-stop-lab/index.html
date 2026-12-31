@@ -341,6 +341,7 @@ const store=(k,v)=>{if(!PREVIEW)try{localStorage.setItem(KEY+k,typeof v==='strin
 const cloudOld=boot.cloud;let rec=C.mergeRec(fetchLocal('-rec'),parse(cloudOld?.recJson));
 if(cloudOld?.stateJson&&(cloudOld.savedAt||0)>=(fetchLocal('-at')||0)){store('',cloudOld.stateJson);store('-back',cloudOld.backJson||'[]')}
 let s=NEW();if(!PREVIEW)try{const o=JSON.parse(localStorage.getItem(KEY)),old=boot.profile.guest&&!IS_PUBLIC?JSON.parse(localStorage.getItem('truck-stop-lab-1')):null;if(good(o))s=o;else if(old&&P.FORCES.includes(old.F)&&old.E?.length===5&&old.L?.length===4)s={...NEW(),F:old.F,E:old.E,L:old.L,step:3,d:NEWD()}}catch{}
+if(s.step>6)s.step=6;
 function NEWD(){return{sub:'why',rd:0,ties:[],tries:[],run:0}}
 const save=now=>{if(live)return;rec.guided=Math.max(rec.guided,C.guided(s));points();if(PREVIEW)return;const at=Date.now();store('',s);store('-rec',rec);store('-at',at);TSAuth.queue({state:s,back:hist,rec,score:C.score(rec,s),savedAt:at},now)};
 const points=()=>{if($('pts'))$('pts').textContent=`${C.score(rec,s).points} / 10`};
@@ -449,9 +450,10 @@ function clipForCurrentStep(){
   }
   if(k===6){
     if(s.qz){const q=s.qz.items[s.qz.i];return{id:'q_'+q.id,key:`${p}s6:q:${s.qz.i}:${q.id}`}}
-    return{id:'quiz_intro',key:`${p}s6:intro:${rec.attempts.length}`};
+    if(!rec.last)return{id:'quiz_intro',key:`${p}s6:intro:0`};
+    return null;
   }
-  return{id:IS_PUBLIC?'done_public':'exit_card',key:`${p}s7:${IS_PUBLIC?'pub':'cls'}`};
+  return null;
 }
 function playStepVoice(){const c=clipForCurrentStep();if(c)Voice.play(c.id,c.key)}
 /* ---------- hints ---------- */
@@ -563,19 +565,14 @@ if(d.sub==='bet'){d.ties=[[A,B].map(t=>[...t])];d.sub='hunt';save();render();car
 tryIt('tie_'+(d.rd+1),!w);if(w){d.tries.push([...B,w<0?'too late':'too soon']);if(d.tries.length>=2&&hintN<1)hintN=1;voiceEvent={id:w<0?'hunt_late':'hunt_soon',key:'hunt:'+Date.now()};save();phase='set';render();fb(`The bottom truck stopped ${gap}\u00a0s ${w<0?'too late. Try a slower speed':'too soon. Try a faster speed'}.`);return}
 voiceEvent=null;d.ties.push([[...A],[...B]]);d.tries=[];d.rd++;const end=d.rd>=P.ROUNDS.length;if(end)s.step=4;save();render();card('That is a tie!','<p>It goes in your table.</p>'+tieTable(1));more(end?'Find the pattern':'Next two trucks',()=>{setup();if(s.step===4)hintN=0});playStepVoice()}
 const st=([m,u],t)=>{const a=P.F2/m,T=m*u/P.F2,q=Math.min(Math.max(t,0),T);return{s:t<0?u*t:u*q-a*q*q/2,n:m/2000-1,a:t>=0&&t<T?a:0,b:t>=0}};
-/* ---------- Mastery Check and end summary ---------- */
-function renderEnd(){dots(s.step);phase='set';$('speed').disabled=$('drive').disabled=true;$('sheet').innerHTML='';dialHint=null;drawDialSpot(null);hand(0);
-if(s.step===7){
-  if(IS_PUBLIC)card('You finished Truck Stop Lab!',stack([['p','m × v']])+'<p>Great work exploring momentum and stopping time. Review your ties below, or try another round of the Mastery Check.</p>'+tieTable(),'<button class="go" id="retake">Try Mastery Check again</button><a class="lite" href="../">More labs on PhysicsHero</a>');
-  else card('Last step: your paper exit card.',stack([['p','m × v']])+'<p>Copy one of your ties onto the card. Then answer the questions.</p>'+tieTable(),'<button class="go" id="retake">Mastery Check</button>');
-  $('retake').onclick=()=>step(6);playStepVoice();return;
-}
+/* ---------- Mastery Check ---------- */
+function renderEnd(){dots(!s.qz&&rec.best>=75?7:s.step);phase='set';$('speed').disabled=$('drive').disabled=true;$('sheet').innerHTML='';dialHint=null;drawDialSpot(null);hand(0);
 if(s.qz)return question();
 const L=rec.last,introCopy=IS_PUBLIC?'<p>5 questions with new situations. Test what you found! You can take it as many times as you like.</p>':'<p>5 questions with new situations. Use momentum.</p><p>It is worth 4 points. You can take it again, and your best score counts.</p>';
 const resCopy=IS_PUBLIC?`<p>Best score: ${rec.best}%.</p>`:`<p>Best score: ${rec.best}%. Your best score counts.</p>`;
-card(L?`You got ${L.score} of ${L.total}.`:'Mastery Check',L?resCopy+`<div class="rows">${L.rows.map(r=>`<div class="${r.ok?'yes':''}"><b>${r.ok?'✓':'✗'} ${r.title}</b>${r.ok?'':`You set: ${r.said}. ${r.why}${r.right.map(x=>`<br>${x}`).join('')}`}</div>`).join('')}</div>`:introCopy,`<button class="go" id="qgo">${L?'Try new questions':'Start'}</button>`+(L?`<button class="lite" id="toExit">${IS_PUBLIC?'Summary':'Exit card'}</button>`:''));
+card(L?`You got ${L.score} of ${L.total}.`:'Mastery Check',L?resCopy+`<div class="rows">${L.rows.map(r=>`<div class="${r.ok?'yes':''}"><b>${r.ok?'✓':'✗'} ${r.title}</b>${r.ok?'':`You set: ${r.said}. ${r.why}${r.right.map(x=>`<br>${x}`).join('')}`}</div>`).join('')}</div>`:introCopy,`<button class="go" id="qgo">${L?'Try new questions':'Start'}</button>`+(IS_PUBLIC&&L?'<a class="lite" href="../">More labs on PhysicsHero</a>':''));
 const wait=rec.lock-Date.now(),b=$('qgo');if(wait>0){b.disabled=true;clearTimeout(timer);timer=setTimeout(()=>b.disabled=false,wait)}
-b.onclick=()=>{const items=C.build();s.qz={i:0,items,ans:items.map(()=>null)};save();render()};if(L)$('toExit').onclick=()=>step(7);playStepVoice()}
+b.onclick=()=>{const items=C.build();s.qz={i:0,items,ans:items.map(()=>null)};save();render()};playStepVoice()}
 function question(){const z=s.qz,q=z.items[z.i],last=z.i===z.items.length-1,fChip=refChips([[q.id==='motion'?'d = v × t':'p = m × v','formula-chip']]),shown=()=>{const a=z.ans[z.i];$('sheet').innerHTML=`<svg viewBox="0 0 800 560" role="img" aria-label="${q.title}">${C.draw(q,a)}</svg>`;$('qnext').disabled=q.order?(a||'').length<3:a===null;if($('qv'))$('qv').textContent=a!==null&&q.unit?`${a}\u00a0${q.unit}`:''};
 card(q.title,fChip+`<p>${q.ask}</p>`+(q.order?'<div class="pick">'+[0,1,2].map(i=>`<button data-r="${i}">Cart ${'ABC'[i]}</button>`).join('')+'</div>':`${q.unit?'<div class="qval" id="qv"></div>':''}<input type="range" id="qs" min="${q.min}" max="${q.max}" step="1" value="${z.ans[z.i]??q.min}" aria-label="Your answer">`)+`<p>Question ${z.i+1} of ${z.items.length}</p>`,(q.order?'<button class="lite" id="qclear">Clear</button>':'')+`<button class="go" id="qnext">${last?'Turn it in':'Next'}</button>`);
 if(q.order){document.querySelectorAll('[data-r]').forEach(b=>b.onclick=()=>{const a=z.ans[z.i]||'';if(!a.includes(b.dataset.r)){z.ans[z.i]=a+b.dataset.r;save();shown()}});$('qclear').onclick=()=>{z.ans[z.i]=null;save();shown()}}
@@ -617,7 +614,7 @@ if(one){if(phase==='drive'&&!live)run.t+=dt;const t=one===run?run.t:one.t;if(t<0
 if(morph){xk=Math.min(1,xk+dt/1.8);graph();if(xk===1){morph=false;render()}}
 if(run2){run2.t+=dt;clocks(run2.t);if(run2.t>run2.end)done2()}
 if(duo()){const two=rep?.k==='two'?rep:null,t=two?two.t:run2?run2.t:held??-1.2;view.lanes([st(two?.A||A,t),st(two?.B||B,t)],Math.min(dt,.1))}else view.draw(x,b,Math.min(dt,.05),a);requestAnimationFrame(tick)}
-if(PREVIEW||IS_PUBLIC){const J=$('jump');J.hidden=false;J.innerHTML=['Jump to…','Empty truck','Predict','Loaded truck','Race and ties','Find the rule','Predictions','Mastery Check',IS_PUBLIC?'Summary':'Exit card'].map((t,i)=>`<option value="${i-1}">${t}</option>`).join('');
+if(PREVIEW||IS_PUBLIC){const J=$('jump');J.hidden=false;J.innerHTML=['Jump to…','Empty truck','Predict','Loaded truck','Race and ties','Find the rule','Predictions','Mastery Check'].map((t,i)=>`<option value="${i-1}">${t}</option>`).join('');
 J.onchange=()=>{const k=+J.value;if(k<0)return;if(live)look(-1);Voice.stop();voiceEvent=null;clearTimeout(timer);run2=held=rep=null;s=NEW();s.F=3200;rule='';morph=false;const row=c=>u=>[u,+P.time(c,u,s.F).toFixed(1)];if(k>0)s.E=[2,5,8,10,12].map(row(0));if(k>2)s.L=[3,6,9,11].map(row(4));hist=[];s.E.forEach((_,i)=>hist.push(trial(0,i+1)));s.L.forEach((_,i)=>hist.push(trial(2,i+1)));
 if(k>3)s.d={...NEWD(),sub:'hunt',rd:4,ties:[P.BET,...P.ROUNDS.map(R=>[R.a,[R.m,R.a[0]*R.a[1]/R.m]])].map(copy),named:k>4?1:0};xk=k>4?1:0;s.x=xk?'p':'v';$('speed').step=1;$('speed').value=2;label();step(k);J.value=-1}}
 requestAnimationFrame(tick);window.lab={get s(){return s},get phase(){return phase},get run(){return run},get run2(){return run2},get A(){return A},get B(){return B},get rec(){return rec},get rep(){return rep},get hist(){return hist},get past(){return past},kind:view.kind,ready:true};

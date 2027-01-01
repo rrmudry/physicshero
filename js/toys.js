@@ -1,10 +1,10 @@
 // One small working experiment per topic. Each toy returns { step, draw };
 // step(dt) returns true while it still needs frames.
 (() => {
-  const INK = '#141a3c', RED = '#e2372f', BLUE = '#1f6fe0', SUN = '#ffd23d', GREY = '#b9c3da';
+  const INK = '#0e1626', RED = '#d24a26', BLUE = '#2f6f9f', SUN = '#e9e4d8', GREY = '#b4b9c2';
   const $ = id => document.getElementById(id);
   const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const text = (g, t, x, y, c = INK, al = 'left', size = 15) => { g.fillStyle = c; g.textAlign = al; g.font = `600 ${size}px Outfit, sans-serif`; g.fillText(t, x, y); };
+  const text = (g, t, x, y, c = INK, al = 'left', size = 15) => { g.fillStyle = c; g.textAlign = al; g.font = `600 ${size}px Archivo, sans-serif`; g.fillText(t, x, y); };
   const seg = (g, a, b, c, d, col, w = 3) => { g.strokeStyle = col; g.lineWidth = w; g.beginPath(); g.moveTo(a, b); g.lineTo(c, d); g.stroke(); };
   const dot = (g, x, y, r, col) => { g.fillStyle = col; g.beginPath(); g.arc(x, y, r, 0, 7); g.fill(); };
 
@@ -60,25 +60,25 @@
           else { p = [p[0] + (t[0] - p[0]) * go / d, p[1] + (t[1] - p[1]) * go / d]; gone += go; go = 0; }
         }
         const disp = Math.hypot(...p);
-        S.say(`Distance walked: ${gone.toFixed(1)} m. Displacement: ${disp.toFixed(1)} m${disp < .05 && gone > 1 ? '. Back where you started!' : ' from the start.'}`);
+        S.say(`Distance walked: ${gone.toFixed(1)} m. Displacement: ${disp.toFixed(1)} m${disp < .05 && gone > 1 ? '. Back at the start.' : ' from the start.'}`);
         return leg < path.length;
       },
       draw() {
         const [ox, oy] = o(), X = a => ox + a[0] * U, Yy = a => oy - a[1] * U;
-        for (let x = ox % U; x < S.w; x += U) seg(g, x, 0, x, S.h, '#d5dfee', 1);
-        for (let y = oy % U; y < S.h; y += U) seg(g, 0, y, S.w, y, '#d5dfee', 1);
+        for (let x = ox % U; x < S.w; x += U) seg(g, x, 0, x, S.h, '#e2e1dc', 1);
+        for (let y = oy % U; y < S.h; y += U) seg(g, 0, y, S.w, y, '#e2e1dc', 1);
         g.strokeStyle = BLUE; g.lineWidth = 6; g.beginPath();
         path.slice(0, leg).forEach(q => g.lineTo(X(q), Yy(q))); g.lineTo(X(p), Yy(p)); g.stroke();
-        for (const q of path.slice(leg)) dot(g, X(q), Yy(q), 5, '#9db9e6');
+        for (const q of path.slice(leg)) dot(g, X(q), Yy(q), 5, '#9dbdd3');
         const x = X(p), y = Yy(p), L = Math.hypot(x - ox, y - oy);
         if (L > 22) {
           const ux = (x - ox) / L, uy = (y - oy) / L, ex = x - ux * 17, ey = y - uy * 17;
           seg(g, ox, oy, ex - ux * 9, ey - uy * 9, RED, 5);
           g.fillStyle = RED; g.beginPath(); g.moveTo(ex, ey); g.lineTo(ex - ux * 17 - uy * 9, ey - uy * 17 + ux * 9); g.lineTo(ex - ux * 17 + uy * 9, ey - uy * 17 - ux * 9); g.fill();
         }
-        seg(g, ox, oy, ox, oy - 42, INK, 4); g.fillStyle = '#2b9c56'; g.beginPath(); g.moveTo(ox, oy - 42); g.lineTo(ox - 27, oy - 33); g.lineTo(ox, oy - 23); g.fill();
+        seg(g, ox, oy, ox, oy - 42, INK, 4); g.fillStyle = INK; g.beginPath(); g.moveTo(ox, oy - 42); g.lineTo(ox - 27, oy - 33); g.lineTo(ox, oy - 23); g.fill();
         text(g, 'Start', ox, oy + 23, INK, 'center');
-        dot(g, x, y, 13, INK); dot(g, x, y, 8, SUN);
+        dot(g, x, y, 10, INK); dot(g, x, y, 5, '#fff');
       }
     };
   });
@@ -114,7 +114,7 @@
           for (let j = 0; j < N; j++) for (let i = 0; i < N - 1; i++) if (th[i] > th[i + 1]) th[i] = th[i + 1] = (th[i] + th[i + 1]) / 2;
         }
         const n = w.filter((x, i) => Math.abs(x) > .3 || Math.abs(th[i]) > .09).length;
-        if (n) S.say(n === 1 ? 'One ball moving. The other four wait their turn.' : `${n} balls moving together.`);
+        if (n) S.say(n === 1 ? 'One ball moving, four at rest.' : `${n} balls moving together.`);
         else if (Math.max(...w.map(Math.abs)) < .1 && Math.max(...th.map(Math.abs)) < .03) S.say('At rest. Drag a ball or drop a few.');
         return Math.max(...w.map(Math.abs), ...th.map(Math.abs)) > .01 && !(calm && !dt);
       },
@@ -123,8 +123,8 @@
         seg(g, a, 26, a, S.h - 20, GREY, 8); seg(g, b, 26, b, S.h - 20, GREY, 8); seg(g, a, 26, b, 26, INK, 9); seg(g, a - 16, S.h - 20, b + 16, S.h - 20, INK, 11);
         for (let i = 0; i < N; i++) {
           const x = px(i) + L * Math.sin(th[i]), y = 26 + L * Math.cos(th[i]);
-          seg(g, px(i), 26, x, y, '#68719a', 2);
-          const s = g.createLinearGradient(x - r, y - r, x + r, y + r); s.addColorStop(0, '#ffb29c'); s.addColorStop(.45, RED); s.addColorStop(1, '#8f1a1e');
+          seg(g, px(i), 26, x, y, '#68707e', 2);
+          const s = g.createLinearGradient(x - r, y - r, x + r, y + r); s.addColorStop(0, '#f4f6f8'); s.addColorStop(.42, '#9aa3ae'); s.addColorStop(1, '#3a424f');
           dot(g, x, y, r - .5, s); dot(g, x - r * .35, y - r * .4, r * .2, '#ffffffb5');
         }
       }
@@ -170,7 +170,7 @@
         for (const k of marks) if (k.up) { const yy = b - k.h * m; g.setLineDash([2, 8]); seg(g, 70, yy, S.w - 100, yy, RED, 3); g.setLineDash([]); text(g, `${k.sq} cm`, S.w - 88, yy + 5, RED); }
         const squeezed = mode === 'set' ? sq * 3.6 : 0, floor = S.h - 14, t = b + squeezed;
         seg(g, cx - 60, floor, cx + 60, floor, INK, 9);
-        g.strokeStyle = '#5b3fd6'; g.lineWidth = 5; g.beginPath(); g.moveTo(cx, floor - 5);
+        g.strokeStyle = '#68707e'; g.lineWidth = 4; g.beginPath(); g.moveTo(cx, floor - 5);
         for (let i = 1; i < 12; i++) g.lineTo(cx + (i % 2 ? 20 : -20), floor - 5 - (floor - 9 - t) * i / 12);
         g.lineTo(cx, t + 3); g.stroke();
         seg(g, cx - 26, t, cx + 26, t, INK, 7);
@@ -216,29 +216,29 @@
         if (n === 4) seg(g, moving[0], crate - 6, moving[1], crate - 6, INK, 5);
         seg(g, cx, crate - 6, cx, crate + 2, INK, 5);
         const wheel = (x, y, r, turn) => {
-          dot(g, x, y, r - 1, '#4b5278');
-          for (let k = 0; k < 3; k++) { const a = turn + k * 2.094; seg(g, x, y, x + Math.cos(a) * r * .62, y + Math.sin(a) * r * .62, '#8d95bb', 3); }
+          dot(g, x, y, r - 1, '#48515f');
+          for (let k = 0; k < 3; k++) { const a = turn + k * 2.094; seg(g, x, y, x + Math.cos(a) * r * .62, y + Math.sin(a) * r * .62, '#8b94a3', 3); }
           dot(g, x, y, 4.5, '#fff');
         };
         fixed.forEach(([x, y, r]) => wheel(x, y, r, show * run / r)); moving.forEach(x => wheel(x, my, R, -show * run / R / 2));
-        g.strokeStyle = '#b5651d'; g.lineWidth = 4; g.beginPath();
+        g.strokeStyle = '#7a6a55'; g.lineWidth = 4; g.beginPath();
         if (n === 1) g.moveTo(cx, crate); else g.moveTo(moving[0] - R, beam + 4);
         fixed.forEach(([x, y, r], k) => {
           if (n > 1) g.arc(moving[k], my, R, Math.PI, 0, true);   // under the moving wheel
           g.arc(x, y, r, Math.PI, 0);                             // over the fixed wheel
         });
         g.lineTo(hx, hy); g.stroke();
-        g.fillStyle = '#d99a4e'; g.fillRect(cx - half, crate, half * 2, 56); g.strokeStyle = '#8a5420'; g.lineWidth = 4; g.strokeRect(cx - half + 2, crate + 2, half * 2 - 4, 52);
+        g.fillStyle = '#d8c9ae'; g.fillRect(cx - half, crate, half * 2, 56); g.strokeStyle = '#6d5c42'; g.lineWidth = 4; g.strokeRect(cx - half + 2, crate + 2, half * 2 - 4, 52);
         text(g, '300 N', cx, crate + 34, INK, 'center', R < 17 ? 15 : 17);
         const tip = hy + 20 + 44 / n;                         // pull arrow, length follows the force
         seg(g, hx, hy, hx, tip, RED, 5);
         g.fillStyle = RED; g.beginPath(); g.moveTo(hx, tip + 11); g.lineTo(hx - 8, tip - 1); g.lineTo(hx + 8, tip - 1); g.fill();
-        dot(g, hx, hy, 11, '#f2b48c');
+        dot(g, hx, hy, 9, INK); dot(g, hx, hy, 4, '#fff');
         // force and distance as bars with one shared full scale
-        const bx = S.w * .66, bw = S.w - bx - 18, bar = (y, t, f, c) => { text(g, t, bx, y); g.fillStyle = '#d8e0ef'; g.fillRect(bx, y + 9, bw, 20); g.fillStyle = c; g.fillRect(bx, y + 9, bw * f, 20); };
+        const bx = S.w * .66, bw = S.w - bx - 18, bar = (y, t, f, c) => { text(g, t, bx, y); g.fillStyle = '#e2e1dc'; g.fillRect(bx, y + 9, bw, 20); g.fillStyle = c; g.fillRect(bx, y + 9, bw * f, 20); };
         bar(S.h * .2, `Force ${LOAD / n} N`, 1 / n, RED);
         bar(S.h * .2 + 58, `Rope ${(show * MAXR).toFixed(2)} m`, show, BLUE);
-        bar(S.h * .2 + 116, `Crate ${(show * MAXR / n).toFixed(2)} m`, show / n, '#d99a4e');
+        bar(S.h * .2 + 116, `Crate ${(show * MAXR / n).toFixed(2)} m`, show / n, '#8c7650');
       }
     };
   });
@@ -270,9 +270,9 @@
       },
       draw() {
         const x0 = 104, w = S.w - x0 - 14, mid = S.h / 2 - 8, A = amp * (S.h / 2 - 44), sh = Math.sin(ph) * amp * 9;
-        g.strokeStyle = '#68719a'; g.lineWidth = 12; g.beginPath(); g.moveTo(52, S.h - 26); g.lineTo(52, mid + 30); g.stroke();
+        g.strokeStyle = '#68707e'; g.lineWidth = 12; g.beginPath(); g.moveTo(52, S.h - 26); g.lineTo(52, mid + 30); g.stroke();
         g.beginPath(); g.moveTo(30 - sh, 34); g.lineTo(30, mid + 4); g.quadraticCurveTo(30, mid + 30, 52, mid + 30); g.quadraticCurveTo(74, mid + 30, 74, mid + 4); g.lineTo(74 + sh, 34); g.stroke();
-        for (let i = 0; i <= 10; i++) seg(g, x0 + w * i / 10, 18, x0 + w * i / 10, S.h - 36, '#d5dfee', 1);
+        for (let i = 0; i <= 10; i++) seg(g, x0 + w * i / 10, 18, x0 + w * i / 10, S.h - 36, '#e2e1dc', 1);
         seg(g, x0, mid, x0 + w, mid, GREY, 2);
         g.strokeStyle = RED; g.lineWidth = 5; g.beginPath();
         for (let x = 0; x <= w; x += 2) g.lineTo(x0 + x, mid - A * Math.sin(x / w * f / 100 * 2 * Math.PI - ph));

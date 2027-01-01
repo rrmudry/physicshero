@@ -36,7 +36,6 @@ button:disabled { cursor: not-allowed; }
 sub { font-size: .7em; line-height: 0; }
 .big, .btn, h1, h2 { font-family: "Dela Gothic One", "Arial Black", system-ui, sans-serif; font-weight: 400; }
 
-/* menu */
 #menu { position: fixed; left: clamp(20px, 5vw, 76px); top: 50%; transform: translateY(-50%); width: min(27rem, calc(100vw - 40px)); transition: transform .5s cubic-bezier(.6,0,.2,1), visibility .5s; }
 body:not([data-screen=menu]) #menu { transform: translate(-130%, -50%); visibility: hidden; }
 h1 { margin: 0; line-height: .98; font-size: clamp(48px, min(7.6vw, 14vh), 104px); letter-spacing: -.03em; color: var(--paper); }
@@ -48,7 +47,6 @@ h1 span { display: block; width: max-content; } h1 .a { text-shadow: .055em .055
 .plain { margin-top: .9rem; padding: .5rem 1rem; background: var(--ink); color: #fff; } .plain.wide { width: 100%; } .plain:hover { background: #3a2c62; }
 .small { margin: .8rem 0 0; padding: .4rem .8rem; width: max-content; max-width: 100%; border-radius: .5rem; background: var(--paper); color: var(--ink); font-size: .95rem; }
 
-/* lab frame */
 body[data-screen=menu] #top, body[data-screen=menu] #lab { opacity: 0; visibility: hidden; }
 #top { position: fixed; z-index: 5; left: 0; right: 0; top: 0; height: var(--top); display: flex; align-items: center; gap: .6rem; padding: 0 .8rem; background: color-mix(in srgb, var(--panel) 97%, transparent); color: var(--on); }
 .tool { background: #3a2f5c; color: #fff; padding: 0 .75rem; font-size: .95rem; min-height: 2.4rem; white-space: nowrap; } .tool:hover { background: #54467f; }
@@ -65,14 +63,12 @@ body[data-screen=menu] #top, body[data-screen=menu] #lab { opacity: 0; visibilit
 #fig { position: fixed; left: .7rem; top: calc(var(--top) + 5.3rem); width: 23rem; background: var(--card); border-radius: .8rem; padding: .4rem .5rem; } #fig svg { display: block; width: 100%; }
 #board { position: fixed; left: .7rem; right: calc(var(--side) + 1.4rem); top: calc(var(--top) + .7rem); bottom: calc(var(--dock) + 1.4rem); background: var(--card); border-radius: .9rem; padding: .3rem .6rem; } #board svg { width: 100%; height: 100%; cursor: crosshair; }
 
-/* controls */
 #ctl .hint { background: #3a2f5c; margin: 0; font-size: 1.1rem; } #ctl .more { color: var(--gold); }
 .row { display: flex; align-items: center; gap: .7rem; } .row > label { width: 5.6rem; font-weight: 700; line-height: 1.15; } .row input[type=range] { flex: 1; min-width: 0; accent-color: var(--gold); height: 1.8rem; } .row output { min-width: 4.3rem; font-size: 1.25rem; font-weight: 900; text-align: right; font-variant-numeric: tabular-nums; } .lock { font-size: .92rem; font-weight: 700; color: #ded5f3; }
 #btnGo { width: 100%; background: var(--x); color: #fff; font-family: "Dela Gothic One", "Arial Black", sans-serif; font-weight: 400; font-size: 1.2rem; min-height: 2.9rem; } #btnGo:hover:not(:disabled) { background: #e2203a; } #btnGo:disabled { background: #54496f; color: #ece6fa; }
 .two { display: flex; gap: .5rem; } .two button { flex: 1; } .two .alt { background: #54467f; color: #fff; }
 #table table { width: 100%; border-collapse: collapse; table-layout: fixed; font-variant-numeric: tabular-nums; } #table th, #table td { border: 1.5px solid var(--line); text-align: center; padding: .3rem .1rem; font-weight: 700; height: 2.15rem; } #table th:first-child { width: 7.4rem; text-align: left; padding-left: .5rem; font-size: .92rem; } #table .now { background: var(--gold); color: var(--ink); } caption { font-weight: 900; text-align: left; padding: 0 0 .2rem .2rem; font-size: .95rem; }
 
-/* task card */
 .count { display: flex; align-items: center; justify-content: space-between; gap: .5rem; font-size: .9rem; font-weight: 700; } .count button { background: var(--soft); min-height: 2rem; padding: 0 .7rem; font-size: .9rem; } .count select { max-width: 9rem; min-height: 2rem; border-radius: .4rem; border: 1.5px solid var(--line); background: var(--field); }
 #task h2 { margin: .4rem 0 .35rem; font-size: 1.32rem; line-height: 1.18; text-wrap: balance; } #task p { margin: 0 0 .45rem; } .say { font-size: 1.14rem; }
 .formula { display: block; background: var(--soft); border-radius: .6rem; padding: .45rem .8rem; margin: 0 0 .65rem; font-size: 1.22rem; font-weight: 900; white-space: nowrap; }
@@ -84,16 +80,13 @@ body[data-screen=menu] #top, body[data-screen=menu] #lab { opacity: 0; visibilit
 #calc { background: var(--card); border-radius: .9rem; padding: .5rem; position: fixed; right: calc(var(--side) + 1.4rem); top: calc(var(--top) + .7rem); bottom: calc(var(--dock) + 1.4rem); width: var(--calc); display: flex; flex-direction: column; gap: .4rem; } #calcHost { flex: 1; min-height: 0; } .calcing :is(#hud, #board) { right: calc(var(--side) + var(--calc) + 2.1rem); } #calcMsg { margin: 0; color: var(--bad); font-weight: 700; font-size: .95rem; } #btnUse { background: var(--teal); color: #fff; } #btnUse:hover { filter: brightness(1.1); }
 .read { display: grid; grid-template-columns: 1fr 1fr; gap: .4rem .8rem; margin-bottom: .5rem; } .read div { background: var(--soft); border-radius: .5rem; padding: .25rem .7rem; } .read span { display: block; font-size: .88rem; font-weight: 700; } .read b { font-size: 1.25rem; font-weight: 900; font-variant-numeric: tabular-nums; } .chart svg { display: block; width: 100%; }
 
-/* graphs */
 .grid line { stroke: var(--grid); stroke-width: 1.4; } .grid .minor { stroke-width: .6; } .axis { stroke: var(--text); stroke-width: 3; } svg text { fill: var(--text); font-family: inherit; } .num { font-size: 17px; font-weight: 700; } .ax { font-size: 18px; font-weight: 900; } #fig .num, .chart .num { font-size: 13px; } #fig .ax, .chart .ax { font-size: 14px; }
 .hair { stroke: var(--x); stroke-width: 1.5; stroke-dasharray: 6 5; pointer-events: none; } .pt { fill: var(--x); stroke: var(--card); stroke-width: 2.5; } .pt.on { fill: var(--gold); stroke: var(--text); } .ptn { font-size: 18px; font-weight: 900; paint-order: stroke; stroke: var(--card); stroke-width: 5px; pointer-events: none; } .fit { stroke: var(--teal); stroke-width: 4; } .star { fill: var(--gold); stroke: var(--text); stroke-width: 2.5; } .area { fill: #ee3346; opacity: .22; } .ln { fill: none; stroke-width: 4; stroke-linejoin: round; } .ln.f { stroke: var(--x); } .ln.v { stroke: var(--teal); } html.theme-dark .ln.f { stroke: #ff7d8c; } html.theme-dark .ln.v, html.theme-dark .fit { stroke: #5fe6da; } html.theme-dark .pt { fill: #ff7d8c; }
 
 #about { max-width: 34rem; border: 0; border-radius: .9rem; background: var(--card); color: var(--text); padding: 1.3rem 1.5rem; } #about::backdrop { background: rgb(14 9 32 / .6); } #about h2 { margin: 0 0 .6rem; font-size: 1.4rem; } #about form { margin-top: 1rem; }
 
-/* short Chromebook windows */
 @media (max-height: 700px) and (min-width: 901px) { html:not(.projector) { font-size: 14.6px; } html:not(.projector) #calc { padding: .35rem; gap: .25rem; } html:not(.projector) #btnUse { min-height: 2.2rem; } html:not(.projector) #calcMsg { line-height: 1.2; } html:not(.projector) #task p { margin-bottom: .3rem; } html:not(.projector) .say { font-size: 1.06rem; line-height: 1.3; } html:not(.projector) :is(.formula, .ans) { margin-bottom: .35rem; } html:not(.projector) .note { padding-block: .35rem; margin-bottom: .3rem; } }
 @media (max-width: 1200px) and (min-width: 901px) { html:not(.projector) { font-size: 14px; } #parts button { padding: .1rem .5rem .3rem; } }
-/* phones and tall tablets: picture on top, then the task, then the controls */
 @media (max-width: 900px) {
   body[data-screen=lab], body[data-screen=lab] #lab { overflow: visible; } html:has(body[data-screen=lab]) { overflow: auto; } body[data-screen=lab] { height: auto; overflow: visible; }
   #stage { height: 100vh; } #top { height: auto; flex-wrap: wrap; padding: .4rem; } #parts { order: 3; width: 100%; overflow-x: auto; } #lab { position: relative; padding: 46vh .6rem 1rem; display: flex; flex-direction: column; gap: .6rem; margin-top: 5.6rem; }
@@ -105,7 +98,6 @@ body[data-screen=menu] #top, body[data-screen=menu] #lab { opacity: 0; visibilit
 .lock2 { line-height: 1.5; padding: 0 .5rem; } .freebtns { width: 100%; display: grid; gap: .5rem; } .freebtns label { font-weight: 700; } .freebtns input { width: 1.2rem; height: 1.2rem; accent-color: var(--x); vertical-align: -.2rem; }
 #hud2::before { content: ''; position: fixed; left: 0; right: calc(var(--side) + 1.4rem); margin-top: -10px; height: 4px; background: var(--ink); }
 
-/* castle crash */
 .pads { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: .4rem; } .pads button { background: #54467f; color: #fff; line-height: 1.1; padding: .3rem .2rem; font-size: .98rem; } .pads button:hover:not(:disabled) { background: #6a5a9c; } .pads [aria-pressed=true] { background: var(--gold) !important; color: var(--ink); } .mats { grid-template-columns: repeat(6, auto); } .mats button { padding: .3rem .1rem; font-size: .95rem; } .freebtns .two { display: grid; grid-template-columns: 1fr 1fr; gap: .5rem; } .freebtns .two .alt { font-family: "Dela Gothic One", "Arial Black", sans-serif; font-weight: 400; font-size: 1.2rem; } .freebtns #btnGo:disabled + .alt { background: var(--x); } @media (max-width: 640px) { .mats { grid-template-columns: repeat(3, 1fr); } } .pads small { display: block; font-size: .8rem; font-weight: 500; } .pads button:disabled { opacity: .85; }
 .ins.slow { background: var(--ink); color: #fff; } .ins.slow b { font-size: 1.15rem; line-height: 1.45; } .lock.loud { font-size: 1.15rem; color: #fff; }
 #fig { width: 21rem; pointer-events: none; } #table th small { display: block; font-size: .8rem; font-weight: 500; line-height: 1; } #table th { line-height: 1.05; } #table .tall :is(th, td) { height: 1.7rem; padding-block: .1rem; }
@@ -113,13 +105,86 @@ body[data-screen=menu] #top, body[data-screen=menu] #lab { opacity: 0; visibilit
 @media (max-width: 900px) { #hud { top: 9.7rem; } #lab { margin-top: 6.6rem; } #fig { width: 100%; } }
 .freebtns p { margin: 0; font-size: .95rem; line-height: 1.25; } .freebtns .alt { background: #54467f; color: #fff; } #task .note .chart { margin: .4rem 0; background: var(--card); color: var(--text); border-radius: .5rem; padding: .3rem; }
 
-/* replay buttons, over the picture */
 #replay { position: fixed; z-index: 2; left: .7rem; bottom: calc(var(--dock) + 1.4rem); display: flex; gap: .45rem; } #replay button { background: var(--ink); color: #fff; padding: 0 1rem; } #replay button:first-child { background: var(--gold); color: var(--ink); } #replay button:hover { filter: brightness(1.12); }
 @media (max-width: 900px) { #replay { position: absolute; left: .6rem; bottom: auto; top: calc(46vh - 3rem); } }
+
+.login-gate { position: fixed; inset: 0; z-index: 40; display: grid; place-items: center; padding: 1rem; background: rgba(14, 9, 32, .72); backdrop-filter: blur(8px); }
+.gate-card { width: min(29rem, 100%); background: var(--card); color: var(--text); border: 4px solid var(--ink); border-radius: 1.2rem; padding: 1.5rem 1.6rem; text-align: center; box-shadow: 0 18px 40px rgba(0, 0, 0, .35); }
+.gate-icon { font-size: 2.4rem; line-height: 1; margin-bottom: .35rem; }
+.gate-title { margin: 0; font-size: 1.85rem; line-height: 1.05; color: var(--text); text-shadow: none; }
+.gate-sub { margin: .35rem 0 .8rem; font-weight: 900; font-size: .95rem; color: var(--teal); }
+.gate-text { margin: 0 0 .85rem; font-size: .95rem; }
+.gate-grading { text-align: left; font-size: .85rem; background: var(--soft); border-radius: .7rem; padding: .6rem .8rem; margin-bottom: 1rem; display: grid; gap: .25rem; }
+.btn-google { display: inline-flex; align-items: center; justify-content: center; gap: .6rem; width: 100%; background: #fff; color: #1f2937; border: 2px solid #cbd5e1; padding: .7rem 1rem; font-size: 1rem; border-radius: .65rem; }
+.btn-google:hover:not(:disabled) { background: #f8fafc; border-color: #94a3b8; }
+.gate-guest { margin-top: .7rem; }
+.btn-guest { background: none; color: var(--text); text-decoration: underline; font-size: .9rem; min-height: 2rem; }
+.gate-guest-note { margin: .15rem 0 0; font-size: .8rem; opacity: .8; }
+.gate-status { margin: .6rem 0 0; font-size: .88rem; font-weight: 700; color: var(--teal); }
+.gate-error { margin: .6rem 0 0; font-size: .88rem; font-weight: 700; color: var(--bad); background: var(--badbg); padding: .45rem .6rem; border-radius: .5rem; }
+.gate-ngss { margin-top: .7rem; }
+
+.score-pill { background: var(--gold); color: var(--ink); font-weight: 900; font-size: .82rem; padding: .2rem .55rem; border-radius: 999px; white-space: nowrap; }
+.save-indicator { font-size: .78rem; font-weight: 700; padding: .2rem .45rem; border-radius: .4rem; white-space: nowrap; }
+.save-ok { color: #a5f0c0; }
+.save-busy { color: var(--gold); }
+.save-err { color: #ffc2c2; background: #55172b; }
+.save-guest { color: #e4def2; opacity: .85; }
+.user-chip { display: inline-flex; align-items: center; gap: .35rem; font-size: .8rem; background: #2c224a; padding: .2rem .45rem; border-radius: .5rem; white-space: nowrap; }
+.user-track { opacity: .78; font-size: .74rem; }
+.tool-mini { min-height: 1.7rem; padding: 0 .45rem; font-size: .75rem; background: #4a3d73; color: #fff; border-radius: .35rem; }
+
+.quiz-list { display: grid; gap: .45rem; margin: .7rem 0; }
+.quiz-row { padding: .5rem .65rem; border-radius: .55rem; border: 2px solid var(--line); font-size: .9rem; }
+.quiz-row.ok { background: var(--goodbg); border-color: var(--good); }
+.quiz-row.bad { background: var(--badbg); border-color: var(--bad); }
+.quiz-row small { display: block; opacity: .9; margin-top: .15rem; }
+.quiz-ctx { background: var(--soft); padding: .55rem .7rem; border-radius: .55rem; margin: .5rem 0; }
+.cert-box { margin: .8rem 0; padding: .7rem .8rem; border-radius: .65rem; border: 2px solid var(--line); font-size: .9rem; display: grid; gap: .45rem; }
+.cert-ready { background: var(--goodbg); border-color: var(--good); }
+.cert-wait { background: var(--soft); }
+.voice-wrap { display: inline-flex; align-items: center; gap: .35rem; font-size: .88rem; font-weight: 700; color: #fff; background: #3a2f5c; padding: 0 .5rem 0 .65rem; min-height: 2.4rem; border-radius: .6rem; white-space: nowrap; }
+.voice-wrap select { background: #261e40; color: #fff; border: 1px solid #6b5ea0; border-radius: .35rem; padding: .15rem .3rem; font-weight: 700; font-size: .84rem; cursor: pointer; }
+.rr-line { stroke: var(--x); stroke-width: 3; stroke-dasharray: 8 6; }
+.rr-lbl { fill: var(--x); font: 900 18px "Zen Kaku Gothic New", system-ui, sans-serif; paint-order: stroke fill; stroke: var(--card); stroke-width: 5px; }
+.bridge { display: grid; grid-template-columns: 1fr auto 1fr; align-items: stretch; gap: .4rem; margin: .5rem 0 .4rem; }
+.bridge-box { background: var(--field); border: 2px solid var(--good); border-radius: .55rem; padding: .35rem .3rem; text-align: center; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: .12rem; line-height: 1.15; }
+.bridge-tag { font-size: .72rem; font-weight: 800; text-transform: uppercase; letter-spacing: .02em; opacity: .75; }
+.bridge-box b { font-size: .95rem; color: var(--good); }
+.bridge-box small { font-size: .75rem; opacity: .82; }
+.bridge-num { font-size: 1.05rem; font-weight: 900; padding: .45rem 0; color: var(--text); }
+.bridge-eq { align-self: center; font-size: 1.45rem; font-weight: 900; color: var(--good); }
+.bridge-svg { width: 100%; max-width: 7.4rem; height: auto; display: block; }
+.b-ax { stroke: var(--text); stroke-width: 2; opacity: .6; }
+.b-ln { stroke: var(--teal); stroke-width: 3; }
+.b-step { stroke: var(--x); stroke-width: 2; stroke-dasharray: 4 3; }
+.b-tx { fill: var(--x); font: 900 10.5px "Zen Kaku Gothic New", system-ui, sans-serif; }
+.bridge-cap { margin: .35rem 0 0; font-size: .88rem; line-height: 1.3; }
+.pred-guide { stroke: #d97706; stroke-width: 2.5; stroke-dasharray: 7 5; }
+.pred-ring { fill: rgba(255, 194, 61, .28); stroke: #d97706; stroke-width: 3; transform-box: fill-box; transform-origin: center; animation: predPulse 1.8s ease-in-out infinite; }
+@media (prefers-reduced-motion: reduce) { .pred-ring { animation: none; } }
+@keyframes predPulse { 0%, 100% { transform: scale(1); opacity: .95; } 50% { transform: scale(1.25); opacity: .55; } }
+.pred-lbl { fill: var(--ink); font: 900 17px "Zen Kaku Gothic New", system-ui, sans-serif; paint-order: stroke fill; stroke: var(--gold); stroke-width: 6px; stroke-linejoin: round; }
+html.theme-dark .pred-lbl { fill: #1b1330; stroke: var(--gold); }
+.star { fill: var(--gold); stroke: var(--ink); stroke-width: 2.5; }
+.ref-chips { display: flex; flex-wrap: wrap; gap: .35rem; margin: .4rem 0 .45rem; }
+.ref-chip { background: var(--soft); border: 2px solid var(--teal); color: var(--text); border-radius: .5rem; padding: .22rem .5rem; font-size: .86rem; font-weight: 700; line-height: 1.2; }
+.ref-chip b { color: var(--teal); }
+#ctl .ref-chips { margin: 0; }
+#ctl .ref-chip { background: #2c224a; border-color: var(--gold); color: #fff; }
+#ctl .ref-chip b { color: var(--gold); }
+.cell-spot { background: #fff0b3 !important; color: #1b1330 !important; font-weight: 900 !important; box-shadow: inset 0 0 0 3px #d97706; position: relative; animation: cellPulse 1.8s ease-in-out infinite; }
+.cell-spot.ok { background: #bbf7d0 !important; color: #052e16 !important; box-shadow: inset 0 0 0 3px #0b6a3c; }
+html.theme-dark .cell-spot { background: #5c3d00 !important; color: #fff8e8 !important; box-shadow: inset 0 0 0 3px var(--gold); }
+html.theme-dark .cell-spot.ok { background: #0f4c2f !important; color: #dff5e3 !important; box-shadow: inset 0 0 0 3px #4ade80; }
+.spot-tag { display: inline-block; margin-left: .28rem; padding: .04rem .28rem; border-radius: .3rem; background: #d97706; color: #fff; font-size: .64rem; font-weight: 900; letter-spacing: .03em; vertical-align: middle; line-height: 1.25; }
+.cell-spot.ok .spot-tag { background: #0b6a3c; }
+@media (prefers-reduced-motion: reduce) { .cell-spot { animation: none; } }
+@keyframes cellPulse { 0%, 100% { filter: brightness(1); } 50% { filter: brightness(1.09); } }
+
 </style>
   <style>
 /* === castle-crash-lab/css/public.css === */
-/* Only the public page uses this file. */
 .home { display: inline-block; margin-bottom: .9rem; padding: .35rem .8rem; border-radius: .5rem; background: var(--ink); color: #fff; font-weight: 700; text-decoration: none; } .home:hover { background: #3a2c62; }
 #menu .big { margin-top: 0; }
 #pickPeriod { margin-top: 1.2rem; }
@@ -130,6 +195,7 @@ body[data-screen=menu] #top, body[data-screen=menu] #lab { opacity: 0; visibilit
 </head>
 <body data-screen="menu">
 <canvas id="stage" aria-hidden="true"></canvas>
+
 
 <section id="menu" aria-label="Start">
   <a class="home" href="../">PhysicsHero</a>
@@ -153,6 +219,7 @@ body[data-screen=menu] #top, body[data-screen=menu] #lab { opacity: 0; visibilit
   <div id="tools">
     <button type="button" id="btnAbout" class="tool" aria-expanded="false">The model</button>
     <button type="button" id="btnSound" class="tool">Sound</button>
+    <label class="voice-wrap">Voice <select id="voiceSel" aria-label="Instructor voice"><option value="andrew" translate="no">Andrew (EN)</option><option value="ava" translate="no">Ava (EN)</option><option value="jorge" translate="no">Jorge (ES)</option><option value="dalia" translate="no">Dalia (ES)</option><option value="farid" translate="no">Farid (FA)</option><option value="dilara" translate="no">Dilara (FA)</option><option value="off">Off</option></select></label>
     <button type="button" id="btn-theme-toggle" class="tool">Night</button>
     <button type="button" id="btn-projector-mode" class="tool">Projector</button>
   </div>
@@ -206,6 +273,7 @@ window.Site = {
   preview: false,
   anyPart: true,
   readTime: false,
+  graded: false,
   ideas: [
     'Find the thinnest straw that keeps the cart off the stone. Then find the thinnest planks. Which barrier is safer for the knight?',
     'Crash once with a stiff barrier and once with a soft one. Which number on the sensor card stays the same?',
@@ -248,7 +316,7 @@ window.Site = {
     return { m, v0, vf: v, T, J, p0: m * v0, pulse, peak: Math.max(...pulse.map(p => p[1])), deep, at };
   }
   const MATERIALS = [['planks', 6000], ['barrels', 3000], ['wool', 2000], ['straw', 1500], ['feathers', 1000]].map(([id, push]) => ({ id, push }));
-  const looksLike = push => MATERIALS.reduce((a, b) => (Math.abs(b.push - push) < Math.abs(a.push - push) ? b : a)).id;   // for a force the student sets
+  const looksLike = push => MATERIALS.reduce((a, b) => (Math.abs(b.push - push) < Math.abs(a.push - push) ? b : a)).id;
   const WALL_T = 0.05;
   function freeCrash({ m, v0, push, thick }) {
     if (m * v0 * v0 / 2 <= push * thick + 1e-9) return Object.assign(makeCrash({ m, v0, T: m * v0 / push }), { hitWall: false });
@@ -343,8 +411,11 @@ window.Site = {
     },
     slope(a, b) {
       const s = (b.y - a.y) / (b.x - a.x);
-      return { id: 'slope', sym: 'slope', unit: 'N·s', own: true, calc: true, target: s, rel: 0.01, needs: { routes: [[b.y, a.y, b.x, a.x]], from: 'both of your points' },
-        ask: 'Find the slope of your line from the two points you picked.', formula: 'slope = (F_2 − F_1) ÷ (x_2 − x_1)', hints: ['Rise over run. x is 1 ÷ Δt, from your table.', `In the calculator: (${fmt(b.y)} − ${fmt(a.y)}) ÷ (${fmt(b.x)} − ${fmt(a.x)})`],
+      return { id: 'slope', sym: 'slope', unit: 'N·s', own: true, calc: true, target: s, rel: 0.01, needs: { routes: [[b.y, a.y, b.x, a.x], [b.y - a.y, b.x - a.x]], from: 'both of your points (or the rise and the run)' },
+        ask: 'Find the slope of your line: <b>rise ÷ run</b> between the two points you picked. The slope equation gives the same thing.', formula: 'slope = rise ÷ run<br>slope = (F_2 − F_1) ÷ (x_2 − x_1)',
+        hints: ['Rise is how far UP between the two points. Run is how far ACROSS (x is 1 ÷ Δt from your table).', `In the calculator: ${fmt(b.y - a.y)} ÷ ${fmt(b.x - a.x)} (same as (${fmt(b.y)} − ${fmt(a.y)}) ÷ (${fmt(b.x)} − ${fmt(a.x)}))`],
+        okMsg: 'Rise divided by run and the slope equation give the <b>exact same answer</b>.',
+        right: `slope = ${fmt(b.y - a.y)} ÷ ${fmt(b.x - a.x)} = ${fmt(s)} N·s`,
         mistake: x => near(x, 1 / s, 0.02, 1e-5) ? ['slope_flip', 'That is run ÷ rise. Force goes on top.'] : near(x, b.y - a.y) ? ['slope_rise', 'That is only the rise. Now divide by the run.'] : near(x, -s) ? ['slope_order', 'Subtract in the same order on the top and the bottom.'] : null };
     }
   };
@@ -429,14 +500,202 @@ window.Site = {
     return Object.assign({}, last, { nums: [].concat(...used.map(u => u.nums)), fns: [].concat(...used.map(u => u.fns)) });
   }
 
+  function buildQuiz(tier) {
+    const items = [];
+    if (tier === 'conceptual') {
+      const m1 = pick([50, 60, 80]), v1 = pick([4, 5, 6]);
+      items.push({
+        id: 'c_mat_J', skill: 'impulse', type: 'calc', title: 'Gym landing mat',
+        context: `A <b>${m1} kg</b> gymnast drops onto a thick foam mat at <b>${v1} m/s</b> and comes to a stop.`,
+        ask: 'How much impulse does the foam mat need to stop the gymnast?', formula: 'impulse = m × v', sym: 'impulse', unit: 'N·s', target: m1 * v1, calc: true,
+        needs: { routes: [[m1, v1]], from: 'the mass and the speed' },
+        right: `impulse = ${m1} kg × ${v1} m/s = ${m1 * v1} N·s`,
+        explain: 'To stop an object, the impulse equals all the momentum it had before impact.'
+      });
+      const F2 = pick([800, 1200, 1600]);
+      items.push({
+        id: 'c_half_F', skill: 'time_force', type: 'calc', title: 'Thicker dock bumper',
+        context: `A boat hits a dock bumper and feels <b>${F2} N</b> of force. A new foam bumper takes <b>twice as long</b> to stop the same boat at the same speed.`,
+        ask: 'What force does the boat feel with the new bumper?', formula: 'twice the time = half the force', sym: 'F', unit: 'N', target: F2 / 2, calc: true,
+        needs: { routes: [[F2, 2]], from: 'the first force and 2' },
+        right: `F = ${F2} N ÷ 2 = ${F2 / 2} N`,
+        explain: 'For the same impulse, doubling the stopping time cuts the average force in half.'
+      });
+      items.push({
+        id: 'c_airbag_why', skill: 'same_impulse', type: 'choice', title: 'Why airbags save lives',
+        context: 'During a car crash, a driver’s body has to come to a stop with or without an airbag.',
+        ask: 'How does an airbag lower the force on the driver?',
+        options: [
+          ['time', 'It keeps the impulse the same and makes the stopping time longer.'],
+          ['impulse', 'It cuts the impulse needed to stop the driver in half.'],
+          ['mass', 'It reduces the mass of the driver during the crash.'],
+          ['bounce', 'It bounces the driver backward at higher speed.']
+        ],
+        answer: 'time',
+        explain: 'The driver loses the same momentum either way, so the impulse is unchanged. Stretching the stopping time reduces the force.'
+      });
+      const F4 = pick([400, 500, 600]), m4 = pick([20, 40, 50]);
+      items.push({
+        id: 'c_heavy_dock', skill: 'mass_force', type: 'calc', title: 'Twice the cargo',
+        context: `An empty cart feels <b>${F4} N</b> during a crash. A loaded cart with <b>twice the mass</b> hits at the same speed and stops in the same time.`,
+        ask: 'What force does the loaded cart feel?', formula: 'twice the momentum = twice the force', sym: 'F', unit: 'N', target: F4 * 2, calc: true,
+        needs: { routes: [[F4, 2]], from: 'the first force and 2' },
+        right: `F = 2 × ${F4} N = ${F4 * 2} N`,
+        explain: 'Twice the mass carries twice the momentum, so stopping in the same time requires twice the force.'
+      });
+      const m5 = pick([5, 10]), v5 = pick([4, 6, 8]);
+      items.push({
+        id: 'c_spiral_p', skill: 'spiral_momentum', type: 'calc', title: 'Before the crash',
+        context: `A <b>${m5} kg</b> rolling bumper cart moves at <b>${v5} m/s</b> before touching a cushion.`,
+        ask: 'What is the cart’s momentum before the crash? (From Rocket Cart Lab)', formula: 'p = m × v', sym: 'p', unit: 'kg·m/s', target: m5 * v5, calc: true,
+        needs: { routes: [[m5, v5]], from: 'the mass and the speed' },
+        right: `p = ${m5} kg × ${v5} m/s = ${m5 * v5} kg·m/s`,
+        explain: 'Momentum is mass multiplied by speed.'
+      });
+      return items;
+    }
+
+    if (tier === 'cp') {
+      const m1 = pick([60, 80, 100]), v1 = pick([4, 5, 6]), T1 = pick([0.2, 0.4, 0.5]), F1 = round((m1 * v1) / T1, 0);
+      items.push({
+        id: 'c_stunt_F', skill: 'find_F', type: 'calc', title: 'Stunt airbag force',
+        context: `A <b>${m1} kg</b> stunt performer hits an airbag at <b>${v1} m/s</b> and stops in <b>${T1} s</b>.`,
+        ask: 'Find the average stopping force from the airbag.', formula: 'F = (m × v) ÷ Δt', sym: 'F', unit: 'N', target: F1, calc: true,
+        needs: { routes: [[m1, v1, T1], [m1 * v1, T1]], from: 'the mass, speed, and stopping time' },
+        right: `F = (${m1} kg × ${v1} m/s) ÷ ${T1} s = ${fmt(F1, 0)} N`,
+        explain: 'Impulse F × Δt equals the momentum lost m × v, so divide by Δt.'
+      });
+      const m2 = pick([80, 100]), v2 = pick([5, 6]), lim2 = pick([1000, 1200]), tNeed = round((m2 * v2) / lim2, 2);
+      items.push({
+        id: 'c_need_t', skill: 'find_t', type: 'calc', title: 'Safe phone-case drop',
+        context: `A <b>${m2} kg</b> test crate drops at <b>${v2} m/s</b>. To protect its sensors, the force must stay at or below <b>${lim2} N</b>.`,
+        ask: 'What minimum stopping time keeps the force safe?', formula: 'Δt = (m × v) ÷ F', sym: 'Δt', unit: 's', target: tNeed, calc: true,
+        needs: { routes: [[m2, v2, lim2], [m2 * v2, lim2]], from: 'the mass, speed, and force limit' },
+        right: `Δt = (${m2} kg × ${v2} m/s) ÷ ${lim2} N = ${fmt(tNeed)} s`,
+        explain: 'Divide the momentum change by the maximum allowed force.'
+      });
+      const m3 = pick([40, 50]), v3 = pick([4, 5]), back3 = pick([2, 3]), T3 = pick([0.2, 0.5]), F3 = round((m3 * (v3 + back3)) / T3, 0);
+      items.push({
+        id: 'c_bounce_F', skill: 'bounce', type: 'calc', title: 'Dock bumper bounce',
+        context: `A <b>${m3} kg</b> test pod hits a rubber dock at <b>${v3} m/s</b> and bounces back at <b>${back3} m/s</b> in <b>${T3} s</b>.`,
+        ask: 'Find the size of the average force on the pod.', formula: 'F = m × (v_in + v_back) ÷ Δt', sym: 'F', unit: 'N', target: F3, calc: true,
+        needs: { routes: [[m3, v3, back3, T3], [m3, v3 + back3, T3]], from: 'the mass, both speeds, and the time' },
+        right: `F = ${m3} kg × (${v3} + ${back3}) m/s ÷ ${T3} s = ${fmt(F3, 0)} N`,
+        explain: 'A bounce reverses the motion, so the speeds add together for the total change.'
+      });
+      items.push({
+        id: 'c_phone_choice', skill: 'bounce_vs_stop', type: 'choice', title: 'Stick vs. bounce impact',
+        context: 'Two identical crates hit a wall at the same speed and take the exact same time Δt. Crate A crushes and stops. Crate B bounces straight back.',
+        ask: 'Which crate feels the larger average force?',
+        options: [
+          ['bounce', 'Crate B, because reversing direction causes a bigger change in momentum.'],
+          ['stop', 'Crate A, because stopping uses up all the momentum.'],
+          ['same', 'Both feel the same force because both hit with the same speed and time.'],
+          ['zero', 'Crate B feels zero force because it keeps moving.']
+        ],
+        answer: 'bounce',
+        explain: 'Same contact time means a bigger momentum change creates a bigger average force.'
+      });
+      const F5 = pick([600, 800, 1000]), T5 = pick([0.2, 0.25, 0.5]), m5 = pick([40, 50]);
+      items.push({
+        id: 'c_spiral_v', skill: 'spiral_v', type: 'calc', title: 'Crash reconstruction',
+        context: `A sensor records <b>${F5} N</b> for <b>${T5} s</b> while stopping a <b>${m5} kg</b> test sled.`,
+        ask: 'How fast was the sled moving before the crash?', formula: 'v = (F × Δt) ÷ m', sym: 'v', unit: 'm/s', target: round((F5 * T5) / m5), calc: true,
+        needs: { routes: [[F5, T5, m5], [F5 * T5, m5]], from: 'the force, time, and mass' },
+        right: `v = (${F5} N × ${T5} s) ÷ ${m5} kg = ${fmt((F5 * T5) / m5)} m/s`,
+        explain: 'Impulse F × Δt equals the starting momentum; divide by mass to recover speed.'
+      });
+      return items;
+    }
+
+    const m1 = pick([40, 50]), v1 = pick([5, 6]), back1 = pick([2, 3]), T1 = pick([0.2, 0.5]);
+    const F1 = round(-(m1 * (v1 + back1)) / T1, 0);
+    items.push({
+      id: 'c_hon_bounce', skill: 'signed_bounce', type: 'calc', title: 'Signed bounce force',
+      context: `A <b>${m1} kg</b> test sled moves in the positive direction at <b>+${v1} m/s</b>, hits a spring barrier for <b>${T1} s</b>, and rebounds at <b>−${back1} m/s</b>.`,
+      ask: 'Find the net force on the sled during the crash, with its sign.', formula: 'F_net = m × (v_f − v_0) ÷ Δt', sym: 'F_net', unit: 'N', target: F1, calc: true,
+      needs: { routes: [[m1, v1, back1, T1], [m1, v1 + back1, T1]], from: 'the mass, both velocities, and the time' },
+      right: `F_net = ${m1} kg × (−${back1} − ${v1}) m/s ÷ ${T1} s = ${fmt(F1, 0)} N`,
+      explain: 'Because the force pushes opposite the initial motion, the signed net force is negative.'
+    });
+    const m2 = pick([60, 80, 100]), v2 = pick([4, 6]), d2 = pick([0.5, 1, 1.5]);
+    const t2 = (2 * d2) / v2, F2 = round((m2 * v2) / t2, 0);
+    items.push({
+      id: 'c_hon_crush', skill: 'crush_dist', type: 'calc', title: 'Crumple-zone distance',
+      context: `A <b>${m2} kg</b> cart hits a barrier at <b>${v2} m/s</b> and stops steadily over a crush distance of <b>${d2} m</b>.`,
+      ask: 'Find the size of the steady stopping force.', formula: 'Δt = 2 × d ÷ v_0<br>F = m × v_0 ÷ Δt', sym: 'F', unit: 'N', target: F2, calc: true,
+      needs: { routes: [[m2, v2, d2], [m2 * v2, t2]], from: 'the mass, speed, and crush distance' },
+      right: `Δt = 2 × ${d2} ÷ ${v2} = ${fmt(t2)} s · F = ${fmt(F2, 0)} N`,
+      explain: 'At constant deceleration, average speed is half of v_0, so Δt = 2d ÷ v_0.'
+    });
+    const peak = pick([1000, 1600, 2000]), T3 = pick([0.2, 0.4, 0.5]), m3 = pick([20, 40, 50]);
+    const v03 = round((0.5 * peak * T3) / m3);
+    items.push({
+      id: 'c_hon_tri', skill: 'ft_area', type: 'calc', title: 'Triangular crash pulse',
+      context: `A force sensor logs a single triangle pulse peaking at <b>${peak} N</b> over <b>${T3} s</b> to stop a <b>${m3} kg</b> dummy cart.`,
+      ask: 'How fast was the cart moving before contact?', formula: 'm × v_0 = ½ × F_peak × Δt', sym: 'v_0', unit: 'm/s', target: v03, calc: true,
+      needs: { routes: [[peak, T3, m3], [0.5 * peak * T3, m3]], from: 'the peak force, stopping time, and mass' },
+      right: `v_0 = (0.5 × ${peak} N × ${T3} s) ÷ ${m3} kg = ${fmt(v03)} m/s`,
+      explain: 'The triangle area is the total impulse; divide by mass for initial speed.'
+    });
+    items.push({
+      id: 'c_hon_lin', skill: 'linearize', type: 'choice', title: 'Straightening the F vs. Δt curve',
+      context: 'A student crashes the same cart at the same speed into five barriers and graphs force F against 1 ÷ Δt, getting a straight line through the origin.',
+      ask: 'What physical quantity equals the slope of that line?',
+      options: [
+        ['dp', 'The size of the momentum change |Δp| (the impulse).'],
+        ['mass', 'The mass of the cart alone.'],
+        ['accel', 'The acceleration of gravity.'],
+        ['crush', 'The thickness of the barrier.']
+      ],
+      answer: 'dp',
+      explain: 'Since F = |Δp| × (1 ÷ Δt), plotting F on y and 1 ÷ Δt on x gives slope = |Δp|.'
+    });
+    const m5 = pick([50, 80, 100]), d5 = pick([0.4, 0.5, 1.0]), v5 = pick([4, 6]);
+    items.push({
+      id: 'c_hon_spiral', skill: 'spiral_we', type: 'calc', title: 'Work–Energy check',
+      context: `A <b>${m5} kg</b> test cart moving at <b>${v5} m/s</b> is stopped by a crumple zone in <b>${d5} m</b>.`,
+      ask: 'How much kinetic energy did the barrier remove as heat? (From Unit 3)', formula: 'KE = ½ × m × v²', sym: 'KE', unit: 'J', target: 0.5 * m5 * v5 * v5, calc: true,
+      needs: { routes: [[m5, v5]], from: 'the mass and the speed' },
+      right: `KE = 0.5 × ${m5} kg × (${v5} m/s)² = ${fmt(0.5 * m5 * v5 * v5, 0)} J`,
+      explain: 'Work done by the barrier equals the initial kinetic energy removed.'
+    });
+    return items;
+  }
+
+  function gradeQuiz(items, answers) {
+    const results = [], mistakes = [], skills = {};
+    let score = 0;
+    items.forEach((it, idx) => {
+      const a = answers[idx] || {};
+      let ok = false, got = '';
+      if (it.type === 'choice') {
+        ok = a.choice === it.answer;
+        const opt = it.options.find(o => o[0] === a.choice);
+        got = opt ? opt[1] : '(blank)';
+      } else {
+        const v = parseNum(a.value);
+        ok = v !== null && near(v, it.target, 0.005, 0.011);
+        got = v === null ? '(blank)' : `${fmt(v)} ${it.unit}`;
+      }
+      if (ok) score++; else mistakes.push(it.skill);
+      skills[it.skill] = ok;
+      results.push({ id: it.id, title: it.title, skill: it.skill, ok, got, right: it.type === 'choice' ? it.options.find(o => o[0] === it.answer)[1] : it.right, explain: it.explain });
+    });
+    const total = items.length || 1;
+    return { score, total, percent: Math.round((score / total) * 100), results, mistakes, skills };
+  }
+
   window.CC = { pick, round, near, fmt, neg, parseNum, makeCrash, freeCrash, MATERIALS, looksLike, WALL_T, BARRIERS, barrier, TESTS, LAST, RIGS, DUELS, CART_KG, BLOCK_KG, crash, newRig, rowOf, TRIALS, trialRule, sampleTable,
-    checkReading, xOf, graphSpec, checkPlot, Q, PAD, SETUP, newMission, runOf, checkSetup, missionQ, grade, workProblem, chainWork };
+    checkReading, xOf, graphSpec, checkPlot, Q, PAD, SETUP, newMission, runOf, checkSetup, missionQ, grade, workProblem, chainWork,
+    buildQuiz, gradeQuiz };
 })();
 
 // === castle-crash-lab/js/lesson.js ===
 (function () {
   const CC = window.CC, Q = CC.Q;
-  const PARTS = [{ id: 'first', name: 'First Crash' }, { id: 'test', name: 'Crash Tests' }, { id: 'graph', name: 'Graph It' }, { id: 'save', name: 'Save the Knight' }];
+  const GUIDED_PARTS = [{ id: 'first', name: 'First Crash' }, { id: 'test', name: 'Crash Tests' }, { id: 'graph', name: 'Graph It' }, { id: 'save', name: 'Save the Knight' }];
+  const PARTS = (window.Site && window.Site.graded) ? GUIDED_PARTS.concat([{ id: 'quiz', name: 'Mastery Check' }]) : GUIDED_PARTS;
   const TIERS = ['conceptual', 'cp', 'honors'];
   const duelRow = (s, id) => CC.rowOf(s.duel, id), P = s => s.rig.m * s.rig.v, find = (s, id) => s.table.find(r => r.b === id);
   const point = (s, n) => { const r = s.table[n - 1]; return { x: CC.xOf(s.tier, r), y: r.F }; };
@@ -467,7 +726,20 @@ window.Site = {
     honors: [
       { id: 'g_pick', kind: 'pick2', title: 'Pick two points' },
       ask('g_slope', 'Find the slope', 'graph', s => Q.slope(point(s, s.pts[0]), point(s, s.pts[1])), { line: true, pts: true }),
-      ask('g_p', 'What is the slope?', 'graph', s => Q.momentum(s.rig.m, s.rig.v, { okMsg: 'It matches your slope. F = Δp × (1 ÷ Δt), so <b>the slope is the size of the momentum change.</b>' }), { line: true, info: 'cart' }),
+      ask('g_p', 'What is the slope?', 'graph', s => {
+        const pVal = P(s);
+        const svg = `<svg class="bridge-svg" viewBox="0 0 116 66" aria-hidden="true">`
+          + `<line x1="16" y1="56" x2="108" y2="56" class="b-ax"/><line x1="16" y1="56" x2="16" y2="8" class="b-ax"/>`
+          + `<line x1="16" y1="56" x2="102" y2="12" class="b-ln"/>`
+          + `<polyline points="30,49 78,49 78,24" fill="none" class="b-step"/>`
+          + `<text x="54" y="63" class="b-tx">Δ(1/t)</text><text x="82" y="40" class="b-tx">ΔF</text></svg>`;
+        const okMsg = `<div class="bridge">`
+          + `<div class="bridge-box"><span class="bridge-tag">Your graph slope</span>${svg}<b>${CC.fmt(pVal)} N·s</b><small>F ÷ (1 ÷ Δt)</small></div>`
+          + `<span class="bridge-eq">=</span>`
+          + `<div class="bridge-box"><span class="bridge-tag">Your cart’s momentum</span><div class="bridge-num">${CC.fmt(s.rig.m)} × ${CC.fmt(s.rig.v)}</div><b>Δp = ${CC.fmt(pVal)} kg·m/s</b><small>momentum lost</small></div>`
+          + `</div><p class="bridge-cap">Since F = Δp × (1 ÷ Δt), the slope of force against <b>1 ÷ Δt</b> <b>is</b> the size of the momentum change.</p>`;
+        return Q.momentum(s.rig.m, s.rig.v, { okMsg });
+      }, { line: true, info: 'cart' }),
       ask('g_pred', 'A barrier you did not test', 'graph', s => Q.predictF(P(s)), { line: true }), test
     ]
   };
@@ -479,14 +751,42 @@ window.Site = {
   const pages = (part, tier) => part === 'first' ? FIRST : part === 'test' ? five('trial', 't', 'Trial') : part === 'graph' ? five('plot', 'g', 'Plot Trial').concat(AFTER[tier])
     : MISSIONS[tier].map((gen, i) => ({ id: `m${i + 1}`, kind: 'mission', gen, title: `Mission ${i + 1}` }));
 
+  const emptyQuiz = () => ({ best: 0, attempts: [], last: null, cur: null, lockUntil: 0 });
   function newState(period, tier) {
     const parts = {}; PARTS.forEach(p => { parts[p.id] = { i: 0, far: 0, done: false }; });
-    return { v: 1, period, tier, rig: CC.newRig(), duel: Object.assign({}, CC.pick(CC.DUELS)), table: [], pts: null, cur: 'first', parts, pg: {}, tries: {}, mistakes: {}, time: {} };
+    return { v: 1, period, tier, rig: CC.newRig(), duel: Object.assign({}, CC.pick(CC.DUELS)), table: [], pts: null, cur: 'first', parts, pg: {}, tries: {}, mistakes: {}, time: {}, quiz: emptyQuiz(), cert: null, savedAt: 0 };
   }
-  const progress = (st, id) => { const p = st.parts[id]; return p.done ? 1 : p.far / pages(id, st.tier).length; };
-  const valid = s => !!(s && s.v === 1 && TIERS.includes(s.tier) && s.rig && s.duel && Array.isArray(s.table) && s.parts && PARTS.every(p => s.parts[p.id]) && s.pg && s.tries && s.mistakes && s.time);
+  const progress = (st, id) => {
+    if (id === 'quiz') return st.quiz && st.quiz.best > 0 ? Math.min(1, st.quiz.best / 100) : 0;
+    const p = st.parts[id]; return p.done ? 1 : p.far / pages(id, st.tier).length;
+  };
+  function valid(s) {
+    if (!s || s.v !== 1 || !TIERS.includes(s.tier) || !s.rig || !s.duel || !Array.isArray(s.table) || !s.parts || !s.pg || !s.tries || !s.mistakes || !s.time) return false;
+    if (!GUIDED_PARTS.every(p => s.parts[p.id])) return false;
+    if (!s.parts.quiz) s.parts.quiz = { i: 0, far: 0, done: false };
+    if (!s.quiz) s.quiz = emptyQuiz();
+    return true;
+  }
+  function scoreState(st) {
+    const guidedPts = GUIDED_PARTS.reduce((sum, p) => sum + 1.5 * progress(st, p.id), 0);
+    const best = (st.quiz && st.quiz.best) || 0;
+    const quizPts = Math.round((best / 100) * 40) / 10;
+    const points = Math.min(10, Math.round((guidedPts + quizPts) * 10) / 10);
+    const triesList = Object.values(st.tries || {});
+    const firstTry = triesList.length ? Math.round((triesList.filter(t => t.first).length / triesList.length) * 100) : 0;
+    const minutes = Math.round(Object.values(st.time || {}).reduce((a, b) => a + b, 0) / 60 * 10) / 10;
+    const done = {}; PARTS.forEach(p => { done[p.id] = p.id === 'quiz' ? best >= 75 : !!st.parts[p.id].done; });
+    const prog = {}; PARTS.forEach(p => { prog[p.id] = Math.round(progress(st, p.id) * 100); });
+    return {
+      points, maxPoints: 10, percentage: Math.round((points / 10) * 100),
+      guidedPts: Math.round(guidedPts * 10) / 10, quizPts, quizBest: best,
+      quizHistory: (st.quiz && st.quiz.attempts) || [],
+      done, progress: prog, firstTry, minutes,
+      mistakes: st.mistakes || {}, cert: st.cert || null
+    };
+  }
 
-  window.Lesson = { PARTS, TIERS, pages, newState, progress, valid, point };
+  window.Lesson = { PARTS, GUIDED_PARTS, TIERS, pages, newState, progress, valid, scoreState, emptyQuiz, point };
 })();
 
 // === castle-crash-lab/js/audio.js ===
@@ -504,7 +804,7 @@ window.createYardAudio = function () {
   const FX = { tick: t => tone(880, t, .06, .06), good: t => [523, 659, 784].forEach((f, i) => tone(f, t + i * .07, .5, .1)), bad: t => tone(196, t, .3, .12, 'triangle', 147), win: t => [392, 523, 659, 784, 1047].forEach((f, i) => tone(f, t + i * .08, 1, .1)) };
   return {
     start, play(n) { if (ac && on && FX[n]) FX[n](ac.currentTime + .005); },
-    crash(a) { if (!ac || !on) return; const t = ac.currentTime + .005, k = Math.min(1, a / 120); noise(t, .35 + (1 - k) * .9, .12 + k * .5, 350 + k * 3200); tone(70 + k * 50, t, .5, .15 + k * .35, 'sine', 40); },   // a harder stop is louder and sharper
+    crash(a) { if (!ac || !on) return; const t = ac.currentTime + .005, k = Math.min(1, a / 120); noise(t, .35 + (1 - k) * .9, .12 + k * .5, 350 + k * 3200); tone(70 + k * 50, t, .5, .15 + k * .35, 'sine', 40); },
     roll(v) {
       if (!ac || !on) return;
       if (v > .1 && !roll) { const s = ac.createBufferSource(), f = ac.createBiquadFilter(), g = ac.createGain(); s.buffer = buf; s.loop = true; f.type = 'lowpass'; f.frequency.value = 240; g.gain.value = 0; s.connect(f).connect(g).connect(out); s.start(); roll = { s, g }; }
@@ -513,6 +813,195 @@ window.createYardAudio = function () {
     toggle() { on = !on; try { localStorage.setItem('rcl_sound', on ? 'on' : 'off'); } catch (e) { /* storage blocked */ } if (on) start(); else if (roll) { roll.s.stop(); roll = null; } return on; }, get on() { return on; }
   };
 };
+
+// === castle-crash-lab/js/voice.js ===
+(function () {
+  const KEY = 'lab_voice';
+  const SUPPORTED = ['en', 'es', 'fa'];
+  const VOICES_BY_LANG = {
+    en: { m: 'andrew', f: 'ava' },
+    es: { m: 'jorge', f: 'dalia' },
+    fa: { m: 'farid', f: 'dilara' }
+  };
+  const VOICE_INFO = {
+    andrew: { lang: 'en', g: 'm' },
+    ava: { lang: 'en', g: 'f' },
+    jorge: { lang: 'es', g: 'm' },
+    dalia: { lang: 'es', g: 'f' },
+    farid: { lang: 'fa', g: 'm' },
+    dilara: { lang: 'fa', g: 'f' }
+  };
+  const VALID = ['andrew', 'ava', 'jorge', 'dalia', 'farid', 'dilara', 'off'];
+
+  function detectPageLang() {
+    const root = document.documentElement;
+    if (!root) return 'en';
+    const lang = (root.getAttribute('lang') || '').trim().toLowerCase();
+    const translated = !!(root.classList && (root.classList.contains('translated-ltr') || root.classList.contains('translated-rtl')));
+    if (lang.startsWith('es')) return 'es';
+    if (lang.startsWith('fa')) return 'fa';
+    if (translated && lang && !lang.startsWith('en')) return lang;
+    return 'en';
+  }
+
+  let savedMode = 'andrew';
+  try {
+    const saved = localStorage.getItem(KEY);
+    if (VALID.includes(saved)) savedMode = saved;
+  } catch (e) { /* storage blocked */ }
+
+  let mode = savedMode;
+  let autoBaseMode = null;
+  let manualThisPage = false;
+  let pageLang = detectPageLang();
+  const listeners = [];
+
+  if (pageLang !== 'en' && SUPPORTED.includes(pageLang) && VOICE_INFO[mode] && VOICE_INFO[mode].lang !== pageLang) {
+    autoBaseMode = mode;
+    mode = VOICES_BY_LANG[pageLang][VOICE_INFO[mode].g];
+  }
+
+  let audio = null;
+  let unlocked = false;
+  let lastKey = '';
+  let lastId = '';
+  let pending = null;
+
+  function notify() {
+    for (let i = 0; i < listeners.length; i++) {
+      try { listeners[i](mode); } catch (e) {}
+    }
+  }
+
+  function isThirdLang() {
+    return !SUPPORTED.includes(pageLang) && !manualThisPage;
+  }
+
+  function defaultVoice() {
+    return (VOICES_BY_LANG[pageLang] || VOICES_BY_LANG.en).m;
+  }
+
+  function stop() {
+    pending = null;
+    if (audio) {
+      try { audio.pause(); audio.currentTime = 0; } catch (e) {}
+    }
+  }
+
+  function startPlayback(id, voiceOverride) {
+    const v = voiceOverride || (mode === 'off' ? defaultVoice() : mode);
+    if (!id) return false;
+    stop();
+    const src = `audio/voice/${v}/${id}.mp3`;
+    audio = new Audio(src);
+    audio.preload = 'auto';
+    const p = audio.play();
+    if (p && typeof p.catch === 'function') {
+      p.catch(() => {
+        pending = { id, voice: v };
+      });
+    }
+    return true;
+  }
+
+  function unlock() {
+    if (unlocked) return;
+    unlocked = true;
+    if (pending && mode !== 'off' && !isThirdLang()) {
+      const { id, voice } = pending;
+      pending = null;
+      startPlayback(id, voice);
+    }
+  }
+  addEventListener('pointerdown', unlock, { once: true, capture: true });
+  addEventListener('keydown', unlock, { once: true, capture: true });
+
+  function syncPageLang() {
+    const nextLang = detectPageLang();
+    if (nextLang === pageLang) return;
+    pageLang = nextLang;
+    if (nextLang === 'en') {
+      if (autoBaseMode && VALID.includes(autoBaseMode)) {
+        const wasPlaying = !!(audio && !audio.paused);
+        mode = autoBaseMode;
+        autoBaseMode = null;
+        notify();
+        if (lastId && unlocked && wasPlaying) startPlayback(lastId, mode);
+      }
+    } else if (SUPPORTED.includes(nextLang)) {
+      if (VOICE_INFO[mode]) {
+        if (!autoBaseMode) autoBaseMode = mode;
+        const mapped = VOICES_BY_LANG[nextLang][VOICE_INFO[mode].g];
+        if (mapped !== mode) {
+          mode = mapped;
+          manualThisPage = false;
+          notify();
+          if (lastId && unlocked) startPlayback(lastId, mode);
+        }
+      }
+    } else if (!manualThisPage) {
+      stop();
+    }
+  }
+
+  if (typeof MutationObserver === 'function' && document.documentElement) {
+    const observer = new MutationObserver(syncPageLang);
+    observer.observe(document.documentElement, { attributes: true, attributeFilter: ['lang', 'class'] });
+  }
+
+  function play(id, stepKey, force) {
+    if (!id) return false;
+    lastId = id;
+    if (!force && stepKey && stepKey === lastKey) return false;
+    lastKey = stepKey || id;
+    if (isThirdLang()) return false;
+    if (mode === 'off' && !force) return false;
+    if (!unlocked && !force) {
+      pending = { id, voice: mode };
+      return false;
+    }
+    return startPlayback(id, mode === 'off' ? defaultVoice() : mode);
+  }
+
+  function replay() {
+    if (!lastId || isThirdLang()) return false;
+    return startPlayback(lastId, mode === 'off' ? defaultVoice() : mode);
+  }
+
+  function set(next) {
+    if (!VALID.includes(next)) return mode;
+    mode = next;
+    savedMode = next;
+    manualThisPage = true;
+    autoBaseMode = null;
+    try { localStorage.setItem(KEY, mode); } catch (e) {}
+    notify();
+    if (mode === 'off') stop();
+    else if (lastId) startPlayback(lastId, mode);
+    return mode;
+  }
+
+  function onChange(fn) {
+    if (typeof fn !== 'function') return () => {};
+    listeners.push(fn);
+    return () => {
+      const idx = listeners.indexOf(fn);
+      if (idx !== -1) listeners.splice(idx, 1);
+    };
+  }
+
+  window.Voice = {
+    get: () => mode,
+    set,
+    play,
+    stop,
+    replay,
+    currentId: () => lastId,
+    onChange,
+    pageLang: () => pageLang,
+    isThirdLang
+  };
+})();
 
 // === castle-crash-lab/js/kit.js ===
 /* Castle Crash Lab — drawing kit: cel-shading materials, geometry helpers, the dragon and the wooden cart wheel.
@@ -621,7 +1110,7 @@ function toon(o = {}) {
 /* ---------- Geometry helpers ---------- */
 const M4 = (x = 0, y = 0, z = 0, rx = 0, ry = 0, rz = 0, sx = 1, sy = sx, sz = sx) =>
   new T.Matrix4().compose(new V3(x, y, z), new T.Quaternion().setFromEuler(new T.Euler(rx, ry, rz)), new V3(sx, sy, sz));
-function merge(parts) {                    // [geometry, colour, matrix, flat?] -> one coloured mesh
+function merge(parts) {
   const P = [], N = [], C = [], c = new T.Color();
   for (const [geo, color, mat, flat] of parts) {
     let g = geo.index ? geo.toNonIndexed() : geo.clone();
@@ -664,28 +1153,28 @@ function chunk(rings, n, outline, rng, color) {
 }
 
 /* ---------- The dragon ---------- */
-const HEAD = (() => {                       // faces +Z, body radius = 1
+const HEAD = (() => {
   const t = PAL.teal, f = PAL.fin, h = PAL.belly, p = [];
   p.push([ball(1.18, 3), t, M4(0, .25, .1, 0, 0, 0, 1, .86, 1.15)]);
-  p.push([ball(.84, 2), t, M4(0, .12, 1.35, 0, 0, 0, .95, .6, 1.35)]);        // muzzle
-  p.push([ball(.8, 2), h, M4(0, -.42, 1.05, .24, 0, 0, .86, .3, 1.45)]);      // jaw
+  p.push([ball(.84, 2), t, M4(0, .12, 1.35, 0, 0, 0, .95, .6, 1.35)]);
+  p.push([ball(.8, 2), h, M4(0, -.42, 1.05, .24, 0, 0, .86, .3, 1.45)]);
   p.push([ball(.62, 1), '#c22f45', M4(0, -.2, 1.25, .1, 0, 0, .9, .3, 1.5)]); // mouth
   for (const s of [-1, 1]) {
-    p.push([ball(.26, 1), t, M4(s * .4, .5, 2.2)]);                           // nostrils
-    p.push([ball(.42, 2), '#fff6b0', M4(s * .78, .68, .72)]);                 // eyes
+    p.push([ball(.26, 1), t, M4(s * .4, .5, 2.2)]);
+    p.push([ball(.42, 2), '#fff6b0', M4(s * .78, .68, .72)]);
     p.push([ball(.2, 1), '#221436', M4(s * .98, .74, 1.0, 0, 0, 0, .8, 1.35, .9)]);
     p.push([box(.75, .26, .8), PAL.tealDark, M4(s * .72, 1.08, .72, .28, 0, s * .32)]); // brows
-    p.push([cyl(.16, .3, 1.5, 7), h, M4(s * .66, 1.55, -.6, -.95, 0, -s * .28)]);       // horns
+    p.push([cyl(.16, .3, 1.5, 7), h, M4(s * .66, 1.55, -.6, -.95, 0, -s * .28)]);
     p.push([cone(.17, 1.5, 7), h, M4(s * .96, 2.45, -1.5, -.62, 0, -s * .1)]);
     p.push([cone(.14, .8, 6), h, M4(s * .95, 1.7, -1.25, .55, 0, -s * .6)]);
-    p.push([cone(.13, .5, 5), '#ffffff', M4(s * .42, -.3, 2.05, Math.PI)]);             // fangs
+    p.push([cone(.13, .5, 5), '#ffffff', M4(s * .42, -.3, 2.05, Math.PI)]);
     p.push([new T.TubeGeometry(new T.CatmullRomCurve3([new V3(s * .5, .2, 2.2), new V3(s * 1.5, .5, 2.5), new V3(s * 2.1, .1, 1.5), new V3(s * 2.6, .7, .3)]), 14, .085, 5), f]);
     for (let i = 0; i < 4; i++) p.push([cone(.34, 1.7, 5), f, M4(s * (.95 - i * .1), -.5 + i * .5, -.85, -1.75 - i * .1, 0, s * (.85 - i * .15))]);
   }
   p.push([cone(.4, 1.9, 5), f, M4(0, 1.15, -1.0, -1.35)]);
   return merge(p);
 })();
-function taper(pts, n = 26, m = 10) {                    // [x, y, z, radius] at each joint
+function taper(pts, n = 26, m = 10) {
   const at = new T.CatmullRomCurve3(pts.map(p => new V3(p[0], p[1], p[2])), false, 'centripetal'), P = [], N = [], idx = [], X = new V3(1, 0, 0);
   for (let i = 0; i <= n; i++) {
     const u = i / n * (pts.length - 1), k = Math.min(pts.length - 2, Math.floor(u)), c = at.getPoint(i / n), t = at.getTangent(i / n), rad = lerp(pts[k][3], pts[k + 1][3], smooth(0, 1, u - k));
@@ -697,12 +1186,12 @@ function taper(pts, n = 26, m = 10) {                    // [x, y, z, radius] at
 }
 function leg(muscle, joints, tuft) {
   const p = [[ball(1, 3), PAL.teal, muscle], [taper(joints), PAL.teal]], [x, y, z] = joints[joints.length - 1];
-  p.push([ball(.25, 2), PAL.teal, M4(x, y - .02, z + .08, .2, 0, 0, 1.05, .7, 1.25)]);                         // palm
-  for (const [dx, dz] of [[-.32, .55], [0, .68], [.32, .55], [.08, -.42]]) {                                   // three toes in front, one behind
+  p.push([ball(.25, 2), PAL.teal, M4(x, y - .02, z + .08, .2, 0, 0, 1.05, .7, 1.25)]);
+  for (const [dx, dz] of [[-.32, .55], [0, .68], [.32, .55], [.08, -.42]]) {
     p.push([taper([[x + dx * .3, y, z + dz * .2, .13], [x + dx * .75, y + .03, z + dz * .75, .12], [x + dx, y - .14, z + dz * 1.12, .1]], 8, 7), PAL.teal]);
     p.push([cone(.1, .42, 6), PAL.belly, M4(x + dx * 1.08, y - .3, z + dz * 1.27, dz > 0 ? 2.65 : -2.65)]);
   }
-  tuft.forEach(([ty, tz, len, rx]) => p.push([cone(.13, len, 5), PAL.fin, M4(joints[2][0], ty, tz, rx)]));      // fringe behind the joint
+  tuft.forEach(([ty, tz, len, rx]) => p.push([cone(.13, len, 5), PAL.fin, M4(joints[2][0], ty, tz, rx)]));
   return merge(p);
 }
 const FORELEG = leg(M4(.66, -.12, -.02, .35, 0, .12, .46, .8, .62), [[.72, -.2, .05, .5], [1.0, -.75, -.25, .4], [1.16, -1.3, -.6, .27], [1.14, -1.75, -.1, .22], [1.12, -2.1, .35, .17]],
@@ -767,7 +1256,7 @@ class Dragon {
       F[o + 3] = _p.x + up.x * ft + _t.x * lag; F[o + 4] = _p.y + up.y * ft + _t.y * lag; F[o + 5] = _p.z + up.z * ft + _t.z * lag;
       if (this.limbs) for (const m of this.limbs) if (Math.round(m.userData.at * segs) === i) {
         _m.makeBasis(_r, up, _t); m.quaternion.setFromRotationMatrix(_m);
-        m.rotateX((i < segs / 2 ? .25 : .5) + (CALM ? 0 : .13 * Math.sin(G.uTime.value * 1.7 + m.userData.i * 1.9)));   // legs trail in flight and paddle slowly
+        m.rotateX((i < segs / 2 ? .25 : .5) + (CALM ? 0 : .13 * Math.sin(G.uTime.value * 1.7 + m.userData.i * 1.9)));
         const k = r * 1.02; m.position.copy(_p); m.scale.set(k * m.userData.s, k, k);
       }
     }
@@ -778,7 +1267,7 @@ class Dragon {
 }
 
 
-const WHEEL_R = .34, LIFT = .1;   // LIFT raises everything above the wheels
+const WHEEL_R = .34, LIFT = .1;
 const WHEEL = (() => {
   const p = [[new T.TorusGeometry(WHEEL_R - .02, .02, 6, 36), '#3a3346', M4(0, 0, 0, 0, 0, 0, 1, 1, 2.6)]];
   for (let i = 0; i < 6; i++) p.push([new T.ExtrudeGeometry(new T.Shape().absarc(0, 0, WHEEL_R - .022, .008, TAU / 6 - .008, false).absarc(0, 0, WHEEL_R - .092, TAU / 6 - .008, .008, true), { depth: .085, bevelEnabled: false, curveSegments: 7 }), i % 2 ? '#b0703a' : '#9a5c2c', M4(0, 0, -.0425, 0, 0, i / 6 * TAU)]);
@@ -807,7 +1296,7 @@ window.Kit = { T, V3, TAU, clamp, lerp, smooth, seeded, CALM, PAL, THEMES, LIGHT
   const cross = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]], unit = a => scale(a, 1 / (len(a) || 1)), clamp = (x, a, b) => Math.min(b, Math.max(a, x));
   const mul = (a, b) => [a[3] * b[0] + a[0] * b[3] + a[1] * b[2] - a[2] * b[1], a[3] * b[1] - a[0] * b[2] + a[1] * b[3] + a[2] * b[0], a[3] * b[2] + a[0] * b[1] - a[1] * b[0] + a[2] * b[3], a[3] * b[3] - a[0] * b[0] - a[1] * b[1] - a[2] * b[2]];
   const inv = q => [-q[0], -q[1], -q[2], q[3]], turn = (q, v) => { const t = scale(cross(q, v), 2); return add(add(v, t, q[3]), cross(q, t)); }, back = (q, v) => turn(inv(q), v), norm = q => { const L = Math.hypot(q[0], q[1], q[2], q[3]); return [q[0] / L, q[1] / L, q[2] / L, q[3] / L]; };
-  function facing(y, z) {                                  // the rotation whose +y runs along a limb and whose +z is as close to z as it can be
+  function facing(y, z) {
     const Y = unit(y), X = unit(cross(Y, z)), Z = cross(X, Y), m = [X[0], Y[0], Z[0], X[1], Y[1], Z[1], X[2], Y[2], Z[2]], w = Math.sqrt(Math.max(0, 1 + m[0] + m[4] + m[8])) / 2;
     if (w > .1) return norm([(m[7] - m[5]) / 4 / w, (m[2] - m[6]) / 4 / w, (m[3] - m[1]) / 4 / w, w]);
     const i = m[0] > m[4] && m[0] > m[8] ? 0 : m[4] > m[8] ? 1 : 2, j = (i + 1) % 3, k = (i + 2) % 3, at = (r, c) => m[r * 3 + c], s = 2 * Math.sqrt(1 + at(i, i) - at(j, j) - at(k, k)), q = [0, 0, 0, 0];
@@ -846,11 +1335,11 @@ window.Kit = { T, V3, TAU, clamp, lerp, smooth, seeded, CALM, PAL, THEMES, LIGHT
     const run = o.run, full = o.full || 0, depth = o.depth || 0, load = o.blocks || 0, limp = !!o.limp, frames = [];
     const S = P.map(b => ({ x: b.x.slice(), q: b.q.slice(), v: [run.v0, 0, 0], w: [0, 0, 0], im: b.im, ii: b.ii, balls: b.balls.map(s => [...add(s, b.c, -1), s[3]]) })), cape = CAPE.map(c => ({ x: c.slice(), v: [run.v0, 0, 0] }));
     let n = 0, free = false, helmOn = true, asleep = false;
-    if (limp) { S[B.torso].w = [0, .5, 0]; S[B.upperR].w = [.8, 0, 0]; S[HEAD].w = [.4, .5, 0]; }   // a little sideways, so the fall is not flat
+    if (limp) { S[B.torso].w = [0, .5, 0]; S[B.upperR].w = [.8, 0, 0]; S[HEAD].w = [.4, .5, 0]; }
     const save = () => { const f = new Float32Array(SIZE); S.forEach((s, i) => { f.set(add(s.x, turn(s.q, P[i].c), -1), i * 7); f.set(s.q, i * 7 + 3); }); cape.forEach((c, i) => f.set(c.x, P.length * 7 + i * 3)); frames.push(f); };
     const spinBy = (s, r) => { const L = len(r); if (L > .4) r = scale(r, .4 / L); const d = mul([r[0], r[1], r[2], 0], s.q); s.q = norm([s.q[0] + d[0] / 2, s.q[1] + d[1] / 2, s.q[2] + d[2] / 2, s.q[3] + d[3] / 2]); };
-    const give = (s, r) => { const l = back(s.q, r); return turn(s.q, [l[0] * s.ii[0], l[1] * s.ii[1], l[2] * s.ii[2]]); };                      // inverse inertia × r
-    const ease = (s, r, d) => { const c = cross(r, d); return s.im + dot(c, give(s, c)); };                                                   // how easily a point moves along d
+    const give = (s, r) => { const l = back(s.q, r); return turn(s.q, [l[0] * s.ii[0], l[1] * s.ii[1], l[2] * s.ii[2]]); };
+    const ease = (s, r, d) => { const c = cross(r, d); return s.im + dot(c, give(s, c)); };
     function shift(a, ra, b, rb, c) { const L = len(c); if (L < 1e-9) return; const d = scale(c, 1 / L), p = scale(d, L / ((a ? ease(a, ra, d) : 0) + (b ? ease(b, rb, d) : 0))); if (b) { b.x = add(b.x, p, b.im); spinBy(b, give(b, cross(rb, p))); } if (a) { a.x = add(a.x, p, -a.im); spinBy(a, scale(give(a, cross(ra, p)), -1)); } }
     function twist(a, b, r) { const L = len(r); if (L < 1e-7) return; const d = scale(r, 1 / L), wa = a ? dot(d, give(a, d)) : 0, wb = dot(d, give(b, d)), k = L / (wa + wb); spinBy(b, scale(give(b, d), k)); if (a) spinBy(a, scale(give(a, d), -k)); }
     function limit(a, b, axis, d1, d2, lo, hi) { const g = Math.atan2(dot(cross(d1, d2), axis), dot(d1, d2)), want = clamp(g, lo, hi); if (g !== want) twist(a, b, scale(axis, want - g)); }
@@ -871,21 +1360,21 @@ window.Kit = { T, V3, TAU, clamp, lerp, smooth, seeded, CALM, PAL, THEMES, LIGHT
         if (load) list.push([cx - 1.06, cx - .54, DECK, DECK + .32 * Math.min(3, load), load > 3 ? -.49 : .05, .49, 1]); }
       return list;
     }
-    function meet(s, ball, box, was, drift) {              // push one sphere out of one box, with friction. Returns true if they touched.
+    function meet(s, ball, box, was, drift) {
       const r = turn(s.q, ball), c = add(s.x, r), R = ball[3]; if (c[0] < box[0] - R || c[0] > box[1] + R || c[1] < box[2] - R || c[1] > box[3] + R || c[2] < box[4] - R || c[2] > box[5] + R) return false;
       const e = [clamp(c[0], box[0], box[1]), clamp(c[1], box[2], box[3]), clamp(c[2], box[4], box[5])]; let d = add(c, e, -1), L = len(d), deep;
       if (L > 1e-6) { deep = R - L; if (deep <= 0) return false; d = scale(d, 1 / L); }
       else { const f = [c[0] - box[0], box[1] - c[0], c[1] - box[2], box[3] - c[1], c[2] - box[4], box[5] - c[2]], k = f.indexOf(Math.min(...f)); d = [0, 0, 0]; d[k >> 1] = k % 2 ? 1 : -1; deep = f[k] + R; }
       const old = add(add(add(was.x, turn(was.q, ball)), c, -1), [box[6] * drift, 0, 0]), by = clamp(dot(old, d) + 1e-4, 0, deep), rc = add(r, d, -R); shift(null, null, s, rc, scale(d, by));
-      const rest = Math.min(deep - by, .0007); if (rest > 0) { s.x = add(s.x, d, rest); was.x = add(was.x, d, rest); }                                                  // an overlap that was already there is eased out without adding speed
+      const rest = Math.min(deep - by, .0007); if (rest > 0) { s.x = add(s.x, d, rest); was.x = add(was.x, d, rest); }
       const now = add(s.x, turn(s.q, back(was.q, turn(was.q, ball)))), then = add(was.x, turn(was.q, ball)), slip = add(add(now, then, -1), [box[6] * drift, 0, 0], -1), along = add(slip, d, -dot(slip, d)), A = len(along);
       if (A > 1e-9) shift(null, null, s, rc, scale(along, -Math.min(1, .45 * by / A))); return true;
     }
     function step() {
       const t = (n + 1) * DT, now = run.at(t), was = run.at(n * DT), cx = now.x, drift = now.x - was.x, held = !limp || t < run.T, most = now.v < 0 || t > run.T ? run.deep : Math.max(0, now.x), front = NOSE + Math.min(most, depth), wall = NOSE + full, broke = clamp(most - depth, 0, .42);
-      if (!held && !free) { free = true; const up = Math.min(2.4, .36 * run.v0); for (const s of S) { s.v[1] += up; s.v[2] += 1.3; } }                                 // the belt lets go
+      if (!held && !free) { free = true; const up = Math.min(2.4, .36 * run.v0); for (const s of S) { s.v[1] += up; s.v[2] += 1.3; } }
       const calm = limp ? .3 + 14 * clamp((t - run.T - 1.3) / .6, 0, 1) : 0, prev = S.map(s => ({ x: s.x, q: s.q }));
-      if (limp) for (const j of joints) { const a = S[j.a], b = S[j.b], d = add(b.w, a.w, -1), k = 7 * DT, m = P[j.a].mass + P[j.b].mass; a.w = add(a.w, d, k * P[j.b].mass / m); b.w = add(b.w, d, -k * P[j.a].mass / m); }   // stiff straps at the joints
+      if (limp) for (const j of joints) { const a = S[j.a], b = S[j.b], d = add(b.w, a.w, -1), k = 7 * DT, m = P[j.a].mass + P[j.b].mass; a.w = add(a.w, d, k * P[j.b].mass / m); b.w = add(b.w, d, -k * P[j.a].mass / m); }
       S.forEach((s, i) => {
         if (i === HELM && helmOn) return; const h = limp ? 0 : P[i].hold;
         if (h) { let e = mul(P[i].q, inv(s.q)); if (e[3] < 0) e = scale(e, -1).concat(-e[3]); for (let c = 0; c < 3; c++) s.w[c] += (h * 2 * e[c] - .95 * Math.sqrt(h) * s.w[c]) * DT; } else { s.v[1] -= G * DT; const k = 1 - calm * DT; s.v = scale(s.v, calm > 1 ? k : 1); s.w = scale(s.w, k); }
@@ -906,12 +1395,12 @@ window.Kit = { T, V3, TAU, clamp, lerp, smooth, seeded, CALM, PAL, THEMES, LIGHT
       if (knock && helmOn) { helmOn = false; K.balls = BARE; const u = turn(K.q, [0, 1, 0]); H.v = add(scale(K.v, .3), [-1.1 + u[0], 2.6, 1.5 + u[2]]); H.w = [2, 1, 5]; }
       const T = S[B.torso]; cape.forEach(c => { c.p = c.x; const k = 1 - 3 * DT; c.v = [held ? c.v[0] + (now.v - c.v[0]) * 3 * DT : c.v[0] * k, c.v[1] * k - G * DT, c.v[2] * k]; c.x = add(c.x, c.v, DT); });
       for (let it = 0; it < 4; it++) { let up = add(T.x, turn(T.q, CLASP)); cape.forEach((c, i) => { const d = add(c.x, up, -1), L = len(d) || 1, s = (CAPE_L[i] - L) / L; if (i) { const u = cape[i - 1]; u.x = add(u.x, d, -s / 2); c.x = add(c.x, d, s / 2); } else c.x = add(c.x, d, s); up = c.x; });
-        for (let i = 1; i < cape.length; i++) { const c = cape[i], from = i > 1 ? cape[i - 2].x : add(T.x, turn(T.q, CLASP)), d = add(c.x, from, -1), L = len(d) || 1, least = .9 * (CAPE_L[i] + CAPE_L[i - 1]); if (L < least) c.x = add(c.x, d, (least - L) / L * .5); }   // cloth bends, but does not fold up small
+        for (let i = 1; i < cape.length; i++) { const c = cape[i], from = i > 1 ? cape[i - 2].x : add(T.x, turn(T.q, CLASP)), d = add(c.x, from, -1), L = len(d) || 1, least = .9 * (CAPE_L[i] + CAPE_L[i - 1]); if (L < least) c.x = add(c.x, d, (least - L) / L * .5); }
         for (const c of cape) { for (const m of [B.torso, B.thighL, B.thighR]) for (const ball of S[m].balls) { const g = add(c.x, add(S[m].x, turn(S[m].q, ball)), -1), L = len(g), R = ball[3] + .02; if (L < R && L > 1e-6) c.x = add(c.x, g, (R - L) / L); } c.x[0] = Math.min(c.x[0], wall - .13); if (full && c.x[1] < 1.62 && Math.abs(c.x[2]) < .96) c.x[0] = Math.min(c.x[0], front - .03); c.x[1] = Math.max(c.x[1], Math.abs(c.x[2]) < .74 ? .03 : -.39); } }
       cape.forEach(c => { c.v = scale(add(c.x, c.p, -1), HZ); const V = len(c.v); if (V > 9) c.v = scale(c.v, 9 / V); });
       asleep = t > run.T + 1.95 && run.vf === 0; if (++n % KEEP === 0) save();
     }
-    const advance = () => { for (let i = 0; i < KEEP; i++) step(); };   // one more frame. Work is also done ahead of time, before contact.
+    const advance = () => { for (let i = 0; i < KEEP; i++) step(); };
     let knock = false; save();
     const out = new Float64Array(SIZE), END = Math.min(run.T + 6, 12);
     return { limp, pose(t) {
@@ -946,11 +1435,11 @@ window.Kit = { T, V3, TAU, clamp, lerp, smooth, seeded, CALM, PAL, THEMES, LIGHT
   const SEAT = merge([[box(.5, .2, .62), RED, M4(-.06, .8, 0)], [box(.54, .07, .66), GOLD, M4(-.06, .71, 0)], [box(.08, .5, .6), '#8a4f26', M4(-.31, .92, 0, 0, 0, .1)], [box(.1, .07, .66), GOLD, M4(-.335, 1.17, 0, 0, 0, .1)]]);
 
   const TORSO = merge([
-    [new T.SphereGeometry(.28, 16, 12), STEEL, M4(.015, .4, 0, 0, 0, 0, .82, 1, 1)], [cyl(.235, .17, .3, 14), STEEL2, M4(0, .2, 0, 0, 0, 0, .86, 1, 1)],         // breastplate and waist
-    [cyl(.185, .3, .24, 14, 1), RED, M4(.02, .02, 0, 0, 0, 0, .95, 1, 1)], [cyl(.305, .31, .035, 14), GOLD, M4(.02, -.1, 0, 0, 0, 0, .95, 1, 1)],              // cloth skirt
-    [cyl(.195, .195, .07, 14), PAL.grip, M4(0, .13, 0, 0, 0, 0, .95, 1, 1.02)], [box(.05, .1, .12), GOLD, M4(.19, .13, 0)],                                    // belt and buckle
-    [new T.SphereGeometry(.286, 12, 12, Math.PI - .42, .84, .5, 1.75), RED, M4(.02, .4, 0, 0, 0, 0, .84, 1, 1)],                                              // red panel down the front
-    [box(.03, .2, .05), GOLD, M4(.26, .42, 0)], [box(.03, .05, .17), GOLD, M4(.262, .46, 0)],                                                                  // gold cross
+    [new T.SphereGeometry(.28, 16, 12), STEEL, M4(.015, .4, 0, 0, 0, 0, .82, 1, 1)], [cyl(.235, .17, .3, 14), STEEL2, M4(0, .2, 0, 0, 0, 0, .86, 1, 1)],
+    [cyl(.185, .3, .24, 14, 1), RED, M4(.02, .02, 0, 0, 0, 0, .95, 1, 1)], [cyl(.305, .31, .035, 14), GOLD, M4(.02, -.1, 0, 0, 0, 0, .95, 1, 1)],
+    [cyl(.195, .195, .07, 14), PAL.grip, M4(0, .13, 0, 0, 0, 0, .95, 1, 1.02)], [box(.05, .1, .12), GOLD, M4(.19, .13, 0)],
+    [new T.SphereGeometry(.286, 12, 12, Math.PI - .42, .84, .5, 1.75), RED, M4(.02, .4, 0, 0, 0, 0, .84, 1, 1)],
+    [box(.03, .2, .05), GOLD, M4(.26, .42, 0)], [box(.03, .05, .17), GOLD, M4(.262, .46, 0)],
     [cyl(.12, .17, .12, 12), MAIL, M4(0, .63, 0)], [ring(.155, .03), GOLD, M4(0, .6, 0, H)]]);
   const targets = (rad, x, y, skin) => [-1, 1].flatMap(s => {
     const decal = (r0, r1, from, turn) => { const g = new T.RingGeometry(r0, r1, Math.ceil(turn * 6), r0 ? 1 : 5, from, turn), p = g.attributes.position; for (let i = 0; i < p.count; i++) { const px = x + s * p.getX(i), py = y + p.getY(i); p.setXYZ(i, px, py, s * (skin(px, py) + .004)); } g.computeVertexNormals(); return g; };
@@ -961,7 +1450,7 @@ window.Kit = { T, V3, TAU, clamp, lerp, smooth, seeded, CALM, PAL, THEMES, LIGHT
     ...[0, 1, 2, 3, 4].map(i => [cone(.028, .2, 5), STRAW, M4(-.02 + (i % 2) * .05, .23, -.08 + i * .04, (i - 2) * .28, 0, (i % 2) * .4 - .2)])]);
   const crest = [...Array(9).keys()].map(i => { const a = .5 - i * .29; return [new T.SphereGeometry(.105, 8, 6), i % 2 ? RED2 : RED, M4(Math.sin(a) * .3 - .02, .1 + Math.cos(a) * .27, 0, 0, 0, -a, .75, 1.25 - Math.abs(i - 3.5) * .06, .55)]; });
   const HELM = merge([[cyl(.225, .245, .24, 16), STEEL, M4(0, -.07, 0)], [dome(.225), STEEL, M4(0, .05, 0)], [cyl(.255, .275, .06, 16), GOLD, M4(0, -.2, 0)],
-    [new T.SphereGeometry(.24, 16, 8, Math.PI - 1.15, 2.3, .95, 1.15), STEEL2, M4(.018, 0, 0)], [new T.CylinderGeometry(.258, .258, .05, 16, 1, true, H - 1, 2), INK, M4(.012, .045, 0)],     // visor and eye slit
+    [new T.SphereGeometry(.24, 16, 8, Math.PI - 1.15, 2.3, .95, 1.15), STEEL2, M4(.018, 0, 0)], [new T.CylinderGeometry(.258, .258, .05, 16, 1, true, H - 1, 2), INK, M4(.012, .045, 0)],
     [box(.05, .3, .045), GOLD, M4(.245, -.03, 0)], ...[-1, 1].flatMap(s => [0, 1, 2].map(i => [box(.03, .022, .05), INK, M4(.225 - i * .012, -.07 - i * .045, s * .1)])), ...targets(.1, -.03, .0, helmSkin),
     [new T.TorusGeometry(.235, .025, 6, 16, Math.PI * .8), GOLD, M4(0, .04, 0, 0, 0, .35)], ...crest]);
   const UPPER = L => merge([[cyl(.066, .078, L, 10), MAIL, M4(0, L / 2, 0)], [cyl(.088, .098, L * .5, 10), STEEL2, M4(0, L * .56, 0)], [dome(.17, 1.75), STEEL, M4(0, .03, 0, Math.PI, 0, 0, 1, 1, .95)], [ring(.158, .022), GOLD, M4(0, .06, 0, H)], [ball(.095, 1), GOLD, M4(0, L, 0)]]);
@@ -1027,7 +1516,7 @@ const PADS = {
   straw: { w: .8, sq: .2, bits: 'straw', g: pile(2, 3, 1.7, (z, y, i) => [[box(.97, .54, .92), i % 2 ? '#f0c04e' : '#e3ae3d', M4(0, y, z)], ...[-.24, .24].map(x => [box(.05, .56, .94), '#a8662f', M4(x, y, z)])]) },
   feathers: { w: .8, sq: .2, bits: 'feather', flip: true, g: pile(2, 4, 1.7, (z, y, i) => { const c = [['#ffffff', '#d3c8dc'], ['#ffc9d6', '#e88fa6'], ['#bfe6f5', '#86bdd6']][(i * 2) % 3], m = M4((i % 2) * .02, y, z, 0, (i % 3 - 1) * .05); return [[PILLOW[0], c[0], m], [PILLOW[1], c[0], m], [PILLOW[2], c[1], m]]; }) }
 };
-const wallOf = (depth, kind) => depth / (1 - PADS[kind].sq);   // a pad can crush down to a fifth of its thickness (planks: about a third)
+const wallOf = (depth, kind) => depth / (1 - PADS[kind].sq);
 
 window.createYard = function (canvas, hooks) {
   let renderer;
@@ -1080,21 +1569,21 @@ window.createYard = function (canvas, hooks) {
   island(23, -27, -4, -34, 5.4, (p, r) => { pagoda(p, -.4, 0, -.8, 1.45); tree(p, 2.8, 0, 1, 1.3, r, P1); tree(p, -3, 0, 1.4, 1.1, r, P2); });
   island(31, 26, 1, -70, 9, (p, r) => { pagoda(p, 0, 0, 0, 2.4); for (let i = 0; i < 4; i++) tree(p, r() * 10 - 5, 0, 3 + r() * 3, 1.6, r, P2); });
   island(44, -42, 3, -78, 10, (p, r) => { for (let i = 0; i < 6; i++) tree(p, r() * 11 - 5, 0, r() * 9 - 4, 2, r, P1); });
-  {                                                         // the castle island, with the wall the cart runs into
+  {
     const rng = seeded(8), p = [], blocksOn = (x0, x1, y0, y1, z, c) => { for (let y = y0, r = 0; y < y1; y += .5, r++) for (let x = x0 + (r % 2) * .55; x < x1 - .3; x += 1.7 + rng() * .6) p.push([box(.7, .3, .08), c, M4(x + .4, y + .3, z)]); };
     p.push([chunk([[0, .96, .02], [-.9, 1.01, .05], [-1.5, .86, .12], [-4.5, .6, .25], [-8, .3, .3], [-11, .03, .2]], 18, a => 9.4 + 1.2 * Math.cos(a), rng, k => k < 1 ? PAL.grass : k % 2 ? PAL.rock : PAL.rock2), null, M4(8.6, -.42, -3)]);
     const crown = (x0, x1, z0, z1, y) => { const nx = Math.round((x1 - x0) / .8), nz = Math.round((z1 - z0) / .8);
       for (let i = 0; i <= nx; i++) for (const z of [z0, z1]) p.push([box(.42, .5, .42), STONE, M4(lerp(x0, x1, i / nx), y, z)]); for (let i = 1; i < nz; i++) for (const x of [x0, x1]) p.push([box(.42, .5, .42), STONE, M4(x, y, lerp(z0, z1, i / nz))]); };
     p.push([box(3, 4.3, 5.2), STONE, M4(WALL + 1.5, 1.7, -1.2)], [box(3.3, .3, 5.5), STONE2, M4(WALL + 1.5, 3.75, -1.2)]); crown(WALL + .1, WALL + 2.9, -3.7, 1.3, 4.1); blocksOn(WALL + .1, WALL + 2.9, -.2, 3.2, 1.41, STONE2);
     for (let y = 0, r = 0; y < 3.4; y += .5, r++) for (let z = -3.4 + (r % 2) * .6; z < 1; z += 1.3) p.push([box(.08, .3, .7), STONE2, M4(WALL - .02, y + .05, z)]);
-    p.push([box(.12, 1.9, 2.1), DARK, M4(WALL - .02, .72, 0)], [box(.1, 1.7, 1.9), '#9c8d95', M4(WALL - .05, .72, 0)]);                // the slab behind the barrier
+    p.push([box(.12, 1.9, 2.1), DARK, M4(WALL - .02, .72, 0)], [box(.1, 1.7, 1.9), '#9c8d95', M4(WALL - .05, .72, 0)]);
     for (const [x, z, h, r] of [[10.4, .2, 6.4, 1.7], [6.2, -6.4, 7.6, 1.9], [12.4, -6.5, 5.6, 1.6]]) { p.push([cyl(r, r * 1.08, h, 14), STONE, M4(x, h / 2 - .4, z)], [cyl(r * 1.16, r * 1.02, .5, 14), STONE2, M4(x, h - .4, z)], [cone(r * 1.34, r * 2, 14), '#d9423e', M4(x, h + r - .15, z)], [cyl(.05, .05, 1.2, 6), IRON, M4(x, h + r * 2 + .3, z)], [box(.95, .5, .04), PAL.gold, M4(x + .5, h + r * 2 + .6, z)]);
       for (let k = 0; k < 3; k++) p.push([box(.32, .75, .1), '#3b2b3c', M4(x + (k - 1) * .75, h * .68, z + r * Math.cos((k - 1) * .45))]); }
     p.push([BANNER, null, M4(WALL + 1.3, 2.9, 1.45)], [box(2.1, .13, .13), PAL.gold, M4(WALL + 1.3, 2.93, 1.5)]);
     tree(p, 1.4, -.42, -5.6, 1.7, rng, P1); tree(p, 3.2, -.42, -8, 2, rng, P2); tree(p, 9, -.42, 3.6, 1.1, rng, P1);
     const m = new T.Mesh(merge(p), isleMat); m.castShadow = m.receiveShadow = true; m.frustumCulled = false; scene.add(m);
   }
-  {                                                         // the rail: a tie every 1 m, ending at the wall
+  {
     const p = [], x0 = -44, L = WALL - x0; for (const z of [-.66, .66]) p.push([box(L, .1, .1), PAL.steel, M4((WALL + x0) / 2, -.05, z)]); p.push([box(L, .16, .5), '#8a5a50', M4((WALL + x0) / 2, -.36, 0)]);
     for (let i = 0; i < L; i++) p.push([box(.24, .12, 1.5), i % 5 ? PAL.sand2 : PAL.crimson, M4(WALL - i, -.17, 0)]); for (let x = -6; x > x0; x -= 8) p.push([cyl(.3, .06, 1.2, 6), PAL.rock2, M4(x, -.95, 0)]);
     const m = new T.Mesh(merge(p), isleMat); m.receiveShadow = true; m.frustumCulled = false; scene.add(m);
@@ -1199,27 +1688,150 @@ window.createYard = function (canvas, hooks) {
     [-15.5, 1.8, -26.4], [-8.5, -1.6, -29.5], [0.3, 1.6, -27], [4.7, -3.7, -23.4], [8.8, 0.1, -24.2], [18.4, 1.8, -28.9], [25, 5.1, -39.5], [16.6, 7.2, -47.9], [3.2, 5.1, -51.5], [-9, 7.7, -52.8], [-17.9, 5.5, -45.5], [-19, 6.8, -29.6]].map(q => new V3(...q)), true, 'centripetal');
   ROUTE.arcLengthDivisions = 700; const LAP = ROUTE.getLength(), here = new V3(); let flown = 15;
   function fly(dt) { if (S.title && !CALM) { ROUTE.getPointAt(flown / LAP, here); flown = (flown + dt * lerp(8, 22, smooth(12, 75, here.distanceTo(camera.position)))) % LAP; } }
+  const ROAM_KINDS = ['loop', 'corkscrew', 'slalom', 'peek', 'figure8'];
+  function makeWaypoints(kind) {
+    const jx = (Math.random() - 0.5) * 6;
+    const jy = (Math.random() - 0.5) * 1.8;
+    const side = Math.random() < 0.5 ? 1 : -1;
+    if (kind === 'loop') {
+      return [
+        [-24 * side, 7.4, -26], [-6 * side, 6.2, -19], [4 * side, 7.8, -19],
+        [8 * side, 12.8, -21], [1 * side, 16.6 + jy, -23], [-7 * side, 13.0, -23],
+        [-3 * side, 7.0, -19.5], [20 * side, 9.2, -28]
+      ];
+    }
+    if (kind === 'corkscrew') {
+      return [
+        [-28 * side, 9.4, -30], [-18 * side, 13.6 + jy, -23], [-10 * side, 7.2, -20],
+        [-2 * side, 14.0 + jy, -24], [6 * side, 6.8, -19.5], [14 * side, 13.6 + jy, -24],
+        [26 * side, 8.6, -30]
+      ];
+    }
+    if (kind === 'slalom') {
+      return [
+        [-30 * side, 11.4, -32], [-14 * side, 6.6, -19], [-4 * side + jx * 0.4, 12.6 + jy, -22],
+        [6 * side, 6.8, -18.5], [16 * side, 13.4 + jy, -24], [30 * side, 8.6, -30],
+        [10 * side, 12.2, -38], [-12 * side, 10.6, -38]
+      ];
+    }
+    if (kind === 'peek') {
+      return [
+        [-24 * side, 12.8, -34], [-10 * side, 7.4, -19], [-2 + jx * 0.4, 5.9, -15.8],
+        [5 * side, 6.4, -16.2], [11 * side, 11.8, -19.5], [4 * side, 16.2 + jy, -25],
+        [-14 * side, 12.6, -32]
+      ];
+    }
+    return [
+      [0 + jx * 0.5, 10.4, -32], [-20 * side, 6.4, -20], [-28 * side, 12.8 + jy, -22],
+      [-10 * side, 14.8, -26], [0, 8.2, -28], [16 * side, 6.2, -19.5],
+      [28 * side, 13.2 + jy, -22], [10 * side, 14.4, -27]
+    ];
+  }
+  function createRoamer() {
+    const startKind = ROAM_KINDS[Math.floor(Math.random() * ROAM_KINDS.length)];
+    const wps = makeWaypoints(startKind);
+    const pos = new V3(...wps[0]);
+    const dir = new V3(...wps[1]).sub(pos).normalize();
+    const trail = [{ s: 0, x: pos.x, y: pos.y, z: pos.z }];
+    const desire = new V3(), goal = new V3();
+    const state = {
+      pos, dir, headS: 0, trail, kind: startKind, wps, wpIdx: 1,
+      step(dt, baseSpeed) {
+        let left = Math.max(0, dt);
+        while (left > 0) {
+          const h = Math.min(0.05, left); left -= h;
+          const wp = state.wps[state.wpIdx];
+          goal.set(wp[0], wp[1], wp[2]);
+          desire.subVectors(goal, pos);
+          const dist = desire.length();
+          if (dist < 4.2) {
+            state.wpIdx++;
+            if (state.wpIdx >= state.wps.length) {
+              const others = ROAM_KINDS.filter(k => k !== state.kind);
+              state.kind = others[Math.floor(Math.random() * others.length)];
+              state.wps = makeWaypoints(state.kind);
+              state.wpIdx = 0;
+            }
+          }
+          if (dist > 1e-4) {
+            desire.divideScalar(dist);
+            const alpha = clamp((CALM ? 0.65 : 2.65) * h, 0, 1);
+            dir.lerp(desire, alpha).normalize();
+          }
+          const dynSpeed = CALM ? baseSpeed : clamp(baseSpeed * (1 - dir.y * 0.42), 7.5, 22);
+          const ds = dynSpeed * h;
+          pos.addScaledVector(dir, ds);
+          if (pos.z > -15.5) pos.z = lerp(pos.z, -15.5, clamp(5 * h));
+          if (pos.y < 5.2) pos.y = lerp(pos.y, 5.2, clamp(5 * h));
+          state.headS += ds;
+          const last = trail[trail.length - 1];
+          if (state.headS - last.s >= 0.4) {
+            trail.push({ s: state.headS, x: pos.x, y: pos.y, z: pos.z });
+          }
+          while (trail.length > 2 && trail[1].s < state.headS - 36) trail.shift();
+        }
+      },
+      sample(q, out, tNow, ampY, ampX) {
+        if (q >= state.headS) {
+          out.copy(pos).addScaledVector(dir, q - state.headS);
+          return;
+        }
+        const n = trail.length;
+        if (q <= trail[0].s) {
+          out.set(trail[0].x, trail[0].y, trail[0].z);
+        } else {
+          let lo = 0, hi = n - 1;
+          while (hi - lo > 1) {
+            const mid = (lo + hi) >> 1;
+            if (trail[mid].s <= q) lo = mid; else hi = mid;
+          }
+          const a = trail[lo], b = trail[hi];
+          const u = b.s > a.s ? (q - a.s) / (b.s - a.s) : 0;
+          out.set(lerp(a.x, b.x, u), lerp(a.y, b.y, u), lerp(a.z, b.z, u));
+        }
+        const fade = smooth(0, 3.0, state.headS - q);
+        out.y += Math.sin(q * 0.34 - tNow * 2.6) * ampY * fade;
+        out.x += Math.cos(q * 0.28 - tNow * 2.1) * ampX * fade;
+      }
+    };
+    for (let i = 0; i < 90; i++) state.step(0.05, 12.8);
+    return state;
+  }
   let dragon = null, joy = 0;
-  function drawDragon() { const on = S.title || joy > 0; if (dragon) dragon.group.visible = on; if (!on) return; if (!dragon) { dragon = new Dragon({ R: .55, L: 25, segs: 90, rad: 12, limbs: true }); scene.add(dragon.group); } dragon.group.visible = true; dragon.h = 0;
-    if (S.title) { dragon.h = flown; dragon.update((q, out) => { ROUTE.getPointAt(((q / LAP) % 1 + 1) % 1, out); out.y += Math.sin(q * .42 + time * 1.7) * .45; }); return; }
-    const x0 = lerp(46, -22, joy / 5); dragon.update((q, out) => out.set(x0 + q, 5.6 + Math.sin(q * .42 + time * 1.7) * 1.1, -11 + Math.cos(q * .31 + time * 1.2) * 1.3)); }
+  const roamer = createRoamer();
+  function drawDragon(dt = 0) {
+    if (!dragon) { dragon = new Dragon({ R: .55, L: 25, segs: 90, rad: 12, limbs: true }); scene.add(dragon.group); }
+    dragon.group.visible = true;
+    if (S.title) {
+      dragon.h = flown;
+      dragon.update((q, out) => { ROUTE.getPointAt(((q / LAP) % 1 + 1) % 1, out); out.y += Math.sin(q * .42 + time * 1.7) * .45; });
+      return;
+    }
+    const baseSpeed = CALM ? 2.5 : 12.8;
+    const boost = joy > 0 ? lerp(0, 7.5, Math.min(1, joy / 2)) : 0;
+    roamer.step(dt, baseSpeed + boost);
+    const ampY = joy > 0 ? 1.35 : 0.85;
+    const ampX = joy > 0 ? 0.90 : 0.55;
+    dragon.h = roamer.headS;
+    dragon.update((q, out) => roamer.sample(q, out, time, ampY, ampX));
+  }
 
   /* ---- drawing ---- */
   const S = { actors: [], title: false, visible: true, inset: { l: 0, r: 0, t: 0, b: 0 } };
   let time = 0, quality = 1, slow = 0, frames = 0, tier = 0, W = 1, H = 1;
   function pose(a, dt) {
     const depth = a.kind ? a.depth : 0, full = a.kind ? wallOf(depth, a.kind) : 0, touch = WALL - full - NOSE, start = Math.min(-.6, (WAIT - touch) / a.run.v0), t = a.idle ? start : a.t, now = a.run.at(t);
-    const late = a.idle ? -9 : a.t + (a.late || 0);      // the pieces keep falling after the crash clock stops
+    const late = a.idle ? -9 : a.t + (a.late || 0);
     a.start = start; const x = touch + now.x, most = now.v < 0 || t > a.run.T ? a.run.deep : Math.max(0, now.x), crush = Math.min(most, depth), broke = clamp(most - depth, 0, .42);
     cart.position.x = x; wheels.forEach(w => { w.rotation.z = -now.x / WHEEL_R; }); drawPads(a, a.kind, full, crush, late);
     const L = NOSE - 1.15 - broke; ram.scale.x = L; cap.position.x = 1.15 + L; blocks.forEach((b, i) => { b.visible = i < Math.round((a.m - 60) / 20); });
-    knight.pose(window.Ragdoll.of(a, full), t, touch);     // the ragdoll only draws the knight; the cart above is exact
+    knight.pose(window.Ragdoll.of(a, full), t, touch);
     drawBits(a, WALL - full, late);
     say(plate, S.title || a.hideMass ? '' : `${a.m} kg`); plate.position.set(x + .28, .42 + LIFT, .75);
     if (S.title) { point(aF, 0); point(aV, 0); } else { point(aF, a.idle ? 0 : -now.F * .00035, x, 2.85, 'force on cart'); point(aV, a.idle ? 0 : now.v * .4, x, 3.38, 'velocity'); }
     drawMotes();
   }
-  function view(y, h) {                                            // one camera, or two stacked for the side-by-side crash
+  function view(y, h) {
     const { l, r, t, b } = S.inset, split = S.actors.length > 1, freeW = W - l - r, freeH = split ? h - (y ? t : b) : h - t - b;
     const need = S.title ? 11 : 13.6, tall = S.title ? 8 : split ? 5.9 : 6.4, f = Math.tan(camera.fov * Math.PI / 360), D = Math.max(tall / (2 * f) * h / freeH, need / (2 * f * (W / h)) * W / freeW);
     const az = S.title ? -.42 : -.13, el = S.title ? .1 : .15, cx = S.title ? 1.2 : -.35, cy = S.title ? 2.1 : split ? 1.75 : 1.75;
@@ -1228,7 +1840,7 @@ window.createYard = function (canvas, hooks) {
     sky.position.copy(camera.position); renderer.setViewport(0, y, W, h); renderer.setScissor(0, y, W, h); renderer.setScissorTest(split); renderer.render(scene, camera);
   }
   function draw(dt) {
-    if (!S.actors.length) return; renderer.setScissorTest(false); renderer.clear(); drawDragon();
+    if (!S.actors.length) return; renderer.setScissorTest(false); renderer.clear(); drawDragon(dt);
     if (S.actors.length > 1) { const mid = Math.round(H / 2 + (S.inset.b - S.inset.t) / 2); S.actors.forEach((a, i) => { pose(a, dt); view(i ? 0 : mid, i ? mid : H - mid); }); }
     else { pose(S.actors[0], dt); view(0, H); }
   }
@@ -1242,7 +1854,7 @@ window.createYard = function (canvas, hooks) {
     step(Math.min(.1, real));
   }
   resize(); theme('day'); requestAnimationFrame(frame);
-  return { S, theme, flyTo(d) { flown = d % LAP; }, where: () => flown, cheer() { joy = 5; }, calm() { joy = 0; }, stop() { running = false; }, step, startOf: a => { const full = a.kind ? wallOf(a.depth, a.kind) : 0; return Math.min(-.6, (WAIT - (WALL - full - NOSE)) / a.run.v0); }, info: () => ({ tier, calls: renderer.info.render.calls, tris: renderer.info.render.triangles }) };
+  return { S, theme, flyTo(d) { flown = d % LAP; }, where: () => flown, cheer() { joy = 4.5; }, calm() { joy = 0; }, stop() { running = false; }, step, startOf: a => { const full = a.kind ? wallOf(a.depth, a.kind) : 0; return Math.min(-.6, (WAIT - (WALL - full - NOSE)) / a.run.v0); }, info: () => ({ tier, calls: renderer.info.render.calls, tris: renderer.info.render.triangles }) };
 };
 })();
 
@@ -1287,7 +1899,7 @@ window.createYard2d = function (canvas, hooks) {
   const inv = (g, X, Y) => ({ x: (X - B.l) / (B.w - B.l - B.r) * g.xMax, y: (B.h - B.b - Y) / (B.h - B.t - B.b) * g.yMax });
 
   function force(g, o) {
-    B.w = o.narrow ? 560 : 860;                            // narrow: beside the calculator
+    B.w = o.narrow ? 560 : 860;
     let s = `<svg viewBox="0 0 ${B.w} ${B.h}" id="graph" tabindex="0" role="application" aria-label="Graph of force against ${g.xName}. Click to place a point, or use the arrow keys and Enter."><g class="grid">`;
     for (let i = 0; i <= Math.round(g.xMax / g.xStep) * 2; i++) { const X = sx(g, i * g.xStep / 2); s += `<line class="${i % 2 ? 'minor' : ''}" x1="${X}" x2="${X}" y1="${B.t}" y2="${B.h - B.b}"/>`; }
     for (let i = 0; i <= Math.round(g.yMax / g.yStep) * 2; i++) { const Y = sy(g, i * g.yStep / 2); s += `<line class="${i % 2 ? 'minor' : ''}" x1="${B.l}" x2="${B.w - B.r}" y1="${Y}" y2="${Y}"/>`; }
@@ -1297,10 +1909,32 @@ window.createYard2d = function (canvas, hooks) {
     s += `<line class="axis" x1="${B.l}" x2="${B.w - B.r}" y1="${sy(g, 0)}" y2="${sy(g, 0)}"/><line class="axis" x1="${B.l}" x2="${B.l}" y1="${B.t}" y2="${B.h - B.b}"/>
       <text class="ax" x="${(B.l + B.w) / 2}" y="${B.h - 12}" text-anchor="middle">${g.xName}</text><text class="ax" transform="translate(20 ${(B.h - B.b + B.t) / 2}) rotate(-90)" text-anchor="middle">force, F (N)</text>`;
     if (o.curve) { const p = []; for (let x = Math.max(o.curve / g.yMax, .02); x <= g.xMax + 1e-9; x += .005) p.push(`${sx(g, x).toFixed(1)},${sy(g, o.curve / x).toFixed(1)}`); s += `<polyline class="fit" fill="none" points="${p.join(' ')}"/>`; }
-    if (o.line) { const [a, b] = o.line, k = (b.y - a.y) / (b.x - a.x), x1 = Math.min(g.xMax, g.yMax / k); s += `<line class="fit" x1="${sx(g, 0)}" y1="${sy(g, Math.max(0, a.y - k * a.x))}" x2="${sx(g, x1)}" y2="${sy(g, a.y + k * (x1 - a.x))}"/>`; }
+    if (o.line) {
+      const [a, b] = o.line, k = (b.y - a.y) / (b.x - a.x), x1 = Math.min(g.xMax, g.yMax / k);
+      s += `<line class="fit" x1="${sx(g, 0)}" y1="${sy(g, Math.max(0, a.y - k * a.x))}" x2="${sx(g, x1)}" y2="${sy(g, a.y + k * (x1 - a.x))}"/>`;
+      if (o.pts) {
+        const ax = sx(g, a.x), ay = sy(g, a.y), bx = sx(g, b.x), by = sy(g, b.y);
+        s += `<line class="rr-line" x1="${ax}" y1="${ay}" x2="${bx}" y2="${ay}"/><line class="rr-line" x1="${bx}" y1="${ay}" x2="${bx}" y2="${by}"/>`;
+        s += `<text class="rr-lbl" x="${(ax + bx) / 2}" y="${ay + (by < ay ? 20 : -10)}" text-anchor="middle">run</text>`;
+        s += `<text class="rr-lbl" x="${bx + (bx > ax ? 10 : -10)}" y="${(ay + by) / 2 + 5}" text-anchor="${bx > ax ? 'start' : 'end'}">rise</text>`;
+      }
+    }
     s += '<line id="hx" class="hair" hidden/><line id="hy" class="hair" hidden/>';
     o.points.forEach((r, i) => { if (i >= o.plotted) return; const on = o.pts && o.pts.includes(i + 1), X = sx(g, r.x), Y = sy(g, r.y);
       s += `<circle class="pt ${on ? 'on' : ''}" data-pt="${i + 1}" cx="${X}" cy="${Y}" r="${on ? 11 : 8}"/><text class="ptn" x="${X + 13}" y="${Y - 9}">${i + 1}</text>`; });
+    if (o.proof) {
+      const px = sx(g, o.proof.x), py = sy(g, o.proof.y), y0 = sy(g, 0);
+      const rightSide = px > B.l + (B.w - B.l - B.r) * 0.62;
+      const lx = rightSide ? px - 22 : px + 22;
+      const ly = Math.max(B.t + 26, Math.min(B.h - B.b - 18, py - 18));
+      const anchor = rightSide ? 'end' : 'start';
+      const txt = o.proof.label || `Predicted (${f(o.proof.x)}, ${big(o.proof.y)} N)`;
+      s += `<line class="pred-guide" x1="${px}" y1="${py}" x2="${px}" y2="${y0}"/>`
+        + `<line class="pred-guide" x1="${B.l}" y1="${py}" x2="${px}" y2="${py}"/>`
+        + `<circle class="pred-ring" cx="${px}" cy="${py}" r="22"/>`
+        + `<path class="star" d="M0-17 5-5 17-4 7 4 10 16 0 9-10 16-7 4-17-4-5-5Z" transform="translate(${px} ${py})"/>`
+        + `<text class="pred-lbl" x="${lx}" y="${ly}" text-anchor="${anchor}">${txt}</text>`;
+    }
     return s + '</svg>';
   }
   function bind(g, onPick) {
@@ -1320,7 +1954,7 @@ window.createYard2d = function (canvas, hooks) {
     for (let i = 0; i <= Math.round(xM / xs); i++) s += `<line x1="${X(i * xs)}" x2="${X(i * xs)}" y1="${top}" y2="${H - b}"/>`; for (let i = 0; i <= ny; i++) s += `<line x1="${l}" x2="${W - 12}" y1="${Y(yM * i / ny)}" y2="${Y(yM * i / ny)}"/>`; s += '</g>';
     if (o.limit) s += `<line class="limit" x1="${l}" x2="${W - 12}" y1="${Y(o.limit)}" y2="${Y(o.limit)}"/><text class="tag f" x="${W - 14}" y="${Y(o.limit) - 6}" text-anchor="end">limit</text>`;
     runs.forEach(({ run, t, cls = 'f', name }) => {
-      if (t <= 0) return;                                    // nothing measured yet
+      if (t <= 0) return;
       const end = Math.max(0, Math.min(t, run.T)), pts = [[0, 0]]; for (const [a, F] of run.pulse) { if (a <= end) pts.push([a, F]); } if (end < run.T) pts.push([end, run.at(end).F]); pts.push([end, 0]);
       const line = pts.map(p => `${X(p[0]).toFixed(1)},${Y(Math.min(p[1], yM * 1.02)).toFixed(1)}`).join(' '); s += `<polygon class="area ${cls}" points="${line}"/><polyline class="ln ${cls}" points="${line}${t > run.T ? ` ${X(Math.min(t, xM))},${Y(0)}` : ''}"/>`;
       if (name) s += `<text class="tag ${cls}" x="${X(Math.min(run.T / 2, xM)) + (run.T < .15 ? 14 : 0)}" y="${Y(run.peak) + (run.T < .15 ? 14 : -7)}" text-anchor="${run.T < .15 ? 'start' : 'middle'}">${name}</text>`;
@@ -1339,7 +1973,8 @@ window.createYard2d = function (canvas, hooks) {
   const readUntil = seconds => Date.now() + (Site.readTime ? seconds * 1000 : 0);
   const store = { get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }, set(k, v) { try { localStorage.setItem(k, v); } catch (e) { /* storage blocked */ } } };
   const audio = window.createYardAudio();
-  const A = { st: null, ui: {}, sim: null, free: null, preview };
+  const Voice = window.Voice || { get: () => 'off', set: () => 'off', play: () => false, stop: () => {}, replay: () => false };
+  const A = { st: null, ui: {}, sim: null, free: null, preview, cloud: null, profile: null };
   const esc = s => String(s === undefined || s === null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   const math = s => String(s).split(/(<[^>]+>)/).map(p => p[0] === '<' ? p : p.replace(/\b([Fvptx])_(net|[012f])\b/g, '$1<sub>$2</sub>').replace(/(\d) (?=(?:kg|m\/s|N·s|N|s|seconds?)(?![A-Za-z]))/g, '$1\u00a0').replace(/ ([=×÷−+]) /g, '\u00a0$1\u00a0')).join('');
   const stack = right => { const [sym, ...steps] = right.split(' = '); return `<span class="stack">${steps.map((s, i) => `<span>${i ? '' : sym}</span><span>=</span><span>${s}</span>`).join('')}</span>`; };
@@ -1389,14 +2024,30 @@ window.createYard2d = function (canvas, hooks) {
   }
   function drawFig() { if (!A.fig || $('fig').hidden) return; const a = A.sim && A.sim.actors[0]; if (a) $('fig').innerHTML = Graph.sensor([{ run: A.fig.full || a.run, t: A.fig.full ? 9 : a.idle ? 0 : Math.max(0, a.t) }], A.fig.limit && !a.idle ? Object.assign({}, A.fig, { yMax: Math.max(A.fig.yMax, Graph.nice(a.run.peak)) }) : A.fig); }
 
-  A.save = () => { if (A.st && !preview) store.set(KEY, JSON.stringify(A.st)); };
+  function updateScorePill() {
+    const el = $('scorePill');
+    if (!el || !Site.graded || !A.st || !L.scoreState) return;
+    const s = L.scoreState(A.st);
+    el.hidden = false;
+    el.textContent = `${s.points} / ${s.maxPoints}`;
+  }
+  A.save = immediate => {
+    if (!A.st || preview) return;
+    if (Site.graded && A.cloud) { A.cloud.queueSave(!!immediate); updateScorePill(); return; }
+    store.set(KEY, JSON.stringify(A.st));
+  };
   const loadSaved = () => { try { const s = JSON.parse(store.get(KEY)); return L.valid(s) ? s : null; } catch (e) { return null; } };
   const tried = (key, r) => { const t = A.st.tries[key] || (A.st.tries[key] = { n: 0, first: false }); t.n++; if (t.n === 1) t.first = !!r.ok; if (!r.ok && r.mistake) A.st.mistakes[r.mistake] = (A.st.mistakes[r.mistake] || 0) + 1; };
   let lastInput = Date.now(); ['pointerdown', 'keydown'].forEach(e => addEventListener(e, () => { lastInput = Date.now(); }, true));
   setInterval(() => { const pg = A.st && body.dataset.screen === 'lab' && !A.free && page(); if (!pg || document.hidden || Date.now() - lastInput > 120000) return; A.st.time[pg.id] = (A.st.time[pg.id] || 0) + 5; A.save(); }, 5000);
 
   const part = () => A.st.parts[A.st.cur], pages = () => L.pages(A.st.cur, A.st.tier), page = () => pages()[part().i], D = id => A.st.pg[id || page().id] || (A.st.pg[id || page().id] = {});
-  const open = id => { const i = L.PARTS.findIndex(p => p.id === id); return preview || Site.anyPart || i === 0 || A.st.parts[L.PARTS[i - 1].id].done; };
+  const open = id => {
+    const i = L.PARTS.findIndex(p => p.id === id);
+    if (preview || Site.anyPart || i === 0) return true;
+    if (id === 'quiz') return A.st.parts.save.done || (A.st.quiz && A.st.quiz.attempts.length > 0);
+    return A.st.parts[L.PARTS[i - 1].id].done;
+  };
   const freshUi = () => { A.ui = { draft: '', work: null, note: null, hints: A.st.tier === 'conceptual' ? 1 : 0, rec: {}, b: null, T: 0.1 }; calcClear(); };
   function go(i) { const p = part(); p.i = i; p.far = Math.max(p.far, Math.min(i, pages().length)); if (i >= pages().length) p.done = true; freshUi(); A.save(); render(); }
   function openPart(id) { if (!open(id)) return; A.free = null; A.st.cur = id; if (preview || Site.anyPart) sample(); if (part().i >= pages().length) part().i = 0; freshUi(); A.save(); render(); }
@@ -1416,9 +2067,10 @@ window.createYard2d = function (canvas, hooks) {
   setInterval(() => document.querySelectorAll('[data-until]').forEach(b => { if (Date.now() >= +b.dataset.until) { b.disabled = false; b.removeAttribute('data-until'); } }), 200);
   const hintsHTML = list => list.slice(0, A.ui.hints).map(h => `<div class="hint">${h}</div>`).join('') + (A.ui.hints < list.length ? `<button type="button" class="more" data-do="hint">${A.ui.hints ? 'Show another hint' : 'Show a hint'}</button>` : '');
 
+  const refsHTML = list => (list && list.length ? `<div class="ref-chips">${list.map(x => `<span class="ref-chip">${x}</span>`).join('')}</div>` : '');
   function askHTML(q, s, o = {}) {
     const over = s.ok || s.bad, typed = !q.calc || !window.Desmos;
-    return `<h2>${o.title || page().title}</h2><div id="say">${o.lead ? `<p>${o.lead}</p>` : ''}<p class="say">${q.ask}</p></div><span class="formula">${q.formula}</span>
+    return `<h2>${o.title || page().title}</h2><div id="say">${o.lead ? `<p>${o.lead}</p>` : ''}<p class="say">${q.ask}</p></div>${refsHTML(o.refs)}<span class="formula">${q.formula}</span>
       <label class="ans"><span class="sym">${q.sym}${q.noEq ? '' : ' ='}</span><input id="answer" type="text" inputmode="text" autocomplete="off" value="${esc(over ? f(s.val) : A.ui.draft)}" ${over ? 'disabled' : typed ? '' : 'readonly placeholder="calculator"'} aria-label="Your answer"><span class="unit">${q.unit}</span></label>
       ${s.ok ? note(true, `<b>Correct.</b> ${q.okMsg || ''}${q.right ? stacks(...[].concat(q.right)) : ''}${s.ok && o.after || ''}`) : s.bad ? note(false, s.bad) : uiNote()}
       ${s.ok ? acts(btn('Next', 'next')) : s.bad ? acts(btn('Try new numbers', 'new', s.until), true) : acts(btn('Check', 'check', s.until)) + hintsHTML(q.hints)}`;
@@ -1439,10 +2091,36 @@ window.createYard2d = function (canvas, hooks) {
   function tableHTML() {
     const s = A.st, cell = v => (v === undefined || v === null ? '' : f(v));
     if (s.cur === 'first') { const d = s.duel, r = (h, a, b) => `<tr><th>${h}</th><td>${cell(a)}</td><td>${cell(b)}</td></tr>`; return `<table><caption>Your data: ${f(d.m)} kg carts at ${f(d.v)} m/s</caption><tr><th>Barrier</th><th>Stone</th><th>Feathers</th></tr>${r('force (N)', d.Fs, d.Ff)}${r('stop time (s)', d.ts, d.tf)}${r('impulse (N·s)', d.Js, d.Jf)}</table>`; }
-    const pg = page(), now = pg && (pg.kind === 'trial' || pg.kind === 'plot') ? pg.n - 1 : -1, cols = [...Array(CC.TRIALS).keys()], d = pg && pg.kind === 'trial' ? D() : {}, h = s.tier === 'honors' && s.cur === 'graph';
-    const row = i => s.table[i] || (i === now && d.step ? { b: d.b, t: d.tOk, F: d.FOk } : {}), c = i => (i === now ? ' class="now"' : '');
-    const rows = [['stop time (s)', r => r.t], ...(h ? [['1/Δt (1/s)', r => r.t && CC.round(1 / r.t)]] : []), ['force (N)', r => r.F], ['impulse (N·s)', r => r.J]];
-    return `<table class="${h ? 'tall' : ''}"><caption>${f(s.rig.m)} kg cart at ${f(s.rig.v)} m/s${s.sampled && !preview ? '. Skipped trials are filled in.' : ''}</caption><tr><th>Trial</th>${cols.map(i => `<th${c(i)}>${i + 1}${row(i).b ? `<small>${CC.barrier(row(i).b).short}</small>` : ''}</th>`).join('')}</tr>${rows.map(([n, get]) => `<tr><th>${n}</th>${cols.map(i => `<td${c(i)}>${cell(get(row(i)))}</td>`).join('')}</tr>`).join('')}</table>`;
+    const pg = page(), now = pg && (pg.kind === 'trial' || pg.kind === 'plot') ? pg.n - 1 : -1, cols = [...Array(CC.TRIALS).keys()], d = pg ? D() : {}, h = s.tier === 'honors' && s.cur === 'graph';
+    const colsOn = new Set(), idxOf = id => s.table.findIndex(x => x && x.b === id);
+    let rowSpot = null, spot = null;
+    if (now >= 0) colsOn.add(now);
+    if (pg) {
+      if (pg.id === 'g_same' || (pg.id === 'g_p' && s.tier === 'cp')) rowSpot = { key: 'J', tag: d.ok ? 'SAME!' : 'LOOK', ok: !!d.ok };
+      else if (pg.id === 'g_2') { const a = idxOf('planks'), b = idxOf('barrels'); if (a >= 0) colsOn.add(a); if (b >= 0) colsOn.add(b); }
+      else if (pg.id === 'g_3') { const a = idxOf('barrels'), b = idxOf('feathers'); if (a >= 0) colsOn.add(a); if (b >= 0) colsOn.add(b); }
+      else if (pg.id === 'g_pred' && s.tier === 'conceptual') { const b = idxOf('barrels'); if (b >= 0) { colsOn.add(b); spot = { col: b, key: 'F', tag: 'USE F', ok: false }; } }
+      else if (pg.id === 'g_slope' && s.pts) { s.pts.forEach(p => colsOn.add(p - 1)); }
+    }
+    const row = i => s.table[i] || (i === now && d.step ? { b: d.b, t: d.tOk, F: d.FOk } : {});
+    const thCls = i => (colsOn.has(i) ? ' class="now"' : '');
+    const rows = [
+      ['t', 'stop time (s)', r => r.t],
+      ...(h ? [['inv', '1/Δt (1/s)', r => r.t && CC.round(1 / r.t)]] : []),
+      ['F', 'force (N)', r => r.F],
+      ['J', 'impulse (N·s)', r => r.J]
+    ];
+    const tdHtml = (i, key, val) => {
+      const hitCell = spot && spot.col === i && spot.key === key;
+      const hitRow = rowSpot && rowSpot.key === key;
+      const cls = (hitCell || hitRow) ? `cell-spot${(hitCell ? spot.ok : rowSpot.ok) ? ' ok' : ''}` : (colsOn.has(i) ? 'now' : '');
+      const tag = hitCell ? `<span class="spot-tag">${spot.tag}</span>` : '';
+      return `<td${cls ? ` class="${cls}"` : ''}>${cell(val)}${tag}</td>`;
+    };
+    return `<table class="${h ? 'tall' : ''}"><caption>${f(s.rig.m)} kg cart at ${f(s.rig.v)} m/s${s.sampled && !preview ? '. Skipped trials are filled in.' : ''}</caption><tr><th>Trial</th>${cols.map(i => `<th${thCls(i)}>${i + 1}${row(i).b ? `<small>${CC.barrier(row(i).b).short}</small>` : ''}</th>`).join('')}</tr>${rows.map(([key, n, get]) => {
+      const rh = rowSpot && rowSpot.key === key ? `<span class="spot-tag">${rowSpot.tag}</span>` : '';
+      return `<tr><th${rowSpot && rowSpot.key === key ? ` class="cell-spot${rowSpot.ok ? ' ok' : ''}"` : ''}>${n}${rh}</th>${cols.map(i => tdHtml(i, key, get(row(i)))).join('')}</tr>`;
+    }).join('')}</table>`;
   }
 
   const GUESS = [['stone', 'The cart that hits the stone wall.'], ['feathers', 'The cart that hits the feather beds.'], ['same', 'Both carts feel the same force.']];
@@ -1465,14 +2143,25 @@ window.createYard2d = function (canvas, hooks) {
       check(pg, d) { const F = pg.what === 'F', a = duelRow('stone'), b = duelRow('feathers'); if (!checkAll(F ? [['Fs', a.F, 'F', a.t, 'Stone'], ['Ff', b.F, 'F', b.t, 'Feathers']] : [['ts', a.t, 't', a.F, 'Stone'], ['tf', b.t, 't', b.F, 'Feathers']], pg.id)) return; Object.assign(A.st.duel, F ? { Fs: a.F, Ff: b.F } : { ts: a.t, tf: b.t }); d.ok = true; A.save(); render(); }
     },
     ask: {
-      stage(pg) {
+      refs(pg) {
+        const r = A.st.rig, P = r.m * r.v;
+        if (pg.id === 'g_pred') {
+          if (A.st.tier === 'honors') return [`Your slope (Δp): <b>${f(P)} N·s</b>`, `Straw 1 ÷ Δt: <b>2.5 1/s</b>`];
+          if (A.st.tier === 'conceptual') { const bar = CC.rowOf(r, 'barrels'); return [`Barrels (0.2 s): <b>${f(bar.F)} N</b>`, `Straw: <b>0.4 s (2× longer)</b>`]; }
+          return [`Your impulse: <b>${f(P)} N·s</b>`, `Straw Δt: <b>0.4 s</b>`];
+        }
+        return [];
+      },
+      stage(pg, d) {
         const r = A.st.rig, u = A.st.duel;
         if (pg.view === 'duel') return { actors: duelCarts(), coast: true, hud: forceIns(0, pg.id === 'f_ja', 'Stone wall') + timeIns(0, pg.id === 'f_ja', 'Stone wall'), hud2: forceIns(1, pg.id === 'f_jb', 'Feather beds') + timeIns(1, pg.id === 'f_jb', 'Feather beds'), ctl: `<span class="lock loud">Both carts: ${f(u.m)} kg, moving at ${f(u.v)} m/s before the crash</span>` };
+        const refs = K.ask.refs(pg);
         const info = { cart: `Your cart: ${f(r.m)} kg moving at ${f(r.v)} m/s before the crash`, limit: `Force limit of the armor: ${f(r.m * r.v / .5)} N` }[pg.info];
-        return { board: true, line: pg.line, curve: pg.curve, pts: pg.pts, ctl: `<span class="lock ${info ? 'loud' : ''}">${info || 'Use your table and your graph.'}</span>` };
+        const proof = pg.id === 'g_pred' && d.ok ? { x: CC.xOf(A.st.tier, CC.rowOf(r, 'straw')), y: CC.rowOf(r, 'straw').F, label: 'Predicted (straw)' } : null;
+        return { board: true, line: pg.line, curve: pg.curve, pts: pg.pts, proof, ctl: refs.length ? refsHTML(refs) : `<span class="lock ${info ? 'loud' : ''}">${info || 'Use your table and your graph.'}</span>` };
       },
       q: pg => pg.q(A.st),
-      task(pg, d) { const u = A.st.duel; return askHTML(pg.q(A.st), d, { lead: pg.lead, after: pg.pulses ? `<div class="chart">${Graph.sensor([{ run: CC.crash(u, 'stone'), t: 9, name: 'Stone' }, { run: CC.crash(u, 'feathers'), t: 9, cls: 'v', name: 'Feathers' }], { names: true, h: 150 })}</div>Tall and thin, or short and wide: both areas are the same. The area is the impulse.` : '' }); },
+      task(pg, d) { const u = A.st.duel; return askHTML(pg.q(A.st), d, { lead: pg.lead, refs: K.ask.refs(pg), after: pg.pulses ? `<div class="chart">${Graph.sensor([{ run: CC.crash(u, 'stone'), t: 9, name: 'Stone' }, { run: CC.crash(u, 'feathers'), t: 9, cls: 'v', name: 'Feathers' }], { names: true, h: 150 })}</div>Tall and thin, or short and wide: both areas are the same. The area is the impulse.` : '' }); },
       check(pg, d) { checkAsk(pg.q(A.st), d, pg.id, () => { if (pg.id === 'f_ja') A.st.duel.Js = duelRow('stone').J; if (pg.id === 'f_jb') A.st.duel.Jf = duelRow('feathers').J; }); }
     },
     trial: {
@@ -1499,12 +2188,21 @@ window.createYard2d = function (canvas, hooks) {
       }
     },
     plot: {
-      stage: (pg, d) => ({ board: true, plotted: pg.n - (d.ok ? 0 : 1), ctl: '<span class="lock">Click the graph to place your point. You can also use the arrow keys and Enter.</span>', pick: d.ok ? null : p => { const r = CC.checkPlot(spec(), points()[pg.n - 1], p); tried(pg.id, r); if (r.ok) { d.ok = true; A.ui.note = null; audio.play('good'); } else { A.ui.note = { msg: r.msg }; audio.play('bad'); } A.save(); if (r.ok) render(); else renderTask(); } }),
+      stage: (pg, d) => ({ board: true, plotted: pg.n - (d.ok ? 0 : 1), ctl: '<span class="lock">Click the graph to place your point. You can also use the arrow keys and Enter.</span>', pick: d.ok ? null : p => {
+        const pt = points()[pg.n - 1], r = CC.checkPlot(spec(), pt, p); tried(pg.id, r);
+        if (r.ok) { d.ok = true; A.ui.note = null; A.ui.plotClip = null; audio.play('good'); Voice.play('plot_ok', `${pg.id}:ok`, true); }
+        else {
+          const clip = r.mistake === 'plot_y' ? (p.y > pt.y ? 'plot_high' : 'plot_low') : r.mistake === 'plot_x' ? (p.x > pt.x ? 'plot_right' : 'plot_left') : 'plot_both';
+          A.ui.plotClip = clip;
+          A.ui.note = { msg: r.msg }; audio.play('bad'); Voice.play(clip, `${pg.id}:miss:${Date.now()}`, true);
+        }
+        A.save(); if (r.ok) render(); else renderTask();
+      } }),
       task: (pg, d) => `<h2>${pg.title}</h2><div id="say"><p class="say">Find Trial ${pg.n} in your table. Put its point on the graph.</p>${A.st.tier === 'honors' ? '<p>Force against time makes a curve. Graph force against <b>1 ÷ stopping time</b> and see what shape you get.</p>' : '<p>Go <b>across</b> to the stopping time. Then go <b>up</b> to the force.</p>'}</div>${d.ok ? note(true, `<b>That is the spot.</b>${pg.n === CC.TRIALS && A.st.tier !== 'honors' ? ' Look at the shape. Short stops have huge forces. Long stops have small forces.' : ''}`) : uiNote()}${acts(d.ok ? btn('Next', 'next') : '')}`
     },
     pick2: {
-      stage: (pg, d) => ({ board: true, line: d.ok, pts: true, ctl: '<span class="lock">Click two of your points.</span>', pickPt: d.ok ? null : n => { let p = A.st.pts || []; p = p.includes(n) ? p.filter(x => x !== n) : p.concat(n).slice(-2); A.st.pts = p; A.ui.note = null; const P = points();
-        if (p.length === 2) { p.sort((a, b) => P[a - 1].x - P[b - 1].x); if (P[p[1] - 1].x - P[p[0] - 1].x >= 4) { d.ok = true; audio.play('good'); } else A.ui.note = { msg: 'Those points are close together. Pick two that are farther apart, so the slope is easier to see.' }; } A.save(); render(); } }),
+      stage: (pg, d) => ({ board: true, line: d.ok, pts: true, ctl: '<span class="lock">Click two of your points.</span>', pickPt: d.ok ? null : n => { let p = A.st.pts || []; p = p.includes(n) ? p.filter(x => x !== n) : p.concat(n).slice(-2); A.st.pts = p; A.ui.note = null; A.ui.plotClip = null; const P = points();
+        if (p.length === 2) { p.sort((a, b) => P[a - 1].x - P[b - 1].x); if (P[p[1] - 1].x - P[p[0] - 1].x >= 4) { d.ok = true; audio.play('good'); } else { A.ui.plotClip = 'pick2_close'; A.ui.note = { msg: 'Those points are close together. Pick two that are farther apart, so the slope is easier to see.' }; Voice.play('pick2_close', `pick2:close:${Date.now()}`, true); } } A.save(); render(); } }),
       task: (pg, d) => `<h2>${pg.title}</h2><div id="say"><p class="say">Now your points make a straight line. Pick two points on it that are far apart.</p></div>${d.ok ? note(true, `<b>Good pick.</b> Trials ${A.st.pts[0]} and ${A.st.pts[1]} are far apart.`) : uiNote()}${acts(d.ok ? btn('Next', 'next') : '')}`
     },
     proof: {
@@ -1555,17 +2253,48 @@ window.createYard2d = function (canvas, hooks) {
     const pg = page(), k = K[pg.kind], g = stageNow = k.stage(pg, D());
     $('hud').innerHTML = g.board ? '' : g.hud || ''; const h2 = $('hud2'); if (h2) h2.remove(); if (g.hud2) { $('hud').insertAdjacentHTML('afterend', `<div id="hud2" class="hud2">${g.hud2}</div>`); }
     A.fig = g.fig || null; $('fig').hidden = !g.fig; $('fig').innerHTML = ''; $('board').hidden = !g.board; $('ctl').innerHTML = math(g.ctl || ''); $('table').innerHTML = A.st.cur === 'save' && pg.kind === 'mission' ? math(`<div class="lock2"><b>Impulse = force × time</b><br>It equals the change in momentum.<br>A longer stop needs less force.</div>`) : math(tableHTML());
-    if (g.board) { S.visible = innerWidth <= 900; A.sim = null; replayBar(); const s = A.st, pts = g.pts ? s.pts : null; const draw = A.drawBoard = () => { $('board').innerHTML = Graph.force(spec(), { narrow: body.classList.contains('calcing') && innerWidth > 900, points: points(), plotted: g.plotted === undefined ? s.table.length : g.plotted, pts, curve: g.curve ? s.rig.m * s.rig.v : 0, line: g.line && s.pts && s.pts.length === 2 ? s.pts.map(n => points()[n - 1]) : null }); }; draw(); if (g.pick) Graph.bind(spec(), g.pick);
+    if (g.board) { S.visible = innerWidth <= 900; A.sim = null; replayBar(); const s = A.st, pts = g.pts ? s.pts : null; const draw = A.drawBoard = () => { $('board').innerHTML = Graph.force(spec(), { narrow: body.classList.contains('calcing') && innerWidth > 900, points: points(), plotted: g.plotted === undefined ? s.table.length : g.plotted, pts, proof: g.proof || null, curve: g.curve ? s.rig.m * s.rig.v : 0, line: g.line && s.pts && s.pts.length === 2 ? s.pts.map(n => points()[n - 1]) : null }); }; draw(); if (g.pick) Graph.bind(spec(), g.pick);
       if (g.pickPt) document.querySelectorAll('#board .pt').forEach(c => { c.setAttribute('tabindex', '0'); c.setAttribute('role', 'button'); c.setAttribute('aria-label', `Trial ${c.dataset.pt}`); c.style.cursor = 'pointer'; c.addEventListener('click', () => g.pickPt(+c.dataset.pt)); c.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') g.pickPt(+c.dataset.pt); }); });
     } else { S.visible = true; if (!keepRun && !g.keep) { yard.calm(); if (g.coast) after(g.actors); else show(g.actors); } drawFig(); }
     if (k.bindCtl) k.bindCtl(); fitView(); live();
   }
+  function clipForCurrentStep() {
+    if (A.free || !A.st) return null;
+    if (A.st.cur === 'quiz') return (A.st.quiz && A.st.quiz.cur) ? null : { id: 'quiz_intro', key: 'quiz:intro' };
+    const pg = page();
+    if (!pg) return null;
+    const d = D();
+    const okClips = ['f_time', 'f_p', 'f_jb', 'g_same', 'g_2', 'g_3', 'g_slope', 'g_need'];
+    if (pg.id === 'f_guess' && d.ran) return { id: 'f_guess_ok', key: 'first:f_guess:ok' };
+    if (pg.id === 'g_test' && d.ran) return { id: 'g_test_ok', key: 'graph:g_test:ok' };
+    if (pg.id === 'g_p' && d.ok) return { id: A.st.tier === 'honors' ? 'g_p_honors_ok' : 'g_p_ok', key: `graph:g_p:${A.st.tier}:ok` };
+    if (okClips.includes(pg.id) && d.ok) return { id: `${pg.id}_ok`, key: `${A.st.cur}:${pg.id}:ok` };
+    if (pg.kind === 'trial') {
+      if (d.step === 'read') return { id: 'trial_read', key: `${pg.id}:read` };
+      if (d.step === 'J' || d.step === 'done') return { id: 'trial_j', key: `${pg.id}:J` };
+      return { id: 'trial_set', key: `${pg.id}:set` };
+    }
+    if (pg.kind === 'plot') {
+      if (d.ok) return { id: 'plot_ok', key: `${pg.id}:ok` };
+      if (A.ui.plotClip) return { id: A.ui.plotClip, key: `${pg.id}:hint` };
+      return { id: 'plot', key: `${pg.id}:plot` };
+    }
+    if (pg.kind === 'pick2' && A.ui.plotClip) return { id: A.ui.plotClip, key: 'pick2:hint' };
+    if (pg.kind === 'mission') {
+      const m = K.mission.m(pg, d);
+      if (d.ok && m.kind === 'bounce') return { id: 'mission_bounce_ok', key: `${pg.id}:bounce:ok` };
+      return { id: CC.SETUP.includes(m.kind) ? 'mission_setup' : 'mission_calc', key: `${pg.id}:m` };
+    }
+    return { id: pg.id, key: `${A.st.cur}:${pg.id}` };
+  }
   function renderTask() {
     const pg = page(), k = K[pg.kind], jump = preview ? `<select id="jump" aria-label="Jump to step">${pages().map((p, i) => `<option value="${i}" ${p === pg || i === part().i ? 'selected' : ''}>${i + 1}. ${p.title}</option>`).join('')}</select>` : '';
-    $('task').innerHTML = `<div class="count"><span>Step ${part().i + 1} of ${pages().length}</span>${jump}<button type="button" data-do="say">Read to me</button></div>${math(k.task(pg, D()))}`;
+    $('task').innerHTML = `<div class="count"><span>Step ${part().i + 1} of ${pages().length}</span>${jump}<button type="button" data-do="say">🔊 Replay</button></div>${math(k.task(pg, D()))}`;
     const i = $('answer'); if (i && !i.disabled && !i.readOnly) i.addEventListener('input', () => { A.ui.draft = i.value; });
     document.querySelectorAll('[data-rec]').forEach(e => e.addEventListener('input', () => { A.ui.rec[e.dataset.rec] = e.value; }));
     if ($('jump')) $('jump').onchange = e => { part().i = +e.target.value; sample(); go(+e.target.value); };
+    const clip = clipForCurrentStep();
+    if (clip) Voice.play(clip.id, clip.key);
     calcSync();
   }
   function renderParts() {
@@ -1575,10 +2304,132 @@ window.createYard2d = function (canvas, hooks) {
     const i = L.PARTS.findIndex(p => p.id === A.st.cur), next = L.PARTS[i + 1], T = Object.values(A.st.tries), first = T.filter(t => t.first).length;
     ['hud', 'fig', 'ctl', 'board'].forEach(x => { $(x).innerHTML = ''; }); if ($('hud2')) $('hud2').remove(); $('fig').hidden = $('board').hidden = true; $('table').innerHTML = math(tableHTML()); S.visible = true; A.fig = null; show([rigCart('straw')]); yard.cheer(); audio.play('win'); calcSync(); fitView();
     $('task').innerHTML = `<h2>${next ? `${L.PARTS[i].name} is finished` : 'You finished the lab'}</h2><p class="say">${next ? { first: 'The same cart needs the same impulse to stop. Next, crash into five different barriers.', test: 'Your table is full. Next, turn it into a graph.', graph: 'Your graph can predict crashes. Next, use it to keep the knight safe.' }[A.st.cur] : `You got ${first} of ${T.length} answers right on the first try. A crash barrier cannot change the impulse. It makes the crash last longer, and that makes the force smaller. Airbags and crumple zones work the same way.`}</p><div class="acts"><button type="button" class="btn2" data-do="back">Back</button>${next ? `<button type="button" class="btn" data-part="${next.id}">${next.name}</button>` : `<button type="button" class="btn" data-do="free">Try the ${Site.freeName.toLowerCase()}</button>`}</div>`;
+    if (A.st.cur === 'first') Voice.play('done_first', 'done:first');
+    else if (A.st.cur === 'graph') Voice.play('done_graph', 'done:graph');
   }
-  function render(keepRun) { renderParts(); if (!page()) return doneCard(); renderStage(keepRun); renderTask(); }
+  function certStatus() {
+    const missing = L.GUIDED_PARTS.filter(p => !A.st.parts[p.id].done);
+    const best = (A.st.quiz && A.st.quiz.best) || 0;
+    const need = Site.certPercent || 75;
+    return { ready: !missing.length && A.st.quiz.attempts.length > 0 && best >= need, missing, best, need };
+  }
+  function updateCert() {
+    if (!Site.graded || !window.Certificate) return;
+    const p = A.profile || { guest: true };
+    if ((p.guest && !p.preview) || !certStatus().ready) return;
+    const id = p.preview ? 'SAMPLE' : (A.cloud && A.cloud.studentId) || 'TEACHER';
+    const code = window.Certificate.code(id, A.st.quiz.best);
+    if (!A.st.cert || A.st.cert.code !== code) A.st.cert = { code, at: (A.st.cert && A.st.cert.at) || Date.now() };
+  }
+  function certBoxHTML() {
+    if (!Site.graded) return '';
+    const p = A.profile || { guest: true }, c = certStatus();
+    if (p.guest && !p.preview) return '<div class="cert-box cert-wait"><strong>Certificates are for signed-in students.</strong> Sign in with your school account to earn yours.</div>';
+    if (c.ready) return '<div class="cert-box cert-ready"><strong>You earned your certificate!</strong><button type="button" class="btn" data-do="cert">Download certificate (PDF)</button></div>';
+    const miss = c.missing.length ? `finish ${c.missing.map(x => x.name).join(', ')} and ` : '';
+    return `<div class="cert-box cert-wait"><strong>Earn your certificate:</strong> ${miss}score ${c.need}% or higher on the Mastery Check. Best so far: ${c.best}%.</div>`;
+  }
+  async function downloadCert(b) {
+    updateCert();
+    if (!A.st.cert || !window.Certificate) return;
+    const p = A.profile || {}, label = b.textContent;
+    b.disabled = true; b.textContent = 'Making PDF…';
+    try {
+      await window.Certificate.download({
+        name: p.preview ? 'Sample Student' : p.name, sample: !!p.preview, best: A.st.quiz.best,
+        honors: A.st.tier === 'honors', period: p.teacher ? 'Teacher' : (p.period !== null && p.period !== undefined ? `Period ${p.period}` : ''),
+        earned: A.st.cert.at, code: A.st.cert.code
+      });
+      b.textContent = label;
+    } catch (e) { console.error(e); b.textContent = 'Try again'; }
+    b.disabled = false;
+    A.save(true);
+  }
+  function renderQuiz() {
+    if (!A.st.quiz) A.st.quiz = L.emptyQuiz();
+    const Q = A.st.quiz, cur = Q.cur;
+    ['hud', 'fig', 'ctl', 'board'].forEach(x => { $(x).innerHTML = ''; });
+    if ($('hud2')) $('hud2').remove();
+    A.fig = null; $('fig').hidden = $('board').hidden = true;
+    $('table').innerHTML = math(`<div class="lock2"><b>Mastery Check</b><br>Best score counts (4 pts).<br>Use the calculator for number problems.</div>`);
+    S.visible = true; show([rigCart('straw')]);
+    renderParts(); updateScorePill();
+
+    if (!cur) {
+      const last = Q.last, wait = Q.lockUntil && Q.lockUntil > Date.now();
+      let bodyHtml = `<h2>Mastery Check</h2><p class="say">Solve 5 new crash-safety situations. Your best score counts toward your grade.</p>`;
+      if (last) {
+        const rows = last.results.map(r => `<div class="quiz-row ${r.ok ? 'ok' : 'bad'}"><b>${r.ok ? '✓' : '✗'} ${r.title}</b> — ${r.ok ? 'Correct' : `You wrote: ${esc(r.got)}`}${r.ok ? '' : `<small>Right answer: ${r.right}<br>${r.explain}</small>`}</div>`).join('');
+        bodyHtml += note(last.pct >= 75, `<b>Last attempt: ${last.score} / ${last.total} (${last.pct}%)</b> · Best: <b>${Q.best}%</b>`) + `<div class="quiz-list">${rows}</div>`;
+      }
+      bodyHtml += certBoxHTML();
+      const startLabel = last ? 'Retake Mastery Check' : 'Start Mastery Check';
+      bodyHtml += acts(btn(startLabel, 'qstart', wait ? Q.lockUntil : 0));
+      $('task').innerHTML = math(bodyHtml);
+      Voice.play('quiz_intro', 'quiz:intro');
+      calcSync(); fitView();
+      return;
+    }
+
+    const it = cur.items[cur.i], ans = cur.answers[cur.i] || {};
+    A.ui.draft = it.type === 'calc' ? (ans.value || '') : '';
+    const typed = !it.calc || !window.Desmos;
+    let qHtml = `<div class="count"><span>Question ${cur.i + 1} of ${cur.items.length}</span><button type="button" data-do="say">Read to me</button></div>`;
+    qHtml += `<h2>${it.title}</h2><div id="say"><p class="quiz-ctx">${it.context}</p><p class="say">${it.ask}</p></div>`;
+    if (it.type === 'choice') {
+      qHtml += `<div class="pick">${it.options.map(([k, txt]) => `<button type="button" data-do="qpick" data-v="${k}" aria-pressed="${ans.choice === k}">${txt}</button>`).join('')}</div>`;
+    } else {
+      qHtml += `<span class="formula">${it.formula}</span><label class="ans"><span class="sym">${it.sym} =</span><input id="answer" type="text" inputmode="text" autocomplete="off" value="${esc(A.ui.draft)}" ${typed ? '' : 'readonly placeholder="calculator"'} aria-label="Your answer"><span class="unit">${it.unit}</span></label>`;
+    }
+    const isLast = cur.i + 1 === cur.items.length;
+    qHtml += uiNote() + `<div class="acts">${cur.i > 0 ? '<button type="button" class="btn2" data-do="qback">Back</button>' : ''}${btn(isLast ? 'Submit Check' : 'Next', 'qnext')}</div>`;
+    $('task').innerHTML = math(qHtml);
+    const inp = $('answer');
+    if (inp && !inp.readOnly) inp.addEventListener('input', () => { A.ui.draft = inp.value; cur.answers[cur.i] = { value: inp.value, work: A.ui.work || null }; A.save(); });
+    calcSync(); fitView();
+  }
+  function quizAction(act, v, btnEl) {
+    const Q = A.st.quiz;
+    if (act === 'cert') return downloadCert(btnEl);
+    if (act === 'qstart') {
+      if (Q.lockUntil && Q.lockUntil > Date.now()) return;
+      const items = CC.buildQuiz(A.st.tier);
+      Q.cur = { items, answers: items.map(() => null), i: 0, startedAt: Date.now() };
+      A.ui.note = null; A.ui.draft = ''; A.ui.work = null; calcClear(); A.save(); return renderQuiz();
+    }
+    const cur = Q.cur; if (!cur) return;
+    const it = cur.items[cur.i];
+    if (act === 'qpick') { cur.answers[cur.i] = { choice: v }; A.ui.note = null; A.save(); return renderQuiz(); }
+    if (act === 'qback') { if (cur.i > 0) { cur.i--; A.ui.note = null; calcClear(); renderQuiz(); } return; }
+    if (act === 'qnext') {
+      if (it.type === 'choice') { if (!(cur.answers[cur.i] && cur.answers[cur.i].choice)) { A.ui.note = { msg: 'Pick an answer first.' }; return renderQuiz(); } }
+      else {
+        if (A.ui.draft !== '') cur.answers[cur.i] = { value: A.ui.draft, work: A.ui.work || null };
+        const val = cur.answers[cur.i] && CC.parseNum(cur.answers[cur.i].value);
+        if (val === null) { A.ui.note = { msg: 'Enter an answer first.' }; return renderQuiz(); }
+      }
+      A.ui.note = null;
+      if (cur.i + 1 < cur.items.length) { cur.i++; calcClear(); A.save(); return renderQuiz(); }
+      const res = CC.gradeQuiz(cur.items, cur.answers);
+      res.mistakes.forEach(m => { A.st.mistakes[m] = (A.st.mistakes[m] || 0) + 1; });
+      Q.attempts.push({ n: Q.attempts.length + 1, score: res.score, total: res.total, pct: res.percent, at: Date.now(), skills: res.skills });
+      Q.best = Math.max(Q.best || 0, res.percent);
+      Q.last = res;
+      if (Q.best >= (Site.certPercent || 75)) A.st.parts.quiz.done = true;
+      Q.lockUntil = res.score < res.total ? readUntil(8) : 0;
+      Q.cur = null;
+      updateCert(); calcClear(); audio.play(res.percent >= 75 ? 'win' : 'bad'); A.save(true); renderQuiz();
+    }
+  }
+
+  function render(keepRun) {
+    if (!A.free && A.st && A.st.cur === 'quiz') return renderQuiz();
+    renderParts(); updateScorePill();
+    if (!page()) return doneCard(); renderStage(keepRun); renderTask();
+  }
 
   function openFree() {
+    Voice.stop();
     A.free = A.free || { m: 100, v: 6, mat: 'straw', push: 1500, thick: 2 }; body.dataset.screen = 'lab'; S.title = false; $('btnMenu').textContent = A.st ? 'Back to my lab' : 'Menu'; if (A.st) renderParts(); else $('parts').innerHTML = '';
     if ($('hud2')) $('hud2').remove(); A.fig = null; $('fig').hidden = $('board').hidden = true; calcSync(); S.visible = true; yard.calm(); freeReset();
   }
@@ -1606,7 +2457,18 @@ window.createYard2d = function (canvas, hooks) {
   const freeDo = { launch() { play([freeCart()]); $('btnGo').disabled = true; document.querySelectorAll('#ctl input, .mats button').forEach(e => { e.disabled = true; }); }, mat(id) { A.free.mat = id; const x = CC.MATERIALS.find(q => q.id === id); if (x) A.free.push = x.push; audio.play('tick'); freeReset(); }, reset() { freeReset(); }, idea() { A.free.idea = ((A.free.idea || 0) + 1) % Site.ideas.length; $('idea').textContent = Site.ideas[A.free.idea]; } };
 
   let desmos = null;
-  function calcQ() { if (A.free || !A.st || !page()) return null; const pg = page(), k = K[pg.kind], d = D(), q = k.q ? k.q(pg, d) : null, s = pg.kind === 'trial' ? d.ask || {} : d; return q && q.calc && !s.ok && !s.bad ? q : null; }
+  function calcQ() {
+    if (A.free || !A.st) return null;
+    if (A.st.cur === 'quiz') {
+      const cur = A.st.quiz && A.st.quiz.cur;
+      if (!cur) return null;
+      const it = cur.items[cur.i];
+      return it && it.type === 'calc' ? it : null;
+    }
+    if (!page()) return null;
+    const pg = page(), k = K[pg.kind], d = D(), q = k.q ? k.q(pg, d) : null, s = pg.kind === 'trial' ? d.ask || {} : d;
+    return q && q.calc && !s.ok && !s.bad ? q : null;
+  }
   function calcSync() {
     const on = !!(calcQ() && window.Desmos); $('calc').hidden = !on; if (body.classList.contains('calcing') !== on) { body.classList.toggle('calcing', on); fitView(); if (!$('board').hidden && A.drawBoard) A.drawBoard(); } if (!on) return;
     if (!desmos) desmos = window.Desmos.ScientificCalculator($('calcHost'), { degreeMode: true, invertedColors: root.classList.contains('theme-dark'), settingsMenu: false }); else if (desmos.resize) desmos.resize();
@@ -1616,21 +2478,34 @@ window.createYard2d = function (canvas, hooks) {
   $('btnUse').onclick = () => {
     const q = calcQ(); if (!q || !desmos) return; const list = ((desmos.getState().expressions || {}).list || []).filter(x => x && x.latex); if (!list.length) return calcSay('Type your calculation into the calculator first.');
     let prev = null; const lines = list.map(x => { const p = window.Engine.parseCalc(x.latex, true, prev); if (p) prev = p; return p; }); if (!lines[lines.length - 1]) return calcSay('The calculator line is not finished. Check it and try again.');
-    const w = CC.chainWork(lines), bad = CC.workProblem(w, q.needs); if (bad) return calcSay(bad); calcSay(''); A.ui.draft = String(Number(w.value.toFixed(4))); A.ui.work = list.map(x => x.latex).join(' ; '); A.ui.note = null; renderTask();
+    const r = CC.chainWork(lines), bad = CC.workProblem(r, q.needs); if (bad) return calcSay(bad); calcSay(''); A.ui.draft = String(Number(r.value.toFixed(4))); A.ui.work = list.map(x => x.latex).join(' ; '); A.ui.note = null;
+    if (A.st.cur === 'quiz' && A.st.quiz && A.st.quiz.cur) { A.st.quiz.cur.answers[A.st.quiz.cur.i] = { value: A.ui.draft, work: A.ui.work }; A.save(); return renderQuiz(); }
+    renderTask();
   };
   addEventListener('load', () => { if (A.st && !A.free && body.dataset.screen === 'lab' && page()) renderTask(); });
 
   function speak() {
+    const clip = clipForCurrentStep();
+    if (clip && Voice.replay()) return;
+    if (clip && Voice.play(clip.id, clip.key, true)) return;
     const e = $('say'), fm = document.querySelector('#task .formula'); if (!e || !window.speechSynthesis) return; speechSynthesis.cancel();
-    const t = `${e.innerText}. ${fm ? fm.innerText.replace(/\s+/g, ' ') : ''}`.replace(/kg·m\/s/g, 'kilogram meters per second').replace(/N·s/g, 'newton seconds').replace(/m\/s/g, 'meters per second').replace(/(\d)\s*kg\b/g, '$1 kilograms').replace(/(\d)\s*N\b/g, '$1 newtons').replace(/F\s*net/g, 'net force').replace(/Δt/g, ' stopping time ').replace(/Δp/g, ' change in momentum ').replace(/−(?=\d)/g, 'negative ').replace(/×/g, ' times ').replace(/÷/g, ' divided by ').replace(/=/g, ' equals ').replace(/−/g, ' minus ').replace(/–/g, ' ');
-    speechSynthesis.speak(new SpeechSynthesisUtterance(t));
+    const docLang = (document.documentElement.lang || 'en').trim();
+    let t = `${e.innerText}. ${fm ? fm.innerText.replace(/\s+/g, ' ') : ''}`;
+    if (docLang.toLowerCase().startsWith('en')) {
+      t = t.replace(/kg·m\/s/g, 'kilogram meters per second').replace(/N·s/g, 'newton seconds').replace(/m\/s/g, 'meters per second').replace(/(\d)\s*kg\b/g, '$1 kilograms').replace(/(\d)\s*N\b/g, '$1 newtons').replace(/F\s*net/g, 'net force').replace(/Δt/g, ' stopping time ').replace(/Δp/g, ' change in momentum ').replace(/−(?=\d)/g, 'negative ').replace(/×/g, ' times ').replace(/÷/g, ' divided by ').replace(/=/g, ' equals ').replace(/−/g, ' minus ').replace(/–/g, ' ');
+    }
+    const u = new SpeechSynthesisUtterance(t);
+    u.lang = docLang;
+    speechSynthesis.speak(u);
   }
 
   document.addEventListener('click', e => {
     const p = e.target.closest('[data-part]'); if (p) { audio.play('tick'); return openPart(p.dataset.part); }
     const b = e.target.closest('[data-do]'); if (!b || b.disabled) return; const act = b.dataset.do; audio.start();
     if (A.free) { if (freeDo[act]) freeDo[act](b.dataset.v); return; }
-    if (act === 'free') return openFree(); if (act === 'say') return speak(); if (act === 'back') { audio.play('tick'); return go(Math.max(0, Math.min(part().i, pages().length) - 1)); }
+    if (act === 'free') return openFree(); if (act === 'say') return speak();
+    if (act === 'cert' || act === 'qstart' || act === 'qpick' || act === 'qback' || act === 'qnext') return quizAction(act, b.dataset.v, b);
+    if (act === 'back') { audio.play('tick'); return go(Math.max(0, Math.min(part().i, pages().length) - 1)); }
     const pg = page(), k = pg && K[pg.kind]; if (!k) return;
     if (act === 'next') { audio.play('tick'); return go(part().i + 1); } if (act === 'hint') { A.ui.hints++; return renderTask(); }
     if (act === 'check') k.check(pg, D()); if (act === 'launch') k.launch(pg, D()); if (act === 'guess') k.guess(b.dataset.v); if (act === 'new') k.again(pg); if (act === 'pad') k.pad(b.dataset.v);
@@ -1639,6 +2514,7 @@ window.createYard2d = function (canvas, hooks) {
 
   let choice = null;
   function menu() {
+    Voice.stop();
     A.free = null; body.dataset.screen = 'menu'; audio.roll(0); if (window.speechSynthesis) speechSynthesis.cancel(); if ($('hud2')) $('hud2').remove(); S.visible = true; S.title = true; yard.calm(); titleCrash(); replayBar();
     const saved = loadSaved(); $('resume').hidden = !saved; $('pickPeriod').hidden = !!saved; fitView();
   }
@@ -1656,12 +2532,35 @@ window.createYard2d = function (canvas, hooks) {
   $('btn-theme-toggle').onclick = () => { store.set('rcl_theme', root.classList.toggle('theme-dark') ? 'dark' : 'light'); paint(); };
   $('btn-projector-mode').onclick = () => { store.set('rcl_projector', root.classList.toggle('projector') ? 'on' : 'off'); paint(); };
   $('btnSound').onclick = () => { audio.toggle(); paint(); };
+  if ($('voiceSel')) {
+    $('voiceSel').value = Voice.get();
+    Voice.onChange(v => { if ($('voiceSel')) $('voiceSel').value = v; });
+    $('voiceSel').onchange = e => {
+      const v = Voice.set(e.target.value);
+      if (v !== 'off') {
+        const clip = clipForCurrentStep();
+        if (clip) Voice.play(clip.id, clip.key, true);
+      }
+    };
+  }
   if ($('viewSel')) $('viewSel').onchange = e => start(newFor(choiceOf(e.target.value)));
 
+  function bootCloud({ state, cloud, profile }) {
+    A.cloud = cloud; A.profile = profile;
+    if (profile.teacher || profile.preview) {
+      if ($('viewWrap')) $('viewWrap').hidden = false;
+      if ($('viewSel')) $('viewSel').value = state.tier || 'cp';
+    }
+    if ($('saveIndicator')) $('saveIndicator').hidden = false;
+    start(state);
+    updateScorePill();
+  }
   paint();
-  if (preview) { const t = L.TIERS.includes(params.get('view')) ? params.get('view') : 'conceptual'; $('viewWrap').hidden = false; $('viewSel').value = t; start(newFor(choiceOf(t))); } else menu();
+  if (Site.graded) {
+    S.title = true; titleCrash(); replayBar(); fitView();
+  } else if (preview) { const t = L.TIERS.includes(params.get('view')) ? params.get('view') : 'conceptual'; $('viewWrap').hidden = false; $('viewSel').value = t; start(newFor(choiceOf(t))); } else menu();
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitView);
-  window.CCLab = { A, yard, page, D, go, tick };
+  window.CCLab = { A, yard, page, D, go, tick, bootCloud };
 })();
 
 

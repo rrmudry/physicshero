@@ -39,6 +39,14 @@ All student records, course-specific grading materials, and internal resources h
 - `jumpeez-lab/` - Jumpeez Pop-Up Energy Challenge (open and guided lab), served at physicshero.net/jumpeez-lab/. This page is built from `rrmudry/rrmudry.github.io`, so don't edit it here. In that repository, run `node scripts/inline-studio.js Unit_3/jumpeez_lab --public ../physicshero`
 - `staircase-power-lab/` - Staircase Power Lab (open and guided lab), served at physicshero.net/staircase-power-lab/. This page is built from `rrmudry/rrmudry.github.io`, so don't edit it here. In that repository, run `node scripts/inline-studio.js Unit_3/staircase_power_lab --public ../physicshero`
 
+## License
+
+PhysicsHero uses a split license to keep both software and teaching materials openly reusable:
+
+- **Source code (`HTML`, `CSS`, `JS`)**: [MIT License](LICENSE)
+- **Worksheets, curriculum & original artwork**: [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/) (see [LICENSE-CONTENT.md](LICENSE-CONTENT.md))
+- **Third-party assets** retain their respective upstream licenses (see **Open-Source Credits** below).
+
 ## Open-Source Credits
 
 - **[Filamech](https://github.com/daniloc/filamech)** ([printmytoy.app](https://printmytoy.app)) — © 2026 [Danilo Campos](https://pandora.associates). Used in `filamech-distance-lab/`:

@@ -198,19 +198,40 @@
         return show !== lift;
       },
       draw() {
-        const cx = S.w * .3, top = 22, run = S.h - 190, cy = S.h - 74 - show * run, R = 17, gap = 11;
-        seg(g, 20, 14, S.w * .62, 14, INK, 10);
-        seg(g, cx - 70, S.h - 12, cx + 70, S.h - 12, GREY, 6);
-        const ax = cx + (n > 1 ? gap * (n / 2) + 24 : 26);   // rope to the hand
-        for (let i = 0; i < n; i++) { const x = n === 1 ? cx : cx + (i - (n - 1) / 2) * gap * 1.6; seg(g, x, top + 26, x, cy - (n > 1 ? 18 : 2), '#b5651d', 3.5); }
-        const hy = Math.min(S.h - 34, 96 + show * (S.h - 150));
-        seg(g, ax + 13, top + 24, ax + 26, hy, '#b5651d', 3.5);
-        dot(g, (cx + ax) / 2 + 2, top + 24, (ax - cx) / 2 + 12 > 30 ? 30 : (ax - cx) / 2 + 9, '#4b5278'); dot(g, (cx + ax) / 2 + 2, top + 24, 6, '#fff');
-        if (n > 1) { dot(g, cx, cy - 17, R + (n > 2 ? 9 : 0), '#4b5278'); dot(g, cx, cy - 17, 5, '#fff'); }
-        seg(g, cx, cy - 2, cx, cy + 6, INK, 4);
-        g.fillStyle = '#d99a4e'; g.fillRect(cx - 39, cy + 4, 78, 56); g.strokeStyle = '#8a5420'; g.lineWidth = 4; g.strokeRect(cx - 37, cy + 6, 74, 52);
-        text(g, '300 N', cx, cy + 38, INK, 'center', 17);
-        dot(g, ax + 27, hy, 12, '#f2b48c'); seg(g, ax + 27, hy + 20, ax + 27, hy + 20 + 76 / n ** .5 * .5, RED, 5);
+        // One continuous rope. Wheels sit a radius apart so every strand hangs straight
+        // and tangent: anchor, under a moving wheel, over a fixed wheel, ... to the hand.
+        const R = Math.min(20, S.w * .045), cx = S.w * .31 - R, half = Math.min(37, R * 2.1), floor = S.h - 12;
+        const beam = 14, fy = beam + 14 + R, low = floor - 58, high = fy + R * 3 + 24;
+        const crate = low - show * Math.max(20, low - high), my = crate - 14 - R;
+        const big = R * 1.6;                                  // the single wheel for 1 rope
+        const fixed = n === 1 ? [[cx + big, beam + 14 + big, big]] : n === 2 ? [[cx + 2 * R, fy, R]] : [[cx, fy, R], [cx + 4 * R, fy, R]];
+        const moving = n === 1 ? [] : n === 2 ? [cx] : [cx - 2 * R, cx + 2 * R];
+        const [lx, ly, lr] = fixed.at(-1), hx = lx + lr, hy = ly + 30 + show * (floor - 84 - ly - 30);
+        seg(g, 20, beam, S.w * .6, beam, INK, 10);
+        seg(g, cx - 64, floor, cx + 64, floor, GREY, 6);
+        for (const [x, y] of fixed) seg(g, x, beam, x, y, INK, 5);
+        for (const x of moving) seg(g, x, my, x, crate - 6, INK, 5);
+        if (n === 4) seg(g, moving[0], crate - 6, moving[1], crate - 6, INK, 5);
+        seg(g, cx, crate - 6, cx, crate + 2, INK, 5);
+        const wheel = (x, y, r, turn) => {
+          dot(g, x, y, r - 1, '#4b5278');
+          for (let k = 0; k < 3; k++) { const a = turn + k * 2.094; seg(g, x, y, x + Math.cos(a) * r * .62, y + Math.sin(a) * r * .62, '#8d95bb', 3); }
+          dot(g, x, y, 4.5, '#fff');
+        };
+        fixed.forEach(([x, y, r]) => wheel(x, y, r, show * 5)); moving.forEach(x => wheel(x, my, R, -show * 5));
+        g.strokeStyle = '#b5651d'; g.lineWidth = 4; g.beginPath();
+        if (n === 1) g.moveTo(cx, crate); else g.moveTo(moving[0] - R, beam + 4);
+        fixed.forEach(([x, y, r], k) => {
+          if (n > 1) g.arc(moving[k], my, R, Math.PI, 0, true);   // under the moving wheel
+          g.arc(x, y, r, Math.PI, 0);                             // over the fixed wheel
+        });
+        g.lineTo(hx, hy); g.stroke();
+        g.fillStyle = '#d99a4e'; g.fillRect(cx - half, crate, half * 2, 56); g.strokeStyle = '#8a5420'; g.lineWidth = 4; g.strokeRect(cx - half + 2, crate + 2, half * 2 - 4, 52);
+        text(g, '300 N', cx, crate + 34, INK, 'center', R < 17 ? 15 : 17);
+        const tip = hy + 20 + 44 / n;                         // pull arrow, length follows the force
+        seg(g, hx, hy, hx, tip, RED, 5);
+        g.fillStyle = RED; g.beginPath(); g.moveTo(hx, tip + 11); g.lineTo(hx - 8, tip - 1); g.lineTo(hx + 8, tip - 1); g.fill();
+        dot(g, hx, hy, 11, '#f2b48c');
         // force and distance as bars with one shared full scale
         const bx = S.w * .66, bw = S.w - bx - 18, bar = (y, t, f, c) => { text(g, t, bx, y); g.fillStyle = '#d8e0ef'; g.fillRect(bx, y + 9, bw, 20); g.fillStyle = c; g.fillRect(bx, y + 9, bw * f, 20); };
         bar(S.h * .3, `Force ${LOAD / n} N`, 1 / n, RED);

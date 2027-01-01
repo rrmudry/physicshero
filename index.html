@@ -2,503 +2,293 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>PhysicsHero | Interactive Physics Simulations & Tools</title>
-  <meta name="description" content="Explore interactive physics simulations, computational labs, and visualization tools created for learners and educators. Hosted at physicshero.net.">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PhysicsHero | Physics you can play with</title>
+  <meta name="description" content="17 free, interactive physics labs for students and teachers. Crash carts, build coasters, lift loads and see sound, right in your browser.">
+  <meta name="theme-color" content="#6ec6ff">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="PhysicsHero | Physics you can play with">
+  <meta property="og:description" content="17 free, interactive physics labs for students and teachers. Crash carts, build coasters, lift loads and see sound, right in your browser.">
+  <meta property="og:url" content="https://physicshero.net/">
+  <meta property="og:image" content="https://physicshero.net/share.jpg">
+  <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@112..125,800..900&family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css?v=2">
 </head>
-<body>
-  <div class="ambient-glow"></div>
-
-  <!-- Header -->
-  <header>
-    <div class="nav-container">
-      <a href="#" class="logo">
-        <div class="logo-icon">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-            <circle cx="12" cy="12" r="2"></circle>
-            <path d="M12 2a10 10 0 0 0-7.07 17.07l.07.07A10 10 0 0 0 12 22a10 10 0 0 0 7.07-2.86l.07-.07A10 10 0 0 0 12 2Z" opacity="0.3"></path>
-            <path d="M4.93 4.93C1.02 8.84 1.02 15.16 4.93 19.07"></path>
-            <path d="M19.07 4.93c3.91 3.91 3.91 10.23 0 14.14"></path>
-          </svg>
-        </div>
-        <span>PhysicsHero</span>
-        <span class="logo-badge">Portal</span>
-      </a>
-
-      <nav>
-        <ul class="nav-links">
-          <li><a href="#simulations">Simulations</a></li>
-          <li><a href="worksheets/">Worksheets</a></li>
-          <li><a href="#about">About</a></li>
-          <li>
-            <a href="https://github.com/rrmudry/physicshero" class="btn-github" target="_blank" rel="noopener">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
-                <path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/>
-              </svg>
-              GitHub
-            </a>
-          </li>
-        </ul>
-      </nav>
-    </div>
+<body id="top">
+  <header class="top">
+    <a href="#top" class="logo"><img src="favicon.svg" width="40" height="40" alt="">PhysicsHero</a>
+    <nav aria-label="Main">
+      <a href="#labs">Labs</a>
+      <a href="worksheets/">Worksheets</a>
+      <a href="#about">About</a>
+    </nav>
   </header>
 
-  <!-- Hero Section -->
-  <section class="hero">
-    <div class="hero-tag">
-      <span>⚡</span> Next-Gen Educational Physics
+  <!-- Hero: a working roller coaster (js/coaster.js) -->
+  <section class="hero" id="hero">
+    <canvas id="coaster" aria-hidden="true"></canvas>
+    <div class="hero-text">
+      <h1>Physics you can play with</h1>
+      <p>17 free labs for students and teachers. Start with this one: drag the yellow handles to reshape the hills.</p>
+      <a class="go" href="#labs">Pick a lab</a>
     </div>
-    <h1>Visualizing the <span class="gradient-text">Laws of Nature</span></h1>
-    <p>
-      An open-access hub of interactive physics webapps, simulations, and computational models for physics students, educators, and enthusiasts.
-    </p>
-
-    <!-- Interactive Canvas Playground -->
-    <div class="canvas-wrapper">
-      <canvas id="physicsCanvas"></canvas>
-      <div class="canvas-hint">Interactive: Hover or click to manipulate gravitational & charge fields</div>
+    <div id="handles" role="group" aria-label="Hill heights"></div>
+    <div class="dash">
+      <div class="ebar" aria-hidden="true">
+        <div class="bar"><i id="e-pe"></i><i id="e-ke"></i><i id="e-heat"></i></div>
+        <div class="key"><span class="pe">Height energy</span><span class="ke">Motion energy</span><span class="heat">Heat</span></div>
+      </div>
+      <p class="speed" aria-hidden="true"><b id="speed">0</b> m/s</p>
+      <button type="button" id="ride">Pause</button>
+      <p id="ride-msg" role="status"></p>
     </div>
   </section>
 
-  <!-- Main Showcase -->
-  <main>
-    <div class="section-header" id="simulations">
-      <div>
-        <h2 class="section-title">Physics Simulations & Tools</h2>
-        <p class="section-desc">Public, sanitized tools and experiments ported from classroom curriculum</p>
+  <main id="labs">
+    <div class="finder">
+      <label for="q">Find a lab</label>
+      <input type="search" id="q" placeholder="Try “graphing” or “crash”" autocomplete="off">
+      <div class="chips" role="group" aria-label="Lab type">
+        <button type="button" data-mode="" aria-pressed="true">All 17</button>
+        <button type="button" data-mode="o">Open lab</button>
+        <button type="button" data-mode="g">Guided lab</button>
+        <button type="button" data-mode="p">Practice</button>
+        <button type="button" data-mode="d">Design game</button>
       </div>
+      <p id="count" role="status"></p>
     </div>
 
-    <div class="cards-grid">
-      <!-- Card: Sound Wave Studio -->
-      <div class="card">
-        <div class="card-top">
-          <div class="card-icon">🔊</div>
-        </div>
-        <h3 class="card-title">Sound Wave Studio</h3>
-        <p class="card-description">
-          Capture tuning fork sound waves with a Chromebook or phone microphone, measure period and amplitude, and export sinusoidal data tables to Desmos.
-        </p>
-        <div class="card-footer">
-          <div class="tag-list">
-            <span class="tag">Sound</span>
-            <span class="tag">Sinusoids</span>
-          </div>
-          <a href="sound-wave-lab/" class="card-link">Launch →</a>
-        </div>
-      </div>
+    <!-- The cart rolls to whichever topic is on screen -->
+    <nav class="rail" aria-label="Topics"><div><a href="#motion">Motion</a><a href="#momentum">Momentum</a><a href="#energy">Energy</a><a href="#work">Work</a><a href="#sound">Sound</a><span class="cart" aria-hidden="true"></span></div></nav>
 
-      <!-- Card: Filamech Lab -->
-      <div class="card">
-        <a href="filamech-distance-lab/" class="card-thumb" aria-hidden="true" tabindex="-1">
-          <img src="filamech-distance-lab/thumbnail.webp" width="1280" height="720" alt="" loading="lazy">
-        </a>
-        <!-- The thumbnail shows the title, so the heading is for screen readers -->
-        <h3 class="card-title visually-hidden">Filamech Lab</h3>
-        <p class="card-description">
-          Walk five articulated 3D Filamech robots across 1D runways and 2D compass grids to compare total distance against straight-line displacement with CAD measuring tools and neural-voice guidance.
-        </p>
-        <p class="card-credit">
-          Robots &amp; rig: <a href="https://github.com/daniloc/filamech" target="_blank" rel="noopener">Filamech</a> © 2026 <a href="https://printmytoy.app" target="_blank" rel="noopener">Danilo Campos</a> (<a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a> · <a href="https://www.apache.org/licenses/LICENSE-2.0" target="_blank" rel="noopener">Apache 2.0</a>).
-        </p>
-        <div class="card-footer">
-          <div class="tag-list">
-            <span class="tag">Kinematics</span>
-            <span class="tag">Vectors</span>
+    <!-- To add a lab: copy an <article class="card"> into its topic.
+         data-mode letters: o = open lab, g = guided lab, p = practice, d = design game.
+         The lab counts on this page update themselves, except in the hero and the meta tags. -->
+    <div id="topics">
+      <section class="band" id="motion" aria-labelledby="motion-h">
+        <div class="intro">
+          <h2 id="motion-h">Distance and displacement</h2>
+          <p>How far you walk and how far you get are two different numbers. Tap the grid to walk somewhere, then head home and watch one of them drop to zero.</p>
+          <div class="toy">
+            <canvas id="toy-motion" role="img" aria-label="A walker on a grid. The path walked is blue and the straight line from the start is red."></canvas>
+            <div class="controls"><button type="button" id="walk-home">Walk home</button><button type="button" id="walk-clear" class="quiet">Start over</button></div>
+            <p class="read" id="read-motion"></p>
           </div>
-          <a href="filamech-distance-lab/" class="card-link">Launch →</a>
         </div>
-      </div>
+        <div class="cards">
+          <!-- Filamech Lab -->
+          <article class="card" data-mode="g">
+            <img src="filamech-distance-lab/thumbnail.webp" width="1280" height="720" alt="" loading="lazy">
+            <h3><a href="filamech-distance-lab/">Filamech Lab</a></h3>
+            <p>Walk five 3D robots along runways and compass grids, then measure distance against displacement with CAD tools. A voice guide talks you through it.</p>
+            <p class="credit">Robots &amp; rig: <a href="https://github.com/daniloc/filamech" target="_blank" rel="noopener">Filamech</a> © 2026 <a href="https://printmytoy.app" target="_blank" rel="noopener">Danilo Campos</a> (<a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a> · <a href="https://www.apache.org/licenses/LICENSE-2.0" target="_blank" rel="noopener">Apache 2.0</a>).</p>
+            <div class="meta"><span><b>Guided lab</b> Kinematics, Vectors</span><button type="button" class="copy" aria-label="Copy link to Filamech Lab">Copy link</button></div>
+          </article>
+        </div>
+      </section>
 
-      <!-- Card: Truck Stop Lab -->
-      <div class="card">
-        <a href="truck-stop-lab/" class="card-thumb" aria-hidden="true" tabindex="-1">
-          <img src="truck-stop-lab/thumbnail.webp" width="1280" height="720" alt="" loading="lazy">
-        </a>
-        <!-- The thumbnail shows the title, so the heading is for screen readers -->
-        <h3 class="card-title visually-hidden">Truck Stop Lab</h3>
-        <p class="card-description">
-          Drive a 3D pickup truck to a brake line, read a stopwatch, graph your own data, hunt for tying pairs, find the rule p = m × v, and test your predictions.
-        </p>
-        <div class="card-footer">
-          <div class="tag-list">
-            <span class="tag">Momentum</span>
-            <span class="tag">Graphing</span>
+      <section class="band" id="momentum" aria-labelledby="momentum-h">
+        <div class="intro">
+          <h2 id="momentum-h">Momentum and crashes</h2>
+          <p>Let one ball go and one ball leaves. Let three go and three leave. Drag a ball back and release it, and momentum does the counting.</p>
+          <div class="toy">
+            <canvas id="toy-momentum" role="img" aria-label="A Newton's cradle with five steel balls."></canvas>
+            <div class="controls"><button type="button" data-drop="1">Drop 1</button><button type="button" data-drop="2">Drop 2</button><button type="button" data-drop="3">Drop 3</button></div>
+            <p class="read" id="read-momentum"></p>
           </div>
-          <a href="truck-stop-lab/" class="card-link">Launch →</a>
         </div>
-      </div>
+        <div class="cards">
+          <!-- Rocket Cart Lab -->
+          <article class="card" data-mode="og">
+            <img src="rocket-cart-lab/thumbnail.webp" width="1280" height="720" alt="" loading="lazy">
+            <h3><a href="rocket-cart-lab/">Rocket Cart Lab</a></h3>
+            <p>Launch a dragon rocket cart along a frictionless sky rail. Collect data, graph momentum, and use impulse to fly missions.</p>
+            <div class="meta"><span><b>Open lab · Guided lab</b> Impulse, Momentum</span><button type="button" class="copy" aria-label="Copy link to Rocket Cart Lab">Copy link</button></div>
+          </article>
+          <!-- Castle Crash Lab -->
+          <article class="card" data-mode="og">
+            <img src="castle-crash-lab/thumbnail.webp" width="1280" height="720" alt="" loading="lazy">
+            <h3><a href="castle-crash-lab/">Castle Crash Lab</a></h3>
+            <p>Crash a knight’s cart into stone, wood, straw and feathers. Measure the force and keep the knight safe.</p>
+            <div class="meta"><span><b>Open lab · Guided lab</b> Impulse, Collisions</span><button type="button" class="copy" aria-label="Copy link to Castle Crash Lab">Copy link</button></div>
+          </article>
+          <!-- Truck Stop Lab -->
+          <article class="card" data-mode="g">
+            <img src="truck-stop-lab/thumbnail.webp" width="1280" height="720" alt="" loading="lazy">
+            <h3><a href="truck-stop-lab/">Truck Stop Lab</a></h3>
+            <p>Drive a 3D pickup to the brake line, time the stop, and graph your way to p&nbsp;=&nbsp;m&nbsp;×&nbsp;v.</p>
+            <div class="meta"><span><b>Guided lab</b> Momentum, Graphing</span><button type="button" class="copy" aria-label="Copy link to Truck Stop Lab">Copy link</button></div>
+          </article>
+        </div>
+      </section>
 
-      <!-- Card: Rocket Cart Lab -->
-      <div class="card">
-        <a href="rocket-cart-lab/" class="card-thumb" aria-hidden="true" tabindex="-1">
-          <img src="rocket-cart-lab/thumbnail.webp" width="1280" height="720" alt="" loading="lazy">
-        </a>
-        <!-- The thumbnail shows the title, so the heading is for screen readers -->
-        <h3 class="card-title visually-hidden">Rocket Cart Lab</h3>
-        <p class="card-description">
-          Launch a dragon rocket cart along a frictionless 3D sky rail. Explore freely in the open lab, or follow the guided lab to collect data, graph momentum, and use impulse to fly missions.
-        </p>
-        <div class="card-footer">
-          <div class="tag-list">
-            <span class="tag">Impulse</span>
-            <span class="tag">Momentum</span>
+      <section class="band" id="energy" aria-labelledby="energy-h">
+        <div class="intro">
+          <h2 id="energy-h">Energy, stored and spent</h2>
+          <p>Squeeze the spring, let go, and see how high the ball jumps. Then squeeze it twice as far. The height does not double.</p>
+          <div class="toy">
+            <canvas id="toy-energy" role="img" aria-label="A ball on a spring beside a height ruler."></canvas>
+            <div class="controls"><label for="squeeze">Squeeze <input type="range" id="squeeze" min="2" max="10" step="1" value="5"></label><button type="button" id="launch">Launch</button></div>
+            <p class="read" id="read-energy"></p>
           </div>
-          <a href="rocket-cart-lab/" class="card-link">Launch →</a>
         </div>
-      </div>
+        <div class="cards">
+          <!-- Coaster Forge 3D -->
+          <article class="card" data-mode="d">
+            <img src="coaster-maker/thumbnail.webp" width="1280" height="720" alt="" loading="lazy">
+            <h3><a href="coaster-maker/">Coaster Forge 3D</a></h3>
+            <p>Build a coaster from lifts, drops, loops and brakes, then ride it. Six engineering contracts with real budgets and G-force limits, or build anything you like.</p>
+            <div class="meta"><span><b>Design game</b> Energy, Engineering</span><button type="button" class="copy" aria-label="Copy link to Coaster Forge 3D">Copy link</button></div>
+          </article>
+          <!-- Roller Coaster Energy Lab -->
+          <article class="card" data-mode="og">
+            <img src="coaster-energy-studio/thumbnail.webp" width="1280" height="720" alt="" loading="lazy">
+            <h3><a href="coaster-energy-studio/">Roller Coaster Energy Lab</a></h3>
+            <p>Set the hills, fill the seats, and follow potential energy, kinetic energy and heat along the track.</p>
+            <div class="meta"><span><b>Open lab · Guided lab</b> Energy, Conservation</span><button type="button" class="copy" aria-label="Copy link to Roller Coaster Energy Lab">Copy link</button></div>
+          </article>
+          <!-- Kinetic Energy Crash Lab -->
+          <article class="card" data-mode="og">
+            <img src="ke-crash-lab/thumbnail.webp" width="1280" height="720" alt="" loading="lazy">
+            <h3><a href="ke-crash-lab/">Kinetic Energy Crash Lab</a></h3>
+            <p>Crash cars, vans and trucks into a barrier. Find out what mass and speed each do to kinetic energy.</p>
+            <div class="meta"><span><b>Open lab · Guided lab</b> Energy, Collisions</span><button type="button" class="copy" aria-label="Copy link to Kinetic Energy Crash Lab">Copy link</button></div>
+          </article>
+          <!-- Gravitational Potential Energy Studio -->
+          <article class="card" data-mode="og">
+            <img src="pe-studio/thumbnail.webp" width="1280" height="720" alt="" loading="lazy">
+            <h3><a href="pe-studio/">Gravitational Potential Energy Studio</a></h3>
+            <p>Lift a crate on Earth, the Moon or Jupiter. Move the line where height is zero and see energy go below it.</p>
+            <div class="meta"><span><b>Open lab · Guided lab</b> Potential energy, Graphing</span><button type="button" class="copy" aria-label="Copy link to Gravitational Potential Energy Studio">Copy link</button></div>
+          </article>
+          <!-- Rubber Band Stretch Lab -->
+          <article class="card" data-mode="og">
+            <img src="hookes-law-lab/thumbnail.webp" width="1280" height="720" alt="" loading="lazy">
+            <h3><a href="hookes-law-lab/">Rubber Band Stretch Lab</a></h3>
+            <p>Pull a virtual rubber band, read the ruler, and graph force against stretch to find how stiff it is.</p>
+            <div class="meta"><span><b>Open lab · Guided lab</b> Hooke’s law, Graphing</span><button type="button" class="copy" aria-label="Copy link to Rubber Band Stretch Lab">Copy link</button></div>
+          </article>
+          <!-- Jumpeez Pop-Up Energy Challenge -->
+          <article class="card" data-mode="og">
+            <img src="jumpeez-lab/thumbnail.webp" width="1280" height="720" alt="" loading="lazy">
+            <h3><a href="jumpeez-lab/">Jumpeez Pop-Up Energy Challenge</a></h3>
+            <p>Pop a spring toy, measure its jump, and use your graph to find the mass of mystery objects.</p>
+            <div class="meta"><span><b>Open lab · Guided lab</b> Energy, Springs</span><button type="button" class="copy" aria-label="Copy link to Jumpeez Pop-Up Energy Challenge">Copy link</button></div>
+          </article>
+          <!-- Potential Energy Practice -->
+          <article class="card" data-mode="p">
+            <img src="pe-practice/thumbnail.webp" width="1280" height="720" alt="" loading="lazy">
+            <h3><a href="pe-practice/">Potential Energy Practice</a></h3>
+            <p>Read and draw energy graphs, then solve problems with cranes, slingshots and springs.</p>
+            <div class="meta"><span><b>Practice</b> Potential energy, Problems</span><button type="button" class="copy" aria-label="Copy link to Potential Energy Practice">Copy link</button></div>
+          </article>
+        </div>
+      </section>
 
-      <!-- Card: Castle Crash Lab -->
-      <div class="card">
-        <a href="castle-crash-lab/" class="card-thumb" aria-hidden="true" tabindex="-1">
-          <img src="castle-crash-lab/thumbnail.webp" width="1280" height="720" alt="" loading="lazy">
-        </a>
-        <!-- The thumbnail shows the title, so the heading is for screen readers -->
-        <h3 class="card-title visually-hidden">Castle Crash Lab</h3>
-        <p class="card-description">
-          Crash a knight’s cart into stone, wood, straw, and feathers. Explore freely in the open lab, or follow the guided lab to measure crash forces, graph your data, and keep the knight safe.
-        </p>
-        <div class="card-footer">
-          <div class="tag-list">
-            <span class="tag">Impulse</span>
-            <span class="tag">Collisions</span>
+      <section class="band" id="work" aria-labelledby="work-h">
+        <div class="intro">
+          <h2 id="work-h">Work, power and machines</h2>
+          <p>A pulley cannot give you free work. Add ropes, pull the load up, and compare how hard you pull with how far.</p>
+          <div class="toy">
+            <canvas id="toy-work" role="img" aria-label="A pulley lifting a 300 newton crate."></canvas>
+            <div class="controls"><span class="seg" role="group" aria-label="Ropes holding the load"><button type="button" data-ropes="1">1 rope</button><button type="button" data-ropes="2" aria-pressed="true">2 ropes</button><button type="button" data-ropes="4">4 ropes</button></span><label for="pull">Pull <input type="range" id="pull" min="0" max="100" value="45"></label></div>
+            <p class="read" id="read-work"></p>
           </div>
-          <a href="castle-crash-lab/" class="card-link">Launch →</a>
         </div>
-      </div>
+        <div class="cards">
+          <!-- Pulleys and Ramps Lab -->
+          <article class="card" data-mode="og">
+            <img src="tradeoff-lab/thumbnail.webp" width="1280" height="720" alt="" loading="lazy">
+            <h3><a href="tradeoff-lab/">Pulleys and Ramps Lab</a></h3>
+            <p>Lift a load with pulleys and ramps. Read the force and the rope distance, and find out what a simple machine really saves you.</p>
+            <div class="meta"><span><b>Open lab · Guided lab</b> Work, Simple machines</span><button type="button" class="copy" aria-label="Copy link to Pulleys and Ramps Lab">Copy link</button></div>
+          </article>
+          <!-- Mechanical Work Studio -->
+          <article class="card" data-mode="og">
+            <img src="work-studio/thumbnail.webp" width="1280" height="720" alt="" loading="lazy">
+            <h3><a href="work-studio/">Mechanical Work Studio</a></h3>
+            <p>Pull a crate with any force, distance and rope angle. Find out when a force does no work at all.</p>
+            <div class="meta"><span><b>Open lab · Guided lab</b> Work, Graphing</span><button type="button" class="copy" aria-label="Copy link to Mechanical Work Studio">Copy link</button></div>
+          </article>
+          <!-- Cars & Horsepower -->
+          <article class="card" data-mode="og">
+            <img src="car-horsepower-lab/thumbnail.webp" width="1280" height="720" alt="" loading="lazy">
+            <h3><a href="car-horsepower-lab/">Cars &amp; Horsepower</a></h3>
+            <p>Drive anything from a small car to a loaded truck up a hill, and find the horsepower it takes.</p>
+            <div class="meta"><span><b>Open lab · Guided lab</b> Power, Work</span><button type="button" class="copy" aria-label="Copy link to Cars &amp; Horsepower">Copy link</button></div>
+          </article>
+          <!-- Staircase Power Lab -->
+          <article class="card" data-mode="og">
+            <img src="staircase-power-lab/thumbnail.webp" width="1280" height="720" alt="" loading="lazy">
+            <h3><a href="staircase-power-lab/">Staircase Power Lab</a></h3>
+            <p>Time a virtual climber, or use your own staircase and a stopwatch, to find the power in a climb.</p>
+            <div class="meta"><span><b>Open lab · Guided lab</b> Power, Work</span><button type="button" class="copy" aria-label="Copy link to Staircase Power Lab">Copy link</button></div>
+          </article>
+          <!-- Work & Simple Machines Practice -->
+          <article class="card" data-mode="p">
+            <img src="machines-practice/thumbnail.webp" width="1280" height="720" alt="" loading="lazy">
+            <h3><a href="machines-practice/">Work &amp; Simple Machines Practice</a></h3>
+            <p>Solve problems with pulleys, ramps and friction, one step at a time. New numbers every try.</p>
+            <div class="meta"><span><b>Practice</b> Simple machines, Problems</span><button type="button" class="copy" aria-label="Copy link to Work &amp; Simple Machines Practice">Copy link</button></div>
+          </article>
+        </div>
+      </section>
 
-      <!-- Card: Kinetic Energy Crash Lab -->
-      <div class="card">
-        <a href="ke-crash-lab/" class="card-thumb" aria-hidden="true" tabindex="-1">
-          <img src="ke-crash-lab/thumbnail.webp" width="1280" height="720" alt="" loading="lazy">
-        </a>
-        <!-- The thumbnail shows the title, so the heading is for screen readers -->
-        <h3 class="card-title visually-hidden">Kinetic Energy Crash Lab</h3>
-        <p class="card-description">
-          Crash cars, vans, and trucks into a barrier and read the energy meter. Explore freely in the open lab, or follow the guided lab to find out what mass and speed do to kinetic energy.
-        </p>
-        <div class="card-footer">
-          <div class="tag-list">
-            <span class="tag">Energy</span>
-            <span class="tag">Collisions</span>
+      <section class="band" id="sound" aria-labelledby="sound-h">
+        <div class="intro">
+          <h2 id="sound-h">Sound you can see</h2>
+          <p>Strike the fork to hear it and watch the wave it makes. Raise the pitch and the peaks crowd together.</p>
+          <div class="toy">
+            <canvas id="toy-sound" role="img" aria-label="A tuning fork and the sound wave it makes."></canvas>
+            <div class="controls"><label for="pitch">Pitch <input type="range" id="pitch" min="128" max="512" step="8" value="256"></label><button type="button" id="strike">Strike the fork</button></div>
+            <p class="read" id="read-sound"></p>
           </div>
-          <a href="ke-crash-lab/" class="card-link">Launch →</a>
         </div>
-      </div>
-
-      <!-- Card: Roller Coaster Energy Lab -->
-      <div class="card">
-        <a href="coaster-energy-studio/" class="card-thumb" aria-hidden="true" tabindex="-1">
-          <img src="coaster-energy-studio/thumbnail.webp" width="1280" height="720" alt="" loading="lazy">
-        </a>
-        <!-- The thumbnail shows the title, so the heading is for screen readers -->
-        <h3 class="card-title visually-hidden">Roller Coaster Energy Lab</h3>
-        <p class="card-description">
-          Set the hills, fill the seats, and ride a 3D roller coaster. Explore freely in the open lab, or follow the guided lab to track potential energy, kinetic energy, and heat along the track.
-        </p>
-        <div class="card-footer">
-          <div class="tag-list">
-            <span class="tag">Energy</span>
-            <span class="tag">Conservation</span>
-          </div>
-          <a href="coaster-energy-studio/" class="card-link">Launch →</a>
+        <div class="cards">
+          <!-- Sound Wave Studio -->
+          <article class="card" data-mode="o">
+            <img src="sound-wave-lab/thumbnail.webp" width="1280" height="720" alt="" loading="lazy">
+            <h3><a href="sound-wave-lab/">Sound Wave Studio</a></h3>
+            <p>Capture a real tuning fork with a Chromebook or phone microphone, measure period and amplitude, and send the data table to Desmos.</p>
+            <div class="meta"><span><b>Open lab</b> Waves, Sinusoids</span><button type="button" class="copy" aria-label="Copy link to Sound Wave Studio">Copy link</button></div>
+          </article>
         </div>
-      </div>
-
-      <!-- Card: Coaster Forge 3D -->
-      <div class="card">
-        <a href="coaster-maker/" class="card-thumb" aria-hidden="true" tabindex="-1">
-          <img src="coaster-maker/thumbnail.webp" width="1280" height="720" alt="" loading="lazy">
-        </a>
-        <!-- The thumbnail shows the title, so the heading is for screen readers -->
-        <h3 class="card-title visually-hidden">Coaster Forge 3D</h3>
-        <p class="card-description">
-          Build a roller coaster from lifts, drops, loops, and brakes, then ride it. Take on six engineering contracts with real budgets and G-force limits, or build anything you like.
-        </p>
-        <div class="card-footer">
-          <div class="tag-list">
-            <span class="tag">Energy</span>
-            <span class="tag">Engineering</span>
-          </div>
-          <a href="coaster-maker/" class="card-link">Launch →</a>
-        </div>
-      </div>
-
-      <!-- Card: Pulleys and Ramps Lab -->
-      <div class="card">
-        <a href="tradeoff-lab/" class="card-thumb" aria-hidden="true" tabindex="-1">
-          <img src="tradeoff-lab/thumbnail.webp" width="1280" height="720" alt="" loading="lazy">
-        </a>
-        <!-- The thumbnail shows the title, so the heading is for screen readers -->
-        <h3 class="card-title visually-hidden">Pulleys and Ramps Lab</h3>
-        <p class="card-description">
-          Lift a load with pulleys and ramps. Read the force and the rope distance, and find out what a simple machine really saves you.
-        </p>
-        <div class="card-footer">
-          <div class="tag-list">
-            <span class="tag">Work</span>
-            <span class="tag">Simple Machines</span>
-          </div>
-          <a href="tradeoff-lab/" class="card-link">Launch →</a>
-        </div>
-      </div>
-
-      <!-- Card: Mechanical Work Studio -->
-      <div class="card">
-        <a href="work-studio/" class="card-thumb" aria-hidden="true" tabindex="-1">
-          <img src="work-studio/thumbnail.webp" width="1280" height="720" alt="" loading="lazy">
-        </a>
-        <!-- The thumbnail shows the title, so the heading is for screen readers -->
-        <h3 class="card-title visually-hidden">Mechanical Work Studio</h3>
-        <p class="card-description">
-          Pull a crate with any force, any distance, and any rope angle. Graph the work, and find out when a force does no work at all.
-        </p>
-        <div class="card-footer">
-          <div class="tag-list">
-            <span class="tag">Work</span>
-            <span class="tag">Graphing</span>
-          </div>
-          <a href="work-studio/" class="card-link">Launch →</a>
-        </div>
-      </div>
-
-      <!-- Card: Gravitational Potential Energy Studio -->
-      <div class="card">
-        <a href="pe-studio/" class="card-thumb" aria-hidden="true" tabindex="-1">
-          <img src="pe-studio/thumbnail.webp" width="1280" height="720" alt="" loading="lazy">
-        </a>
-        <!-- The thumbnail shows the title, so the heading is for screen readers -->
-        <h3 class="card-title visually-hidden">Gravitational Potential Energy Studio</h3>
-        <p class="card-description">
-          Lift a crate on Earth, the Moon, or Jupiter. Move the line where height is zero, graph the energy, and find out how it can go below zero.
-        </p>
-        <div class="card-footer">
-          <div class="tag-list">
-            <span class="tag">Potential energy</span>
-            <span class="tag">Graphing</span>
-          </div>
-          <a href="pe-studio/" class="card-link">Launch →</a>
-        </div>
-      </div>
-
-      <!-- Card: Cars & Horsepower -->
-      <div class="card">
-        <a href="car-horsepower-lab/" class="card-thumb" aria-hidden="true" tabindex="-1">
-          <img src="car-horsepower-lab/thumbnail.webp" width="1280" height="720" alt="" loading="lazy">
-        </a>
-        <!-- The thumbnail shows the title, so the heading is for screen readers -->
-        <h3 class="card-title visually-hidden">Cars &amp; Horsepower</h3>
-        <p class="card-description">
-          Drive anything from a small car to a loaded truck up a hill. Change the mass, the height, and the time, and find the horsepower it takes.
-        </p>
-        <div class="card-footer">
-          <div class="tag-list">
-            <span class="tag">Power</span>
-            <span class="tag">Work</span>
-          </div>
-          <a href="car-horsepower-lab/" class="card-link">Launch →</a>
-        </div>
-      </div>
-
-      <!-- Card: Potential Energy Practice -->
-      <div class="card">
-        <a href="pe-practice/" class="card-thumb" aria-hidden="true" tabindex="-1">
-          <img src="pe-practice/thumbnail.webp" width="1280" height="720" alt="" loading="lazy">
-        </a>
-        <!-- The thumbnail shows the title, so the heading is for screen readers -->
-        <h3 class="card-title visually-hidden">Potential Energy Practice</h3>
-        <p class="card-description">
-          Read and draw energy graphs, then solve problems with cranes, slingshots, and springs. Pick the path that fits you.
-        </p>
-        <div class="card-footer">
-          <div class="tag-list">
-            <span class="tag">Potential energy</span>
-            <span class="tag">Practice</span>
-          </div>
-          <a href="pe-practice/" class="card-link">Launch →</a>
-        </div>
-      </div>
-
-      <!-- Card: Work & Simple Machines Practice -->
-      <div class="card">
-        <a href="machines-practice/" class="card-thumb" aria-hidden="true" tabindex="-1">
-          <img src="machines-practice/thumbnail.webp" width="1280" height="720" alt="" loading="lazy">
-        </a>
-        <!-- The thumbnail shows the title, so the heading is for screen readers -->
-        <h3 class="card-title visually-hidden">Work &amp; Simple Machines Practice</h3>
-        <p class="card-description">
-          Solve problems with pulleys, ramps, and friction, one step at a time. New numbers every time you try.
-        </p>
-        <div class="card-footer">
-          <div class="tag-list">
-            <span class="tag">Simple machines</span>
-            <span class="tag">Practice</span>
-          </div>
-          <a href="machines-practice/" class="card-link">Launch →</a>
-        </div>
-      </div>
-
-      <div class="card">
-        <a href="hookes-law-lab/" class="card-thumb" aria-hidden="true" tabindex="-1">
-          <img src="hookes-law-lab/thumbnail.webp" width="1280" height="720" alt="" loading="lazy">
-        </a>
-        <!-- The thumbnail shows the title, so the heading is for screen readers -->
-        <h3 class="card-title visually-hidden">Rubber Band Stretch Lab</h3>
-        <p class="card-description">
-          Pull a virtual rubber band, read the ruler, and graph force against stretch to find how stiff it is.
-        </p>
-        <div class="card-footer">
-          <div class="tag-list">
-            <span class="tag">Hooke's Law</span>
-            <span class="tag">Open Lab</span>
-          </div>
-          <a href="hookes-law-lab/" class="card-link">Launch →</a>
-        </div>
-      </div>
-
-      <div class="card">
-        <a href="jumpeez-lab/" class="card-thumb" aria-hidden="true" tabindex="-1">
-          <img src="jumpeez-lab/thumbnail.webp" width="1280" height="720" alt="" loading="lazy">
-        </a>
-        <!-- The thumbnail shows the title, so the heading is for screen readers -->
-        <h3 class="card-title visually-hidden">Jumpeez Pop-Up Energy Challenge</h3>
-        <p class="card-description">
-          Pop a spring toy, measure how high it jumps, and use your graph to find the mass of mystery objects.
-        </p>
-        <div class="card-footer">
-          <div class="tag-list">
-            <span class="tag">Energy</span>
-            <span class="tag">Open Lab</span>
-          </div>
-          <a href="jumpeez-lab/" class="card-link">Launch →</a>
-        </div>
-      </div>
-
-      <div class="card">
-        <a href="staircase-power-lab/" class="card-thumb" aria-hidden="true" tabindex="-1">
-          <img src="staircase-power-lab/thumbnail.webp" width="1280" height="720" alt="" loading="lazy">
-        </a>
-        <!-- The thumbnail shows the title, so the heading is for screen readers -->
-        <h3 class="card-title visually-hidden">Staircase Power Lab</h3>
-        <p class="card-description">
-          Find the power it takes to climb the stairs. Time a virtual climber, or use your own staircase and a stopwatch.
-        </p>
-        <div class="card-footer">
-          <div class="tag-list">
-            <span class="tag">Power</span>
-            <span class="tag">Open Lab</span>
-          </div>
-          <a href="staircase-power-lab/" class="card-link">Launch →</a>
-        </div>
-      </div>
-
-      <!-- Card: Classical Mechanics -->
-      <div class="card">
-        <div class="card-top">
-          <div class="card-icon">🎯</div>
-          <span class="card-status status-staging">Coming Soon</span>
-        </div>
-        <h3 class="card-title">Mechanics & Dynamics</h3>
-        <p class="card-description">
-          Kinematics, 2D projectile motion with drag, harmonic oscillators, and conservation laws with live parameter controls.
-        </p>
-        <div class="card-footer">
-          <div class="tag-list">
-            <span class="tag">Kinematics</span>
-            <span class="tag">Vectors</span>
-          </div>
-          <span class="card-link">Staging →</span>
-        </div>
-      </div>
-
-      <!-- Card: Waves & Optics -->
-      <div class="card">
-        <div class="card-top">
-          <div class="card-icon">🌊</div>
-          <span class="card-status status-staging">Coming Soon</span>
-        </div>
-        <h3 class="card-title">Waves & Optics</h3>
-        <p class="card-description">
-          Wave superposition, Doppler shifts, thin lenses, and double-slit interference patterns with wave-front rendering.
-        </p>
-        <div class="card-footer">
-          <div class="tag-list">
-            <span class="tag">Interference</span>
-            <span class="tag">Ray Optics</span>
-          </div>
-          <span class="card-link">Staging →</span>
-        </div>
-      </div>
-
-      <!-- Card: Electromagnetism -->
-      <div class="card">
-        <div class="card-top">
-          <div class="card-icon">⚡</div>
-          <span class="card-status status-staging">Coming Soon</span>
-        </div>
-        <h3 class="card-title">Fields & Electromagnetism</h3>
-        <p class="card-description">
-          Electrostatic point-charge field mapping, equipotential lines, Lorentz force particle deflectors, and circuit modeling.
-        </p>
-        <div class="card-footer">
-          <div class="tag-list">
-            <span class="tag">E-Field</span>
-            <span class="tag">Circuits</span>
-          </div>
-          <span class="card-link">Staging →</span>
-        </div>
-      </div>
-
-      <!-- Card: Modern & Thermal -->
-      <div class="card">
-        <div class="card-top">
-          <div class="card-icon">⚛️</div>
-          <span class="card-status status-staging">Coming Soon</span>
-        </div>
-        <h3 class="card-title">Modern & Quantum Physics</h3>
-        <p class="card-description">
-          Photoelectric effect simulations, Bohr atomic spectra, relativistic time dilation, and blackbody radiation curves.
-        </p>
-        <div class="card-footer">
-          <div class="tag-list">
-            <span class="tag">Photons</span>
-            <span class="tag">Thermodynamics</span>
-          </div>
-          <span class="card-link">Staging →</span>
-        </div>
-      </div>
-    </div>
-
-    <!-- About & Sanitization Notice -->
-    <div class="info-banner" id="about">
-      <h3>About PhysicsHero.net</h3>
-      <p>
-        <strong>physicshero.net</strong> is the public repository and showcase for interactive physics models and web applications developed by <strong>R. Mudry</strong>.
-      </p>
-      <p>
-        All applications deployed here are sanitized, standalone versions adapted from classroom course materials—free of proprietary data, student information, and course-specific grading assets—shared openly for learners and the wider physics community.
-      </p>
+      </section>
     </div>
   </main>
 
-  <!-- Footer -->
-  <footer>
-    <div class="footer-content">
-      <div class="footer-text">
-        &copy; 2026 <strong>PhysicsHero.net</strong> — Curated by R. Mudry. Code: <a href="https://github.com/rrmudry/physicshero/blob/main/LICENSE" target="_blank" rel="noopener">MIT</a> · Content &amp; Worksheets: <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank" rel="noopener">CC BY-NC-SA 4.0</a>.
-      </div>
-      <div class="footer-links">
-        <a href="https://github.com/rrmudry/physicshero" target="_blank" rel="noopener">GitHub Repository</a>
-        <a href="https://github.com/rrmudry" target="_blank" rel="noopener">Profile</a>
-      </div>
+  <section class="more">
+    <a class="sheet" href="worksheets/">
+      <img src="worksheets/kinematics-graphing-challenges.webp" width="935" height="1210" alt="" loading="lazy">
+      <span><strong>Worksheets</strong>Printable PDFs, free to use in class or at home.</span>
+    </a>
+    <div>
+      <h2>In the workshop</h2>
+      <ul>
+        <li><b>Mechanics and dynamics</b> Projectiles with drag, oscillators, conservation laws</li>
+        <li><b>Waves and optics</b> Superposition, Doppler shifts, lenses, double slits</li>
+        <li><b>Fields and electromagnetism</b> Point charges, equipotentials, circuits</li>
+        <li><b>Modern and quantum physics</b> Photoelectric effect, atomic spectra, time dilation</li>
+      </ul>
     </div>
+  </section>
+
+  <section class="about" id="about">
+    <h2>Made in a physics classroom</h2>
+    <p>PhysicsHero is the public home of the interactive labs R. Mudry builds for physics class. Every lab here is a standalone version that runs in the browser, with no student information and no grading materials. Use them, share them, and adapt them for your own class.</p>
+  </section>
+
+  <footer>
+    <p>© 2026 PhysicsHero.net, curated by R. Mudry. Code: <a href="https://github.com/rrmudry/physicshero/blob/main/LICENSE" target="_blank" rel="noopener">MIT</a>. Content and worksheets: <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank" rel="noopener">CC BY-NC-SA 4.0</a>.</p>
+    <p><a href="https://github.com/rrmudry/physicshero" target="_blank" rel="noopener">GitHub repository</a> <a href="https://github.com/rrmudry" target="_blank" rel="noopener">Profile</a></p>
   </footer>
 
-  <script src="js/hero-canvas.js"></script>
+  <script src="js/coaster.js?v=2"></script>
+  <script src="js/toys.js?v=2"></script>
+  <script src="js/site.js?v=2"></script>
 </body>
 </html>

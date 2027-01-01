@@ -180,33 +180,35 @@
     };
   });
 
-  // Work: n ropes hold the load, so force is 300/n and the rope pulled is n × height
+  // Work: the slider is rope pulled. n ropes hold the load, so force is 300/n
+  // and the crate rises rope/n. Hand and crate are drawn to the same scale.
   mount('work', S => {
-    const { g } = S, LOAD = 300, TOPM = 1, inp = $('pull'), bs = [...document.querySelectorAll('[data-ropes]')];
-    let n = 2, lift = .45, show = .45;
+    const { g } = S, LOAD = 300, MAXR = 2, inp = $('pull'), bs = [...document.querySelectorAll('[data-ropes]')];
+    let n = 2, pull = .6, show = .6, run = 120;
     bs.forEach(b => b.onclick = () => { n = +b.dataset.ropes; bs.forEach(c => c.setAttribute('aria-pressed', c === b)); S.wake(); });
-    inp.oninput = () => { lift = inp.value / 100; S.wake(); };
+    inp.oninput = () => { pull = inp.value / 100; S.wake(); };
     let y0 = null, l0;
-    S.cv.addEventListener('pointerdown', e => { y0 = S.at(e)[1]; l0 = lift; S.cv.setPointerCapture(e.pointerId); });
-    S.cv.addEventListener('pointermove', e => { if (y0 === null) return; lift = Math.max(0, Math.min(1, l0 + (S.at(e)[1] - y0) / (70 * n))); inp.value = lift * 100; S.wake(); });
+    S.cv.addEventListener('pointerdown', e => { y0 = S.at(e)[1]; l0 = pull; S.cv.setPointerCapture(e.pointerId); });
+    S.cv.addEventListener('pointermove', e => { if (y0 === null) return; pull = Math.max(0, Math.min(1, l0 + (S.at(e)[1] - y0) / run)); inp.value = pull * 100; S.wake(); });
     for (const t of ['pointerup', 'pointercancel']) S.cv.addEventListener(t, () => y0 = null);
     return {
       step(dt) {
-        show += (lift - show) * Math.min(1, dt * 14); if (Math.abs(lift - show) < .002) show = lift;
-        const F = LOAD / n, d = lift * TOPM * n;
-        S.say(`Pull ${F} N through ${d.toFixed(2)} m of rope: ${(F * d).toFixed(0)} J. The crate rose ${(lift * TOPM).toFixed(2)} m.`);
-        return show !== lift;
+        show += (pull - show) * Math.min(1, dt * 14); if (Math.abs(pull - show) < .002) show = pull;
+        const F = LOAD / n, d = pull * MAXR;
+        S.say(`You pull ${F} N for ${d.toFixed(2)} m: ${(F * d).toFixed(0)} J. The 300 N crate rises ${(d / n).toFixed(2)} m: ${(F * d).toFixed(0)} J.`);
+        return show !== pull;
       },
       draw() {
         // One continuous rope. Wheels sit a radius apart so every strand hangs straight
         // and tangent: anchor, under a moving wheel, over a fixed wheel, ... to the hand.
         const R = Math.min(20, S.w * .045), cx = S.w * .31 - R, half = Math.min(37, R * 2.1), floor = S.h - 12;
-        const beam = 14, fy = beam + 14 + R, low = floor - 58, high = fy + R * 3 + 24;
-        const crate = low - show * Math.max(20, low - high), my = crate - 14 - R;
-        const big = R * 1.6;                                  // the single wheel for 1 rope
+        const beam = 14, fy = beam + 14 + R, low = floor - 58;
+        const big = R * 1.6, hand0 = beam + 20 + big * 2;      // big: the single wheel for 1 rope
+        run = Math.max(20, Math.min(low - beam - 28 - big * 2, floor - 78 - hand0));
+        const crate = low - show * run / n, my = crate - 14 - R;
         const fixed = n === 1 ? [[cx + big, beam + 14 + big, big]] : n === 2 ? [[cx + 2 * R, fy, R]] : [[cx, fy, R], [cx + 4 * R, fy, R]];
         const moving = n === 1 ? [] : n === 2 ? [cx] : [cx - 2 * R, cx + 2 * R];
-        const [lx, ly, lr] = fixed.at(-1), hx = lx + lr, hy = ly + 30 + show * (floor - 84 - ly - 30);
+        const [lx, ly, lr] = fixed.at(-1), hx = lx + lr, hy = hand0 + show * run;
         seg(g, 20, beam, S.w * .6, beam, INK, 10);
         seg(g, cx - 64, floor, cx + 64, floor, GREY, 6);
         for (const [x, y] of fixed) seg(g, x, beam, x, y, INK, 5);
@@ -218,7 +220,7 @@
           for (let k = 0; k < 3; k++) { const a = turn + k * 2.094; seg(g, x, y, x + Math.cos(a) * r * .62, y + Math.sin(a) * r * .62, '#8d95bb', 3); }
           dot(g, x, y, 4.5, '#fff');
         };
-        fixed.forEach(([x, y, r]) => wheel(x, y, r, show * 5)); moving.forEach(x => wheel(x, my, R, -show * 5));
+        fixed.forEach(([x, y, r]) => wheel(x, y, r, show * run / r)); moving.forEach(x => wheel(x, my, R, -show * run / R / 2));
         g.strokeStyle = '#b5651d'; g.lineWidth = 4; g.beginPath();
         if (n === 1) g.moveTo(cx, crate); else g.moveTo(moving[0] - R, beam + 4);
         fixed.forEach(([x, y, r], k) => {
@@ -234,8 +236,9 @@
         dot(g, hx, hy, 11, '#f2b48c');
         // force and distance as bars with one shared full scale
         const bx = S.w * .66, bw = S.w - bx - 18, bar = (y, t, f, c) => { text(g, t, bx, y); g.fillStyle = '#d8e0ef'; g.fillRect(bx, y + 9, bw, 20); g.fillStyle = c; g.fillRect(bx, y + 9, bw * f, 20); };
-        bar(S.h * .3, `Force ${LOAD / n} N`, 1 / n, RED);
-        bar(S.h * .3 + 62, `Rope ${(show * n).toFixed(2)} m`, show * n / 4, BLUE);
+        bar(S.h * .2, `Force ${LOAD / n} N`, 1 / n, RED);
+        bar(S.h * .2 + 58, `Rope ${(show * MAXR).toFixed(2)} m`, show, BLUE);
+        bar(S.h * .2 + 116, `Crate ${(show * MAXR / n).toFixed(2)} m`, show / n, '#d99a4e');
       }
     };
   });

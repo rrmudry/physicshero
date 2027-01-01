@@ -1,4 +1,4 @@
-// Search and filters, the topic rail, card tilt, and copy-link buttons
+// Search and filters, the topic rail, and copy-link buttons
 (() => {
   const all = (q, r = document) => [...r.querySelectorAll(q)];
   const topics = document.getElementById('topics'), q = document.getElementById('q'), count = document.getElementById('count');
@@ -44,16 +44,6 @@
   links.forEach(a => a.addEventListener('click', () => { if (q.value || mode) { q.value = ''; chips[0].click(); filter(); } }));
   addEventListener('scroll', place, { passive: true }); addEventListener('resize', place);
   document.fonts?.ready.then(place); place();
-
-  // Tilt toward the pointer
-  if (!calm && matchMedia('(hover: hover)').matches) for (const c of cards) {
-    c.addEventListener('pointermove', e => {
-      const r = c.getBoundingClientRect(), k = 1400 / Math.max(r.width, 350);
-      c.style.setProperty('--ry', ((e.clientX - r.left) / r.width - .5) * k + 'deg');
-      c.style.setProperty('--rx', (.5 - (e.clientY - r.top) / r.height) * k + 'deg');
-    });
-    c.addEventListener('pointerleave', () => { c.style.removeProperty('--rx'); c.style.removeProperty('--ry'); });
-  }
 
   all('.copy').forEach(b => b.addEventListener('click', async () => {
     const url = b.closest('.card').querySelector('h3 a').href;

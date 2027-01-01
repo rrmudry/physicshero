@@ -3,11 +3,11 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>PhysicsHero | Physics you can play with</title>
+  <title>PhysicsHero | Interactive physics labs</title>
   <meta name="description" content="17 free, interactive physics labs for students and teachers. Crash carts, build coasters, lift loads and see sound, right in your browser.">
-  <meta name="theme-color" content="#6ec6ff">
+  <meta name="theme-color" content="#14213b">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="PhysicsHero | Physics you can play with">
+  <meta property="og:title" content="PhysicsHero | Interactive physics labs">
   <meta property="og:description" content="17 free, interactive physics labs for students and teachers. Crash carts, build coasters, lift loads and see sound, right in your browser.">
   <meta property="og:url" content="https://physicshero.net/">
   <meta property="og:image" content="https://physicshero.net/share.jpg">
@@ -15,8 +15,8 @@
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@112..125,800..900&family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css?v=2">
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..112,400..700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css?v=3">
 </head>
 <body id="top">
   <header class="top">
@@ -32,17 +32,19 @@
   <section class="hero" id="hero">
     <canvas id="coaster" aria-hidden="true"></canvas>
     <div class="hero-text">
-      <h1>Physics you can play with</h1>
-      <p>17 free labs for students and teachers. Start with this one: drag the yellow handles to reshape the hills.</p>
+      <h1>Change a variable. See what happens.</h1>
+      <p>17 free interactive labs for physics students and teachers. Try one now: drag a handle to reshape the track, and read the energy graph below it.</p>
       <a class="go" href="#labs">Pick a lab</a>
     </div>
     <div id="handles" role="group" aria-label="Hill heights"></div>
     <div class="dash">
-      <div class="ebar" aria-hidden="true">
-        <div class="bar"><i id="e-pe"></i><i id="e-ke"></i><i id="e-heat"></i></div>
-        <div class="key"><span class="pe">Height energy</span><span class="ke">Motion energy</span><span class="heat">Heat</span></div>
-      </div>
-      <p class="speed" aria-hidden="true"><b id="speed">0</b> m/s</p>
+      <dl aria-hidden="true">
+        <div><dt>Speed</dt><dd><b id="speed">0</b> m/s</dd></div>
+        <div><dt>Height</dt><dd><b id="height">0</b> m</dd></div>
+        <div class="pe"><dt>Potential</dt><dd><b id="e-pe">0</b> J/kg</dd></div>
+        <div class="ke"><dt>Kinetic</dt><dd><b id="e-ke">0</b> J/kg</dd></div>
+        <div class="heat"><dt>Heat</dt><dd><b id="e-heat">0</b> J/kg</dd></div>
+      </dl>
       <button type="button" id="ride">Pause</button>
       <p id="ride-msg" role="status"></p>
     </div>
@@ -62,7 +64,7 @@
       <p id="count" role="status"></p>
     </div>
 
-    <!-- The cart rolls to whichever topic is on screen -->
+    <!-- The marker slides to whichever topic is on screen -->
     <nav class="rail" aria-label="Topics"><div><a href="#motion">Motion</a><a href="#momentum">Momentum</a><a href="#energy">Energy</a><a href="#work">Work</a><a href="#sound">Sound</a><span class="cart" aria-hidden="true"></span></div></nav>
 
     <!-- To add a lab: copy an <article class="card"> into its topic.
@@ -94,7 +96,7 @@
       <section class="band" id="momentum" aria-labelledby="momentum-h">
         <div class="intro">
           <h2 id="momentum-h">Momentum and crashes</h2>
-          <p>Let one ball go and one ball leaves. Let three go and three leave. Drag a ball back and release it, and momentum does the counting.</p>
+          <p>Release one ball and one leaves the far side. Release three and three leave. Each collision passes momentum and kinetic energy along the line.</p>
           <div class="toy">
             <canvas id="toy-momentum" role="img" aria-label="A Newton's cradle with five steel balls."></canvas>
             <div class="controls"><button type="button" data-drop="1">Drop 1</button><button type="button" data-drop="2">Drop 2</button><button type="button" data-drop="3">Drop 3</button></div>
@@ -128,7 +130,7 @@
 
       <section class="band" id="energy" aria-labelledby="energy-h">
         <div class="intro">
-          <h2 id="energy-h">Energy, stored and spent</h2>
+          <h2 id="energy-h">Energy and its conservation</h2>
           <p>Squeeze the spring, let go, and see how high the ball jumps. Then squeeze it twice as far. The height does not double.</p>
           <div class="toy">
             <canvas id="toy-energy" role="img" aria-label="A ball on a spring beside a height ruler."></canvas>
@@ -240,7 +242,7 @@
 
       <section class="band" id="sound" aria-labelledby="sound-h">
         <div class="intro">
-          <h2 id="sound-h">Sound you can see</h2>
+          <h2 id="sound-h">Sound waves</h2>
           <p>Strike the fork to hear it and watch the wave it makes. Raise the pitch: the prongs shake faster and the peaks crowd together.</p>
           <div class="toy">
             <canvas id="toy-sound" role="img" aria-label="A tuning fork and the sound wave it makes."></canvas>
@@ -287,8 +289,8 @@
     <p><a href="https://github.com/rrmudry/physicshero" target="_blank" rel="noopener">GitHub repository</a> <a href="https://github.com/rrmudry" target="_blank" rel="noopener">Profile</a></p>
   </footer>
 
-  <script src="js/coaster.js?v=2"></script>
-  <script src="js/toys.js?v=2"></script>
-  <script src="js/site.js?v=2"></script>
+  <script src="js/coaster.js?v=3"></script>
+  <script src="js/toys.js?v=3"></script>
+  <script src="js/site.js?v=3"></script>
 </body>
 </html>

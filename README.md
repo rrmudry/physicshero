@@ -21,7 +21,8 @@ All student records, course-specific grading materials, and internal resources h
 - `js/` - Interactive scripts and canvas simulations
 - `worksheets/` - Printable worksheet PDFs, served at physicshero.net/worksheets/. To add one, put the PDF and a `.webp` picture of page 1 in the folder, then copy a card in its `index.html`. Never post answer keys
 - `sound-wave-lab/` - Sound Wave Studio (tuning fork sinusoidal modeling lab), served at physicshero.net/sound-wave-lab/
-- `filamech-distance-lab/` - Filamech Lab (distance vs. displacement in 1D and 2D with articulated 3D Filamech robots, CAD measuring tools, and neural-voice guidance), served at physicshero.net/filamech-distance-lab/. This page is built from `rrmudry/rrmudry.github.io`, so don't edit it here. In that repository, run `node scripts/inline-studio.js filamech-distance-lab --public ../physicshero`
+- `filamech-distance-lab/` - Filamech Lab (distance vs. displacement in 1D and 2D with articulated 3D Filamech robots, CAD measuring tools, and neural-voice guidance; built with open-source [Filamech](https://github.com/daniloc/filamech) models and motion controller), served at physicshero.net/filamech-distance-lab/. This page is built from `rrmudry/rrmudry.github.io`, so don't edit it here. In that repository, run `node scripts/inline-studio.js filamech-distance-lab --public ../physicshero`
+- `filamech-distance-lab/` - Filamech Lab (distance vs. displacement in 1D and 2D with articulated 3D Filamech robots, CAD measuring tools, and neural-voice guidance; built with open-source [Filamech](https://github.com/daniloc/filamech) models and motion controller), served at physicshero.net/filamech-distance-lab/. This page is built from `rrmudry/rrmudry.github.io`, so don't edit it here. In that repository, run `node scripts/inline-studio.js filamech-distance-lab --public ../physicshero`
 - `truck-stop-lab/` - Truck Stop Lab (momentum and stopping time, 3D truck, graphing, and mastery check), served at physicshero.net/truck-stop-lab/. This page is built from `rrmudry/rrmudry.github.io`, so don't edit it here. In that repository, run `node scripts/inline-studio.js truck-stop-lab --public ../physicshero`
 - `rocket-cart-lab/` - Rocket Cart Lab (impulse and momentum, open lab and guided lab), served at physicshero.net/rocket-cart-lab/. This page is built from `rrmudry/rrmudry.github.io`, so don't edit it here. In that repository, run `node scripts/inline-studio.js rocket-cart-lab --public ../physicshero`
 - `castle-crash-lab/` - Castle Crash Lab (impulse and crash forces, open lab and guided lab), served at physicshero.net/castle-crash-lab/. This page is built from `rrmudry/rrmudry.github.io`, so don't edit it here. In that repository, run `node scripts/inline-studio.js castle-crash-lab --public ../physicshero`
@@ -37,6 +38,12 @@ All student records, course-specific grading materials, and internal resources h
 - `hookes-law-lab/` - Rubber Band Stretch Lab (open and guided lab), served at physicshero.net/hookes-law-lab/. This page is built from `rrmudry/rrmudry.github.io`, so don't edit it here. In that repository, run `node scripts/inline-studio.js Unit_3/hookes_law_lab --public ../physicshero`
 - `jumpeez-lab/` - Jumpeez Pop-Up Energy Challenge (open and guided lab), served at physicshero.net/jumpeez-lab/. This page is built from `rrmudry/rrmudry.github.io`, so don't edit it here. In that repository, run `node scripts/inline-studio.js Unit_3/jumpeez_lab --public ../physicshero`
 - `staircase-power-lab/` - Staircase Power Lab (open and guided lab), served at physicshero.net/staircase-power-lab/. This page is built from `rrmudry/rrmudry.github.io`, so don't edit it here. In that repository, run `node scripts/inline-studio.js Unit_3/staircase_power_lab --public ../physicshero`
+
+## Open-Source Credits
+
+- **[Filamech](https://github.com/daniloc/filamech)** ([printmytoy.app](https://printmytoy.app)) — © 2026 [Danilo Campos](https://pandora.associates). Used in `filamech-distance-lab/`:
+  - 3D robot models and designs (`glb/*.glb`): [Creative Commons Attribution 4.0 International (CC BY 4.0)](https://creativecommons.org/licenses/by/4.0/)
+  - Humanoid motion controller (`motion.js`): [Apache License 2.0](https://www.apache.org/licenses/LICENSE-2.0) (see `filamech-distance-lab/LICENSE-APACHE-2.0.txt` and `filamech-distance-lab/ATTRIBUTION.md`)
 
 ## 🛠️ Local Development
 

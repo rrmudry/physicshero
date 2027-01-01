@@ -380,6 +380,22 @@ main {
   margin-bottom: 1.25rem;
 }
 
+.card-credit {
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  margin: -0.65rem 0 1.1rem;
+  line-height: 1.4;
+}
+
+.card-credit a {
+  color: var(--accent-cyan);
+  text-decoration: none;
+}
+
+.card-credit a:hover {
+  text-decoration: underline;
+}
+
 .card-footer {
   display: flex;
   justify-content: space-between;

@@ -243,9 +243,12 @@
     };
   });
 
-  // Sound: 10 ms of the wave, slowed down on screen; the tone is real
+  // Sound: 10 ms of the wave; the tone is real. Fork and wave share one phase, shown
+  // SLOW times slower than life, so the prongs speed up with pitch and the wave
+  // leaves the fork at the same speed for every note.
   mount('sound', S => {
     const { g } = S, inp = $('pitch');
+    const SLOW = 128;
     let f = 256, amp = .55, ph = 0, ac, osc, gain;
     inp.oninput = () => { f = +inp.value; if (osc) osc.frequency.setTargetAtTime(f, ac.currentTime, .01); if (amp < .3) amp = .3; S.wake(); };
     const hit = () => {
@@ -261,12 +264,12 @@
     $('strike').onclick = hit; S.cv.addEventListener('click', hit);
     return {
       step(dt) {
-        ph += dt * 5; amp += (.35 - amp) * Math.min(1, dt * .8);
-        S.say(`${f} Hz: one wave every ${(1000 / f).toFixed(1)} ms, ${(f / 100).toFixed(1)} waves on screen.`);
+        ph += dt * 2 * Math.PI * f / SLOW; amp += (.35 - amp) * Math.min(1, dt * .8);
+        S.say(`${f} Hz: one wave every ${(1000 / f).toFixed(1)} ms, ${(f / 100).toFixed(1)} waves on screen. Shown ${SLOW} times slower than real life.`);
         return !calm;
       },
       draw() {
-        const x0 = 104, w = S.w - x0 - 14, mid = S.h / 2 - 8, A = amp * (S.h / 2 - 44), sh = Math.sin(ph * 9) * amp * 4;
+        const x0 = 104, w = S.w - x0 - 14, mid = S.h / 2 - 8, A = amp * (S.h / 2 - 44), sh = Math.sin(ph) * amp * 9;
         g.strokeStyle = '#68719a'; g.lineWidth = 12; g.beginPath(); g.moveTo(52, S.h - 26); g.lineTo(52, mid + 30); g.stroke();
         g.beginPath(); g.moveTo(30 - sh, 34); g.lineTo(30, mid + 4); g.quadraticCurveTo(30, mid + 30, 52, mid + 30); g.quadraticCurveTo(74, mid + 30, 74, mid + 4); g.lineTo(74 + sh, 34); g.stroke();
         for (let i = 0; i <= 10; i++) seg(g, x0 + w * i / 10, 18, x0 + w * i / 10, S.h - 36, '#d5dfee', 1);
